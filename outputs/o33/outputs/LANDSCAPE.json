@@ -1,0 +1,440 @@
+{
+  "topic": "语义等价 schema 扰动下的 tool use 误差曲线：参数名重命名、字段重排与描述改写的受控测量",
+  "date": "2026-03-20",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
+      "authors": ["Melanie Sclar", "Yejin Choi", "Yulia Tsvetkov", "Alane Suhr"],
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "method": "FormatSpread: 系统评估不同 prompt 格式的 LLM 敏感性",
+      "key_result": "格式变化导致最高 76 个百分点的准确率差异",
+      "relevance": "直接相关：证明了 LLM 对表面格式极度敏感，但未涉及 tool schema",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2310.11324",
+      "themes": ["Prompt/Format Sensitivity"]
+    },
+    {
+      "id": "P02",
+      "title": "Tool Preferences in Agentic LLMs are Unreliable",
+      "authors": ["Kazem Faghih", "Wenxiao Wang", "Yize Cheng", "Siddhant Bharti", "Gaurang Sriramanan", "Sriram Balasubramanian", "Parsa Hosseini", "Soheil Feizi"],
+      "year": 2025,
+      "venue": "EMNLP 2025",
+      "method": "对 tool 描述进行受控编辑，测量工具选择偏好变化",
+      "key_result": "策略性描述编辑使工具使用率增加 10 倍以上",
+      "relevance": "直接相关：证明 tool description 影响极大，但未隔离具体扰动维度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.18135",
+      "themes": ["Tool Description 与选择偏差"]
+    },
+    {
+      "id": "P03",
+      "title": "SGD-X: A Benchmark for Robust Generalization in Schema-Guided Dialogue Systems",
+      "authors": ["Harrison Lee", "Raghav Gupta", "Abhinav Rastogi", "Yuan Cao", "Bin Zhang", "Yonghui Wu"],
+      "year": 2022,
+      "venue": "AAAI 2022",
+      "method": "为 SGD 的每个 schema 创建语义等价但风格多样的变体",
+      "key_result": "顶级对话模型在 schema 变体间泛化能力差",
+      "relevance": "高度相关：最接近的先驱工作，但针对对话系统而非 tool calling",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2110.06800",
+      "themes": ["Schema Robustness in Dialogue/NL2SQL"]
+    },
+    {
+      "id": "P04",
+      "title": "The Berkeley Function Calling Leaderboard (BFCL)",
+      "authors": ["Shishir Patil et al."],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "AST 评估 + 执行验证的 function calling benchmark",
+      "key_result": "Query 改述导致 AST 准确率下降 13-19 个百分点",
+      "relevance": "基础设施：可作为评估框架，但不控制 schema 扰动",
+      "source": "web",
+      "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P05",
+      "title": "On the Robustness of Agentic Function Calling",
+      "authors": ["Ella Rabinovich", "Ateret Anaby-Tavor"],
+      "year": 2025,
+      "venue": "TrustNLP@NAACL 2025",
+      "method": "评估 FC 对 query 变异和工具集扩展的鲁棒性",
+      "key_result": "现有评估方法存在缺陷，模型对 query 变异不鲁棒",
+      "relevance": "相关：关注 FC 鲁棒性但从 query 侧而非 schema 侧",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.00914",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P06",
+      "title": "A Comprehensive Analysis of Failed Parameter Filling",
+      "authors": ["(EMNLP 2025 authors)"],
+      "year": 2025,
+      "venue": "EMNLP 2025 Findings",
+      "method": "分析参数填充失败，通过扰动 tool 文档、用户查询和 tool 返回",
+      "key_result": "定义 Failure Rate (FR) 指标，tool 返回规格不可忽视",
+      "relevance": "直接相关：分析参数填充失败模式，涉及 tool 文档扰动",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.findings-emnlp.907",
+      "themes": ["Tool Description 与选择偏差"]
+    },
+    {
+      "id": "P07",
+      "title": "BiasBusters: Uncovering and Mitigating Tool Selection Bias in LLMs",
+      "authors": ["Thierry Blankenstein", "Jialin Yu", "Zixuan Li", "Vassilis Plachouras", "Sunando Sengupta", "Philip Torr", "Yarin Gal", "Alasdair Paren", "Adel Bibi"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "评估功能等价工具之间的选择偏差",
+      "key_result": "模型倾向选择上下文中靠前的工具或预训练中高频出现的端点",
+      "relevance": "相关：工具位置/描述偏差",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.00307",
+      "themes": ["Tool Description 与选择偏差"]
+    },
+    {
+      "id": "P08",
+      "title": "Schema First Tool APIs for LLM Agents: A Controlled Study",
+      "authors": ["Akshey Sigdel", "Rista Baral"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "对比自由文档 vs JSON Schema vs Schema+诊断三种 tool 接口条件",
+      "key_result": "Schema 减少接口误用但不减少语义误用；任务成功率为零",
+      "relevance": "高度相关：隔离了 schema 形式化的影响",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2603.13404",
+      "themes": ["Tool Description 与选择偏差"]
+    },
+    {
+      "id": "P09",
+      "title": "IFEval-FC: Instruction-Following Evaluation in Function Calling",
+      "authors": ["Nikolai Skripko"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "将格式约束嵌入 JSON schema 的 description 字段，评估遵从性",
+      "key_result": "即使 GPT-5 和 Claude 4.1 也频繁违反基本格式规则",
+      "relevance": "相关：description 字段内容直接影响 FC 行为",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2509.18420",
+      "themes": ["Tool Description 与选择偏差"]
+    },
+    {
+      "id": "P10",
+      "title": "Towards Reliable Benchmarking: FuncBenchGen",
+      "authors": ["Seiji Maekawa", "Jackson Hassell", "Pouya Pezeshkpour", "Tom Mitchell", "Estevam Hruschka"],
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "method": "无污染多步 FC 任务生成，建模为函数依赖 DAG 遍历",
+      "key_result": "连接干扰项极难处理；重述策略提升 GPT-5 从 62.5% 到 81.3%",
+      "relevance": "相关：controlled FC 评估框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.26553",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P11",
+      "title": "What Did I Do Wrong? Quantifying LLMs' Sensitivity and Consistency to Prompt Engineering",
+      "authors": ["(NAACL 2025 authors)"],
+      "year": 2025,
+      "venue": "NAACL 2025",
+      "method": "定义 Sensitivity 和 Consistency 指标，跨 prompt 改述测量变化",
+      "key_result": "46% 的 Copilot 输出在语义等价改述下发生变化",
+      "relevance": "方法论借鉴：sensitivity/consistency 指标框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.12334",
+      "themes": ["Prompt/Format Sensitivity"]
+    },
+    {
+      "id": "P12",
+      "title": "The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol",
+      "authors": ["Andreas Schlapbach"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "分析 SGD 与 MCP 的理论收敛，提出 5 个 schema 设计原则",
+      "key_result": "语义完整性优于语法精确性是首要原则",
+      "relevance": "理论背景：schema 设计中的语义 vs 语法张力",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2602.18764",
+      "themes": ["Schema Robustness in Dialogue/NL2SQL"]
+    },
+    {
+      "id": "P13",
+      "title": "PPTC-R: Robustness Benchmark for PowerPoint Task Completion",
+      "authors": ["Zekai Zhang", "Yiduo Guo", "Yaobo Liang", "Dongyan Zhao", "Nan Duan"],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "在句子/语义/多语言层面攻击用户指令，变化 API 数量模拟版本差异",
+      "key_result": "GPT-4 最鲁棒，但多重挑战叠加时性能显著下降",
+      "relevance": "相关：API 变化影响任务完成",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2403.03788",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P14",
+      "title": "ToolACE: Winning the Points of LLM Function Calling",
+      "authors": ["Team ACE"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "自动 agentic pipeline 生成 26,507 API 的训练数据",
+      "key_result": "8B 模型达到 BFCL SOTA",
+      "relevance": "数据/模型：可作为受测模型来源",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2409.00920",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P15",
+      "title": "ACEBench: A Comprehensive Evaluation of LLM Tool Usage",
+      "authors": ["(EMNLP 2025 authors)"],
+      "year": 2025,
+      "venue": "EMNLP 2025 Findings",
+      "method": "Normal/Special/Agent 三类 tool use 评估，~2000 项",
+      "key_result": "全面评估 tool 调用技能和鲁棒性",
+      "relevance": "基础设施：可借鉴评估类别和指标",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.findings-emnlp.697",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P16",
+      "title": "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of LLMs",
+      "authors": ["Zhi Rui Tam et al."],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "评估 JSON/XML 等格式约束对 LLM 推理的影响",
+      "key_result": "JSON 约束降低推理性能 10-15%，分类任务相反",
+      "relevance": "相关：格式约束对 LLM 能力的非平凡影响",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.02442",
+      "themes": ["结构化输出格式影响"]
+    },
+    {
+      "id": "P17",
+      "title": "LLM NL2SQL Robustness: Surface Noise vs. Linguistic Variation",
+      "authors": ["(2026 authors)"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "区分表面噪声与语言变异对 NL2SQL 的影响",
+      "key_result": "LLaMa3.1-8B 在 Spider 上因语言变异准确率下降 20%",
+      "relevance": "类比参考：NL2SQL 中的 schema 扰动方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.17017",
+      "themes": ["Schema Robustness in Dialogue/NL2SQL"]
+    },
+    {
+      "id": "P18",
+      "title": "Dr.Spider: Diagnostic Evaluation for NL2SQL Robustness",
+      "authors": ["(NeurIPS 2023 authors)"],
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "method": "17 种扰动类型评估 NL2SQL 鲁棒性，包括 schema naming 扰动",
+      "key_result": "列名/表名重命名导致显著性能下降",
+      "relevance": "类比参考：schema naming 扰动的先驱方法论",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2301.08881",
+      "themes": ["Schema Robustness in Dialogue/NL2SQL"]
+    },
+    {
+      "id": "P19",
+      "title": "NESTFUL: A Benchmark for Evaluating LLMs on Nested Sequences of API Calls",
+      "authors": ["Kinjal Basu et al."],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "评估嵌套 API 调用序列",
+      "key_result": "GPT-4o 全序列匹配仅 28%",
+      "relevance": "基础设施：展示 FC 在复杂场景下的脆弱性",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2409.03797",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P20",
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "authors": ["Weizhou Shen et al."],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "将 planner/caller/summarizer 分解到不同 LLM",
+      "key_result": "多模型框架超越单模型方法",
+      "relevance": "背景：tool learning 架构",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2401.07324",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P21",
+      "title": "MCP-Bench: Benchmarking Tool-Using LLM Agents",
+      "authors": ["(Accenture)"],
+      "year": 2025,
+      "venue": "NeurIPS 2025 Workshop",
+      "method": "28 个 MCP server, 250 工具的多步评估",
+      "key_result": "评估 schema 理解、任务完成、工具使用和规划",
+      "relevance": "基础设施：MCP 环境下的 tool use 评估",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.20453",
+      "themes": ["Tool Use/FC 评估基础设施"]
+    },
+    {
+      "id": "P22",
+      "title": "Enhancing LLM Robustness to Perturbed Instructions",
+      "authors": ["(2025 authors)"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "实证研究 prompt 扰动的鲁棒性增强方法",
+      "key_result": "LLMs 对输入扰动敏感，微小变化导致输出剧变",
+      "relevance": "背景：prompt 扰动的一般性证据",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.02733",
+      "themes": ["Prompt/Format Sensitivity"]
+    },
+    {
+      "id": "P23",
+      "title": "SECA: Semantically Equivalent and Coherent Attacks",
+      "authors": ["(NeurIPS 2025 authors)"],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "通过语义保持修改引发幻觉",
+      "key_result": "语义等价修改能有效引发 LLM 幻觉",
+      "relevance": "方法论借鉴：语义等价扰动的构造方法",
+      "source": "web",
+      "url": "https://neurips.cc/virtual/2025/poster/119640",
+      "themes": ["Prompt/Format Sensitivity"]
+    },
+    {
+      "id": "P24",
+      "title": "Towards Self-Robust LLMs: CoIPO",
+      "authors": ["(2026 authors)"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "构造 clean/noisy prompt 对，最小化语义等价 prompt 的输出差异",
+      "key_result": "G-RIR 指标量化鲁棒性增强的泛化能力",
+      "relevance": "方法论借鉴：语义等价扰动下的鲁棒性指标",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.03314",
+      "themes": ["Prompt/Format Sensitivity"]
+    },
+    {
+      "id": "P25",
+      "title": "Schema as Parameterized Tools (SPT) for Universal Information Extraction",
+      "authors": ["Sheng Liang", "Yongyue Zhang", "Yaxiong Wu", "Ruiming Tang", "Yong Liu"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "将 schema 视为参数化工具，统一 IE 任务",
+      "key_result": "Schema 检索和填充的自适应方法",
+      "relevance": "背景：schema 作为工具接口的理论框架",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2506.01276",
+      "themes": ["Schema Robustness in Dialogue/NL2SQL"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "Prompt/Format Sensitivity 的系统测量",
+      "papers": ["P01", "P11", "P22", "P23", "P24"],
+      "status": "active",
+      "dominant_approach": "构造语义等价但表面形式不同的 prompt 变体，在多任务多模型上测量性能波动",
+      "summary": "以 Sclar et al. (ICLR 2024) 为奠基，证明了 LLM 对 prompt 格式极度敏感。后续引入 Sensitivity/Consistency 指标和鲁棒性增强方法。但均针对自然语言 prompt，未涉及结构化 tool schema。"
+    },
+    {
+      "name": "Tool Use/FC 评估基础设施",
+      "papers": ["P04", "P05", "P10", "P13", "P14", "P15", "P19", "P20", "P21"],
+      "status": "active",
+      "dominant_approach": "构建 benchmark 和 leaderboard 评估 LLM 工具调用正确性",
+      "summary": "BFCL 是事实标准。这些 benchmark 聚焦于工具调用正确性，但不系统控制 schema 表面形式变化。"
+    },
+    {
+      "name": "Tool Description 与选择偏差",
+      "papers": ["P02", "P06", "P07", "P08", "P09"],
+      "status": "emerging",
+      "dominant_approach": "修改工具描述文本，测量 LLM 的工具选择和使用行为变化",
+      "summary": "2025 年新兴方向。描述编辑使使用率变化 10 倍。但大多关注工具选择而非参数填充正确性，且未将扰动维度隔离为独立变量。"
+    },
+    {
+      "name": "Schema Robustness in Dialogue/NL2SQL",
+      "papers": ["P03", "P12", "P17", "P18", "P25"],
+      "status": "mature",
+      "dominant_approach": "对 schema 进行受控扰动，测量下游任务性能",
+      "summary": "SGD-X 和 Dr.Spider 是经典工作。方法论高度适用于 tool calling schema，但从未被迁移。"
+    },
+    {
+      "name": "结构化输出格式对 LLM 推理的影响",
+      "papers": ["P16"],
+      "status": "active",
+      "dominant_approach": "对比自由生成 vs 结构化格式约束下的推理性能",
+      "summary": "JSON 约束降低推理 10-15%，暗示 schema 格式本身对 LLM 施加了非平凡约束。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺少隔离三种语义等价 schema 扰动维度（参数名重命名、字段重排、描述改写）的因子实验，无法分别绘制各维度的误差曲线",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P02", "P03", "P04", "P06", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "Prompt sensitivity 研究从未扩展到 tool schema 结构。FormatSpread 等方法论仅测量自然语言 prompt 格式变化，未应用于 JSON schema 的等价变化",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P01", "P11", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "Tool calling benchmark（BFCL, ACEBench 等）不控制 schema 表面形式，无法隔离 schema 变化导致的误差",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P04", "P05", "P15"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "Schema robustness 方法论（SGD-X 的语义等价变体 + 敏感性指标）尚未从对话/NL2SQL 迁移到 tool calling",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P03", "P12", "P18"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "缺少 tool schema 扰动强度的连续测量，无法建立剂量-响应关系",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P03", "P06"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "参数名命名风格（CamelCase/snake_case/kebab-case）对 FC 准确率的影响未被定量测量",
+      "type": "untested assumption",
+      "evidence_papers": ["P04", "P08"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "JSON schema 中字段排列顺序对 LLM tool calling 的影响完全未被研究",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P07", "P16"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "tool description 改写程度与误差的函数关系未被建立",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P02", "P09"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "跨扰动维度的交互效应（naming × ordering × description）未被研究",
+      "type": "untested assumption",
+      "evidence_papers": ["P13"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

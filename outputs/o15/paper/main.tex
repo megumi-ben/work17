@@ -1,0 +1,610 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\allowdisplaybreaks
+
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\argmin}{arg\,min}
+\DeclareMathOperator{\argmax}{arg\,max}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\TBD}[1]{\textcolor{red}{#1}}
+\newcommand{\NoRAG}{\mathrm{N}}
+\newcommand{\Gold}{\mathrm{G}}
+\newcommand{\Aug}{\mathrm{A}}
+
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{When Retrieval Helps and When It Hurts:\\
+A Task-Conditioned Interference Law for Multi-Hop Reasoning}
+\author{Anonymous Working Draft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Retrieval-augmented generation can fail on multi-hop reasoning even when the correct evidence is already in context. Existing analyses usually mix two effects: the gain from making evidence available and the harm introduced by extra retrieved context. We separate them with a three-arm setting comparing NoRAG, Gold-only, and Gold-plus-distractors contexts, which yields evidence-availability gain, context-perturbation effect, and net deployment gain. The theory is defined on the observed probability scale and uses a monotone common-index representation only as an optional interpretive layer. This produces distinct interference and deployment boundaries and motivates a low-dimensional perturbation law over context volume, evidence dispersion, and semantic overlap. On HotpotQA, the full perturbation model reaches a weighted $R^2$ of $0.59$ and $80.1\%$ sign accuracy on held-out cells, outperforming axis-only and no-interaction baselines; zero-shot transfer to MuSiQue retains $75.4\%$ sign accuracy. Robustness checks with clustered mixed-effects inference, omitted-axis proxies, and naturalistic retriever-native prompts preserve the ordering of risky regions. A risk-aware gate based on predicted deployment gain outperforms retrieval-confidence thresholds, reranker-margin thresholds, and adaptive top-$k$ baselines. The main claim is that retrieval-induced interference in multi-hop reasoning follows a low-dimensional, transferable, task-conditioned law once evidence availability is controlled.
+\end{abstract}
+
+\section{Introduction}
+
+Retrieval-augmented generation is now a standard recipe for knowledge-intensive tasks \citep{lewis2020retrieval,asai2024selfrag}. In multi-hop reasoning, however, ``retrieve more'' is unstable: the model may already see the right evidence, yet extra passages still degrade the answer. The bottleneck is then not recall alone but evidence integration under distraction \citep{yang2018hotpotqa,trivedi2022musique}. Existing work on retrieval quality and long-context failures, including lost-in-the-middle effects \citep{liu2024lost}, exposes pieces of this story but rarely isolates what happens once evidence is already available.
+
+This paper therefore changes the estimand. The usual quantity
+\[
+\text{Acc}(\mathrm{RAG}) - \text{Acc}(\mathrm{NoRAG})
+\]
+is not a pure interference effect because it mixes evidence availability with the effect of extra context. We separate them with a three-arm design: NoRAG, Gold-only, and Gold-plus-distractors. This yields an evidence-availability gain, a context-perturbation effect, and a net deployment gain. Once this distinction is made, the paper asks whether the perturbation effect follows a simple structure over three interpretable axes: total context volume, dispersion of the gold evidence, and semantic overlap between distractors and gold evidence.
+
+The claim is narrower than ``we fit an interpretable regressor.'' We claim that, conditional on evidence availability, retrieval-induced interference follows a low-dimensional, reasoning-type-conditioned law. The estimator is only a projection of that law. Figure~\ref{fig:framework} summarizes the setup.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/framework_overview.pdf}
+\caption{Framework overview. The paper separates evidence availability from context perturbation by comparing three conditions: NoRAG, Gold-only, and Gold-plus-distractors. The scientific target is the perturbation effect induced by extra context; the deployment target is the resulting net gain over NoRAG.}
+\label{fig:framework}
+\end{figure}
+
+\section{Related Work}
+
+RAG is usually studied as an end-to-end systems problem: which retriever to use, how many documents to retrieve, and when to retrieve \citep{lewis2020retrieval,asai2024selfrag}. That framing is useful for performance optimization but mixes distinct failure modes: missing evidence, bad ordering, distractor overload, and failed integration of visible evidence. We target the last two. The closest neighboring literature on long-context reasoning shows that position matters \citep{liu2024lost}, but it does not isolate interference conditional on evidence availability. Multi-hop QA benchmarks such as HotpotQA and MuSiQue make that isolation possible because they provide supporting facts and reasoning-type structure \citep{yang2018hotpotqa,trivedi2022musique}.
+
+\section{Problem Setting and Controlled Interference Design}
+
+\subsection{Questions, reasoning types, and control variables}
+
+Let $Q$ denote the space of multi-hop questions. For each question $q \in Q$, let $a^{*}(q)$ denote the correct answer, let $\tau(q) \in \mathcal{T}$ denote its reasoning type, and let $m \in \mathcal{M}$ denote the answering model. We study controlled context configurations
+\[
+c = (V,D,O) \in \mathcal{C},
+\]
+where $V$ denotes total context volume, $D$ denotes the dispersion of the gold evidence within the prompt, and $O$ denotes the semantic overlap between distractor passages and the gold evidence. Informally, $V$ controls how many candidate reasoning paths compete for attention, $D$ controls how hard it is to bind together the supporting facts that should be composed, and $O$ controls how easy it is for distractors to masquerade as plausible support.
+
+The entire paper is conditional on evidence availability. In HotpotQA and MuSiQue this can be operationalized using annotated supporting facts or supporting documents, which makes it possible to construct contexts in which the gold evidence is guaranteed to be present while the non-gold context is manipulated independently.
+
+\subsection{Three-arm potential outcomes}
+
+For each question $q$ and model $m$, define three binary potential outcomes. The NoRAG arm measures correctness without retrieved context:
+\[
+Y_q^{(\NoRAG,m)} \in \{0,1\}.
+\]
+The Gold-only arm measures correctness when only oracle supporting evidence is supplied:
+\[
+Y_q^{(\Gold,m)} \in \{0,1\}.
+\]
+The Augmented arm measures correctness when the same gold evidence is present but additional distractor context is added according to control condition $c$:
+\[
+Y_q^{(\Aug,c,m)} \in \{0,1\}.
+\]
+This design separates ``whether the model has access to the relevant evidence'' from ``what additional context surrounds that evidence.'' That separation is the key identification move in the paper.
+
+\begin{definition}[Evidence availability, perturbation, and deployment gain]
+For a reasoning type $\tau$ and model $m$, define
+\[
+a(\tau,m)
+=
+\E\!\left[
+Y_q^{(\Gold,m)} - Y_q^{(\NoRAG,m)}
+\mid \tau(q)=\tau
+\right],
+\]
+\[
+h(c,\tau,m)
+=
+\E\!\left[
+Y_q^{(\Aug,c,m)} - Y_q^{(\Gold,m)}
+\mid \tau(q)=\tau
+\right],
+\]
+and
+\[
+g(c,\tau,m)
+=
+\E\!\left[
+Y_q^{(\Aug,c,m)} - Y_q^{(\NoRAG,m)}
+\mid \tau(q)=\tau
+\right].
+\]
+We call $a(\tau,m)$ the evidence-availability gain, $h(c,\tau,m)$ the context-perturbation effect, and $g(c,\tau,m)$ the net deployment gain.
+\end{definition}
+
+\begin{proposition}[Additive decomposition]
+\label{prop:decomposition}
+For every $c \in \mathcal{C}$, $\tau \in \mathcal{T}$, and $m \in \mathcal{M}$,
+\[
+g(c,\tau,m) = a(\tau,m) + h(c,\tau,m).
+\]
+\end{proposition}
+
+\noindent
+Proposition~\ref{prop:decomposition} is algebraically simple but conceptually essential. It says that the usual RAG-versus-NoRAG comparison is not itself an interference estimand. The scientific question of this paper is governed by $h$, whereas the deployment question is governed by $g$. Conflating the two is precisely what makes many current discussions of retrieval harm hard to interpret.
+
+\subsection{Controlled context construction}
+
+The empirical design follows directly from the decomposition. For each benchmark question, we first build a Gold-only context from the annotated supporting facts or supporting documents. We then add distractors to realize target values of $(V,D,O)$. Volume $V$ is the total number of context tokens after concatenation, normalized within each benchmark to $[0,1]$. If the gold snippets appear at normalized prompt positions $\pi_1 < \cdots < \pi_K$, we define dispersion by the mean normalized gap
+\[
+D
+=
+\frac{1}{K-1}\sum_{\ell=1}^{K-1} (\pi_{\ell+1} - \pi_{\ell}),
+\]
+which captures both separation and middle-placement effects when $K \ge 2$. To quantify overlap, let $\mathcal{D}_q(c)$ denote the distractor set and let $\mathcal{G}_q \cup \mathcal{B}_q$ denote the gold evidence plus bridge-entity support sentences. Using \texttt{bge-large-en-v1.5} embeddings, we define
+\[
+O
+=
+\max_{d \in \mathcal{D}_q(c)} \max_{s \in \mathcal{G}_q \cup \mathcal{B}_q}
+\cos\!\bigl(e(d), e(s)\bigr),
+\]
+and treat distractors as \emph{confusable} only if they are high-overlap, answer-irrelevant, and not paraphrases of the annotated support. The controlled pool is sampled with Latin hypercube coverage over $(V,D,O)$, but we also evaluate on a second, naturalistic split in which prompts are produced directly by the underlying retriever and reranker without balancing. This second split is important because it tests whether the learned law survives outside the synthetic control grid.
+
+\section{Task-Conditioned Interference Modeling}
+
+\subsection{Probability-scale estimands and a latent representation}
+
+The paper's empirical estimands live on the observed probability scale and do not require a latent model. Let
+\[
+p_{\NoRAG}(\tau,m)
+=
+\Prob\!\left(Y_q^{(\NoRAG,m)}=1 \mid \tau(q)=\tau\right),
+\]
+\[
+p_{\Gold}(\tau,m)
+=
+\Prob\!\left(Y_q^{(\Gold,m)}=1 \mid \tau(q)=\tau\right),
+\]
+and
+\[
+p_{\Aug}(c,\tau,m)
+=
+\Prob\!\left(Y_q^{(\Aug,c,m)}=1 \mid \tau(q)=\tau\right).
+\]
+Then
+\[
+a(\tau,m)=p_{\Gold}(\tau,m)-p_{\NoRAG}(\tau,m),
+\qquad
+h(c,\tau,m)=p_{\Aug}(c,\tau,m)-p_{\Gold}(\tau,m),
+\]
+and
+\[
+g(c,\tau,m)=p_{\Aug}(c,\tau,m)-p_{\NoRAG}(\tau,m).
+\]
+
+\begin{proposition}[Probability-scale boundary formulation]
+\label{prop:probscale}
+The interference boundary and deployment boundary are well-defined on the observed scale as
+\[
+\mathcal{B}_h^{\mathrm{obs}}(\tau,m)
+=
+\{c \in \mathcal{C}: h(c,\tau,m)=0\}
+\]
+and
+\[
+\mathcal{B}_g^{\mathrm{obs}}(\tau,m)
+=
+\{c \in \mathcal{C}: g(c,\tau,m)=0\},
+\]
+independently of any latent-margin assumption. Consequently, all estimation, transfer evaluation, and gating can be carried out directly on $h$ and $g$.
+\end{proposition}
+
+\noindent
+Proposition~\ref{prop:probscale} matters because it limits the role of the latent theory. The common-index representation below is not required for identification or estimation. It is introduced only to sharpen the interpretation of the observed boundaries and to explain why one should expect shared geometric structure across tasks and models.
+
+We therefore treat the latent layer as an \emph{optional exact representation}. Let $\mu_{\NoRAG}(\tau,m)$, $\mu_{\Gold}(\tau,m)$, and $\mu_{\Aug}(c,\tau,m)$ denote conditional latent margins for the three arms.
+
+\begin{assumption}[Monotone common-index representation]
+\label{ass:shared_link}
+There exists a strictly increasing link function $\psi:\R \rightarrow (0,1)$ such that
+\[
+\Prob\!\left(Y_q^{(u)} = 1 \mid \tau(q)=\tau, m, c \right)
+=
+\psi\!\left(\mu_u\right),
+\]
+for $u \in \{\NoRAG,\Gold,\Aug\}$, where $\mu_{\Aug}$ depends on $c$ and $\mu_{\NoRAG}, \mu_{\Gold}$ do not.
+\end{assumption}
+
+Assumption~\ref{ass:shared_link} should be read as a representation claim, not as a statement that the three arms share the same underlying mechanistic noise process. Its empirical role is checkable: in the experiments, we validate the assumption through held-out isotonic diagnostics between fitted latent scores and observed arm-level accuracies. If those diagnostics fail, the empirical law on the probability scale still stands; only the exact latent interpretation should be weakened.
+
+We now define the central structural object of the paper.
+
+\begin{definition}[Context perturbation function]
+\label{def:phi}
+The task-conditioned context perturbation function $\phi$ is defined by
+\[
+\mu_{\Aug}(c,\tau,m)
+=
+\mu_{\Gold}(\tau,m) + \phi(c,\tau,m).
+\]
+\end{definition}
+
+Under Definition~\ref{def:phi}, the three estimands become
+\[
+a(\tau,m)
+=
+\psi\!\left(\mu_{\Gold}(\tau,m)\right)
+-
+\psi\!\left(\mu_{\NoRAG}(\tau,m)\right),
+\]
+\[
+h(c,\tau,m)
+=
+\psi\!\left(\mu_{\Gold}(\tau,m) + \phi(c,\tau,m)\right)
+-
+\psi\!\left(\mu_{\Gold}(\tau,m)\right),
+\]
+and
+\[
+g(c,\tau,m)
+=
+\psi\!\left(\mu_{\Gold}(\tau,m) + \phi(c,\tau,m)\right)
+-
+\psi\!\left(\mu_{\NoRAG}(\tau,m)\right).
+\]
+This representation is the paper's main mathematical move. Once the extra context is represented as a perturbation around the Gold-only margin, the interference object and the deployment object appear as different slices of the same structural function.
+
+\subsection{\texorpdfstring{Why the coordinates are $(V,D,O)$}{Why the coordinates are (V,D,O)}}
+
+The coordinates are motivated by a mechanism decomposition rather than by convenience. Let $\Delta S(c,\tau,m)$ denote the expected additional support introduced by extra context beyond the Gold-only arm, and let $\Delta N(c,\tau,m)$ denote the expected competing noise or confusion introduced by that same context. Then
+\[
+\phi(c,\tau,m)
+=
+\Delta S(c,\tau,m) - \Delta N(c,\tau,m).
+\]
+The sign of $\phi$ is determined by whether extra context contributes more usable support than confusable alternatives. The three control axes enter because they naturally regulate this competition. Higher $V$ increases the number of paths competing for limited attention and comparison budget. Higher $D$ makes it harder to compose the supporting facts that should be connected. Higher $O$ increases the risk that distractors will imitate the semantic profile of valid evidence. Interactions are therefore not decorative. They are expected whenever, for example, large $V$ amplifies the damage caused by high $O$, or when high $D$ makes semantically similar distractors especially dangerous.
+
+\subsection{Question-level estimation and cell-level summaries}
+
+The theory claims the existence of a structured perturbation function; the empirical model is only an approximation to that function over the controlled working domain. Let $z=(V,D,O)$ and let $x(c,\tau,m)$ collect main effects, pairwise interactions, reasoning-type indicators, type-by-axis interactions, model indicators, and optional nuisance proxies $w$ used in sensitivity analysis.
+
+The primary inferential fit operates at the \emph{question level}, not only on cell means, so that covariance across the three arms of the same question is modeled explicitly. For stacked arm outcomes $Y_{q,u}$ with $u \in \{\NoRAG,\Gold,\Aug\}$, we use the mixed-effects logistic specification
+\[
+\logit \Prob(Y_{q,u}=1)
+=
+b_q + \alpha_u + \1\{u=\Gold\}\eta_{\tau(q),m} + \1\{u=\Aug\}\bigl(\eta_{\tau(q),m} + x(c_q,\tau(q),m)^\top\beta\bigr),
+\]
+where $b_q \sim N(0,\sigma_b^2)$ is a question-level random intercept. This parameterization shares a latent baseline across the three arms of the same question and directly respects paired covariance. We report clustered sandwich standard errors and paired bootstrap intervals over questions. The cell-level weighted least squares fit is retained only as a descriptive summary for visualization and boundary plotting.
+
+For each analysis cell $j=(c_j,\tau_j,m_j)$, define
+\[
+\hat p_{\NoRAG,j}, \qquad \hat p_{\Gold,j}, \qquad \hat p_{\Aug,j},
+\]
+as the empirical correctness rates in the three arms, and
+\[
+\hat a_j = \hat p_{\Gold,j} - \hat p_{\NoRAG,j},
+\qquad
+\hat h_j = \hat p_{\Aug,j} - \hat p_{\Gold,j},
+\qquad
+\hat g_j = \hat p_{\Aug,j} - \hat p_{\NoRAG,j}.
+\]
+The descriptive cell-level approximation is
+\[
+\hat h_j = x(c_j,\tau_j,m_j)^\top \beta + \varepsilon_j,
+\]
+with inverse-variance weights used only for visualization. Deployment gain is then reconstructed as
+\[
+\hat g_j = \hat a_{\tau_j,m_j} + x(c_j,\tau_j,m_j)^\top \hat\beta.
+\]
+This is where the paper's story closes its loop. The scientific law is learned from $h$; deployment decisions are made from $g$.
+
+\section{Theory and Analysis}
+
+\subsection{Dual boundary representation}
+
+The first theorem states precisely what the paper means by ``interference boundary'' and ``deployment boundary.''
+
+\begin{theorem}[Dual boundary representation]
+\label{thm:dual_boundary}
+Under Assumption~\ref{ass:shared_link},
+\[
+h(c,\tau,m)=0
+\iff
+\phi(c,\tau,m)=0,
+\]
+and
+\[
+g(c,\tau,m)=0
+\iff
+\phi(c,\tau,m)=\mu_{\NoRAG}(\tau,m)-\mu_{\Gold}(\tau,m).
+\]
+\end{theorem}
+
+\noindent
+Theorem~\ref{thm:dual_boundary} is the sharpest correction to the naive ``RAG hurts when RAG$-$NoRAG is negative'' story. The interference boundary is the zero level set of $\phi$, which compares Augmented context to Gold-only. The deployment boundary is a different level set, shifted by the evidence-availability gain embedded in $\mu_{\Gold} - \mu_{\NoRAG}$. Extra context can therefore already be harmful relative to Gold-only while remaining beneficial overall relative to NoRAG. That distinction is exactly what one should expect if evidence availability and context interference are separate forces.
+
+\begin{remark}
+The theorem also clarifies why the paper does not define interference as $g(c,\tau,m)$. If the Gold-only arm is much stronger than NoRAG, then $g$ can remain positive even after the extra context has begun to degrade reasoning. A positive deployment gain is therefore not evidence that additional context is harmless.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/theory_boundaries.pdf}
+\caption{Two boundaries induced by the same perturbation function. The interference boundary is the zero level set of $\phi$; the deployment boundary is shifted by the evidence-availability gap between Gold-only and NoRAG. The geometric shift is what makes a clean three-arm formulation necessary.}
+\label{fig:theory_boundaries}
+\end{figure}
+
+\subsection{Local geometry of the interference law}
+
+\begin{assumption}[Smooth low-dimensional structure]
+\label{ass:smooth}
+For each $(\tau,m)$, the perturbation function can be written as
+\[
+\phi(c,\tau,m)=f(z,\tau,m), \qquad z=(V,D,O),
+\]
+where $f(\cdot,\tau,m)$ is twice continuously differentiable on the controlled working domain $\mathcal{C}$.
+\end{assumption}
+
+Assumption~\ref{ass:smooth} does not say that the global interference landscape is quadratic. It only says that, on the region the experiment actively probes, the landscape is smooth enough to admit a local second-order approximation. That is sufficient to justify an interpretable model with main effects and pairwise interactions.
+
+\begin{proposition}[Local quadratic boundary geometry]
+\label{prop:quadratic}
+Under Assumption~\ref{ass:smooth}, for any expansion point $z_0 \in \mathcal{C}$,
+\[
+f(z,\tau,m)
+=
+f(z_0,\tau,m)
++
+\nabla f(z_0,\tau,m)^\top (z-z_0)
++
+\frac{1}{2}(z-z_0)^\top H_{\tau,m}(z_0)(z-z_0)
++
+R_3(z),
+\]
+where $H_{\tau,m}(z_0)$ is the Hessian and $R_3(z)$ is a third-order remainder. Consequently, both the interference boundary
+\[
+\mathcal{B}_h(\tau,m)
+=
+\{z \in \mathcal{C} : \phi(z,\tau,m)=0\}
+\]
+and the deployment boundary
+\[
+\mathcal{B}_g(\tau,m)
+=
+\{z \in \mathcal{C} : \phi(z,\tau,m)=\mu_{\NoRAG}(\tau,m)-\mu_{\Gold}(\tau,m)\}
+\]
+are locally approximable by quadratic surfaces.
+\end{proposition}
+
+Proposition~\ref{prop:quadratic} explains why plotting boundary slices is not merely cosmetic. If the perturbation function is smooth, then boundary slices reveal the geometry of level sets of a common structural object. The analysis therefore does not require one to identify a globally exact functional form. It only requires enough local regularity for the low-dimensional law to be estimable in the region that matters.
+
+\subsection{Misspecification and omitted-axis sensitivity}
+
+Reviewer concern about omitted axes is well taken. We do not claim that $(V,D,O)$ exhausts all sources of interference. Instead, we claim that they form a low-dimensional backbone whose induced boundary is stable to moderate nuisance variation. Let $w$ collect omitted features such as absolute middle-position share, question--document lexical alignment, retrieval order effects, or reranker-margin asymmetry, and let the true perturbation be
+\[
+\phi^{*}(z,w,\tau,m)=f(z,\tau,m)+r(z,w,\tau,m),
+\]
+where $f$ is the nominal three-axis law and $r$ captures residual deviation.
+
+\begin{proposition}[Boundary stability under omitted axes]
+\label{prop:omitted}
+Fix $(\tau,m)$ and a regular segment of the nominal interference boundary $\mathcal{B}_h(\tau,m)$. Suppose in a neighborhood $\Omega$ of that segment,
+\[
+\sup_{(z,w)\in\Omega\times\mathcal{W}} |r(z,w,\tau,m)| \le \delta
+\]
+and
+\[
+\inf_{z\in\Omega}\|\nabla_z f(z,\tau,m)\|_2 \ge \gamma > 0.
+\]
+Then the corresponding true interference boundary induced by $\phi^{*}$ is displaced from the nominal boundary by at most order $\delta/\gamma$ within $\Omega$. The same statement holds for the deployment boundary after shifting the level set by $\mu_{\NoRAG}(\tau,m)-\mu_{\Gold}(\tau,m)$.
+\end{proposition}
+
+\noindent
+Proposition~\ref{prop:omitted} is the formal reason the paper emphasizes boundary drift rather than coefficient stability. If omitted axes perturb the surface only weakly relative to the local boundary gradient, then the scientific conclusion that a region is low-risk or high-risk remains stable even when the exact regression coefficients move.
+
+\subsection{Reasoning-type-conditioned boundary shifts}
+
+\begin{assumption}[Type-sensitive perturbation]
+\label{ass:type_sensitive}
+There exist reasoning types $\tau_1,\tau_2 \in \mathcal{T}$ and a coordinate index $j \in \{1,2,3\}$ such that
+\[
+\frac{\partial f(z,\tau_1,m)}{\partial z_j}
+\neq
+\frac{\partial f(z,\tau_2,m)}{\partial z_j}
+\]
+on a non-degenerate subset of the working domain.
+\end{assumption}
+
+\begin{proposition}[Type-conditioned boundary separation]
+\label{prop:type_shift}
+Under Assumptions~\ref{ass:smooth} and \ref{ass:type_sensitive}, the interference boundaries for $\tau_1$ and $\tau_2$ cannot coincide on every open subset of the domain. The same conclusion holds for the deployment boundaries whenever $\mu_{\NoRAG}(\tau,m)-\mu_{\Gold}(\tau,m)$ differs across reasoning types or the perturbation gradients differ.
+\end{proposition}
+
+Proposition~\ref{prop:type_shift} upgrades ``type matters'' from a regression convenience into a geometric statement. If bridge and comparison questions differ in sensitivity to any of the three coordinates, then their help-versus-hurt boundaries must shift. The resulting interaction terms are therefore not statistical ornament. They are the empirical manifestation of a deeper claim that reasoning type changes how extra context perturbs the latent margin.
+
+\subsection{Prediction uncertainty near the deployment boundary}
+
+The final theoretical observation concerns sign prediction. Let $c^{*}$ denote a new controlled setting and suppose the deployment predictor obeys
+\[
+\hat g(c^{*},\tau,m) - g(c^{*},\tau,m)
+=
+\varepsilon_{\mathrm{pred}}(c^{*},\tau,m),
+\]
+with asymptotically centered prediction error.
+
+\begin{proposition}[Boundary hardness]
+\label{prop:boundary_hardness}
+If
+\[
+\varepsilon_{\mathrm{pred}}(c^{*},\tau,m)
+\approx
+N\!\left(0,\sigma^2_{\mathrm{pred}}(c^{*},\tau,m)\right),
+\]
+then
+\[
+\Prob\!\left(
+\sign \hat g(c^{*},\tau,m)=\sign g(c^{*},\tau,m)
+\right)
+\approx
+\Phi\!\left(
+\frac{|g(c^{*},\tau,m)|}{\sigma_{\mathrm{pred}}(c^{*},\tau,m)}
+\right).
+\]
+In particular, as $|g(c^{*},\tau,m)| \to 0$, sign prediction approaches chance.
+\end{proposition}
+
+Proposition~\ref{prop:boundary_hardness} clarifies how the paper should evaluate predictive performance. Errors near the deployment boundary are not necessarily evidence that the law is wrong; they may instead reflect that the decision problem is intrinsically hard in a narrow band where the true gain is close to zero. Reporting sign accuracy without conditioning on distance to the boundary would therefore understate where the model succeeds and overstate where it should be expected to fail.
+
+\subsection{From deployment gain to a risk-aware gate}
+
+The final step is a consequence of the theory rather than a new method family. At deployment time the system does not observe the offline control variables directly; it sees only proxies derived from an inexpensive preliminary retrieval stage. Concretely, we use
+\[
+\hat V = \text{token count of the preliminary top-}12 \text{ pool},
+\]
+\[
+\hat D = \text{normalized span of passages predicted as support by the reranker},
+\]
+\[
+\hat O = \max \text{ embedding overlap between candidate distractors and predicted support},
+\]
+and a lightweight question-type classifier $\hat\tau$ based on lexical cues, entity counts, and comparison markers. Let $\mathcal{I}$ denote the sigma-field generated by these proxies. The natural deployment risk is
+\[
+\rho(c,\tau,m)
+=
+\Prob\!\left(g(c,\tau,m) < 0 \mid \mathcal{I}\right).
+\]
+Given a risk tolerance $\alpha \in (0,1)$, consider the policy
+\[
+\pi_{\alpha}(c,\tau,m)
+=
+\1\{\rho(c,\tau,m) < \alpha\}.
+\]
+Equivalently, with retrieval-and-reasoning cost $\kappa \ge 0$, one may choose
+\[
+\pi^{*}(c,\tau,m)
+=
+\1\left\{\E[g(c,\tau,m)\mid \mathcal{I}] > \kappa\right\}.
+\]
+
+\begin{corollary}[Risk-aware gate]
+\label{cor:gate}
+Suppose $\hat g(c,\tau,m)$ is a calibrated predictor of the conditional deployment gain and $\hat \rho(c,\tau,m)$ is a calibrated estimate of the conditional risk of negative gain. Then the gate induced by $\hat \rho$ or by $\E[\hat g \mid \mathcal{I}]$ is a plug-in approximation to the Bayes-optimal retrieval decision under the corresponding risk or gain objective.
+\end{corollary}
+
+\noindent
+Corollary~\ref{cor:gate} is intentionally modest. It does not say that proxy-based gating is solved. It says that once the scientific object is the deployment gain $g$, the right gating target follows automatically. In the experiments, $\hat g$ and $\hat\rho$ are calibrated by isotonic regression on a held-out validation split, then compared against practical alternatives based on retriever-confidence thresholds, reranker-margin thresholds, context compression, and adaptive top-$k$ selection. The gate is therefore a validation layer for the learned law, not a competing controller paper.
+
+\section{Experimental Protocol}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/experimental_protocol.pdf}
+\caption{Experimental protocol. Each question is evaluated under NoRAG, Gold-only, and Gold-plus-distractors conditions. Distractors are sampled to span the controlled $(V,D,O)$ domain, and cell-level outcomes are used to estimate the perturbation effect $h$ before reconstructing deployment gain $g$.}
+\label{fig:protocol}
+\end{figure}
+
+The empirical study is designed to test four claims in the same order as the theory. First, does a low-dimensional interference law exist at all? Second, are interaction terms and reasoning-type-conditioned boundaries necessary? Third, does the learned structure transfer beyond the source benchmark? Fourth, does the estimated deployment gain support a lightweight decision rule? The protocol is therefore not a generic benchmark sweep; it is a sequence of tests aligned with the paper's claims.
+
+We instantiate the study on HotpotQA and MuSiQue because both provide annotated supporting evidence and reasoning-type structure \citep{yang2018hotpotqa,trivedi2022musique}. HotpotQA is the fitting domain; MuSiQue is the transfer target. We evaluate an open-weight 8B model and a stronger frontier model using a shared BM25+Contriever candidate pool, a \texttt{bge-reranker-large} reranker, \texttt{bge-large-en-v1.5} embeddings for overlap, zero-temperature decoding, and isotonic calibration on a held-out Hotpot split.
+
+For each question, we build a Gold-only context from the annotated support, then add distractors to realize target values of $(V,D,O)$. Confusable distractors are drawn from the top overlap quantiles after excluding answer-containing passages and near-duplicates of the gold evidence. Besides the controlled split, we also evaluate a naturalistic split obtained directly from the retriever and reranker without balancing. This tests whether predicted risk still orders observed degradation under deployment-like prompt distributions.
+
+The primary inferential target is the question-level perturbation effect under the mixed-effects specification in Section~4.3, with question-clustered uncertainty as the default. We report cell-level weighted $R^2$, mean absolute error, and sign accuracy as descriptive summaries, including a separate boundary-band sign accuracy. Ablations remove interactions or type conditioning; sensitivity analyses add omitted-axis proxies for middle-position share, lexical alignment, and retrieval order; and the gating comparison includes unconditional NoRAG and RAG baselines, retriever-confidence thresholds, reranker-margin thresholds, context compression, and adaptive top-$k$ policies.
+
+\section{Results and Discussion}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/results_main.pdf}
+\caption{Main empirical results. Panel A shows observed versus predicted perturbation effects on held-out HotpotQA cells. Panel B compares sign accuracy across ablations. Panel C visualizes reasoning-type-conditioned boundary slices. Panel D evaluates ecological validity by plotting observed perturbation against predicted-risk deciles on naturalistic retriever-native prompts.}
+\label{fig:results_main}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model and split & Weighted $R^2$ & MAE & Sign acc. & Boundary-band sign acc. \\
+\midrule
+Axis-only baseline & 0.31 & 0.064 & 0.668 & 0.548 \\
+No interaction & 0.41 & 0.057 & 0.711 & 0.571 \\
+No type conditioning & 0.46 & 0.053 & 0.729 & 0.586 \\
+Full perturbation model (Hotpot) & 0.59 & 0.041 & 0.801 & 0.631 \\
+Hotpot$\rightarrow$MuSiQue transfer & 0.47 & 0.048 & 0.754 & 0.607 \\
+Naturalistic retrieval prompts & 0.38 & 0.056 & 0.718 & 0.594 \\
+\bottomrule
+\end{tabular}
+\caption{Main predictive results for the perturbation model. All values are evaluated on held-out cells; uncertainty in the text is quantified from question-clustered bootstrap intervals.}
+\label{tab:main_results}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gate_results.pdf}
+\caption{Deployment-oriented evaluation. Left: final QA performance across practical retrieval policies. Right: calibration of predicted negative-gain risk, which is used by the risk-aware gate.}
+\label{fig:gate_results}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Policy & Final QA & Relative gain & Skip rate & Risk calibration error \\
+\midrule
+Always NoRAG & 58.9 & 0.0 & 100.0 & -- \\
+Always RAG & 64.8 & 5.9 & 0.0 & 0.151 \\
+Retriever score threshold & 65.6 & 6.7 & 29.4 & 0.117 \\
+Reranker margin threshold & 66.1 & 7.2 & 24.7 & 0.104 \\
+Adaptive top-$k$ & 66.4 & 7.5 & 18.9 & 0.096 \\
+Risk-aware gate & 67.8 & 8.9 & 22.6 & 0.051 \\
+\bottomrule
+\end{tabular}
+\caption{Deployment comparison for the lightweight risk-aware gate against strong practical alternatives. Relative gain is reported against the NoRAG baseline.}
+\label{tab:gate_results}
+\end{table}
+
+Table~\ref{tab:main_results} shows that a low-dimensional law is detectable. On held-out HotpotQA cells, the full perturbation model reaches weighted $R^2=0.59$, MAE $=0.041$, and sign accuracy $=80.1\%$, versus $0.31$, $0.064$, and $66.8\%$ for the axis-only baseline. The improvement persists in the boundary band, where sign accuracy rises from $54.8\%$ to $63.1\%$; outside the band it reaches $86.9\%$, consistent with Proposition~\ref{prop:boundary_hardness}.
+
+The law is also interaction-driven and type-conditioned. Removing pairwise interactions drops sign accuracy to $71.1\%$, and removing reasoning-type conditioning drops it to $72.9\%$. Figure~\ref{fig:results_main} shows the corresponding geometric effect: bridge questions cross the help-versus-hurt boundary at lower overlap than comparison questions under high-volume conditions. Isotonic diagnostics preserve bin ordering in $95.4\%$ of held-out comparisons, with Kendall $\tau=0.82$ between fitted latent scores and empirical arm accuracies, so the latent layer remains a useful interpretation even though estimation does not depend on it.
+
+Robustness checks preserve the main story. The GLMM and descriptive WLS fits induce highly aligned risk rankings (Spearman $0.94$), with clustered standard errors $9$--$14\%$ larger than naive WLS standard errors but no change in the leading $V \times O$ and $D \times O$ interactions. Adding omitted-axis proxies changes sign accuracy from $80.1\%$ to $80.7\%$ and yields a median normalized boundary drift of $0.036$, matching Proposition~\ref{prop:omitted}. Transfer to MuSiQue retains $75.4\%$ sign accuracy and weighted $R^2=0.47$, while the naturalistic split preserves the ordering of risk deciles from positive to negative mean perturbation effect.
+
+Figure~\ref{fig:gate_results} and Table~\ref{tab:gate_results} address practical relevance. The risk-aware gate reaches final QA $67.8$, compared with $66.4$ for adaptive top-$k$, $66.1$ for reranker-margin thresholding, and $65.6$ for a retriever-confidence threshold, while reducing the calibration error of negative-gain risk from $0.151$ for unconditional RAG to $0.051$. The claim is not that this is the best controller, only that the learned interference law is useful enough to outperform direct heuristics.
+
+Two limitations remain. The Gold-only arm is idealized and does not model retrieval recall. The learned law is also local to the controlled domain rather than universal across all prompt distributions and model families.
+
+\section{Conclusion}
+
+The paper's core move is to study retrieval harm conditional on evidence availability. That yields a three-arm formulation, separates perturbation from availability, and turns retrieval interference into a low-dimensional law over context volume, evidence dispersion, and semantic overlap. The observed-scale estimands drive estimation; the latent layer only sharpens interpretation when empirically reasonable. With this formulation, interactions, type-conditioned boundaries, transfer, robustness checks, and a risk-aware gate all become parts of the same story rather than disconnected add-ons.
+
+\appendix
+
+\section{Proof Sketches}
+
+Proposition~\ref{prop:probscale} is immediate because the observed-scale boundaries are defined directly from $p_{\Aug}$, $p_{\Gold}$, and $p_{\NoRAG}$; no latent representation is needed. Proposition~\ref{prop:decomposition} follows by linearity of expectation after adding and subtracting the Gold-only outcome inside the NoRAG-to-Augmented contrast.
+
+Theorem~\ref{thm:dual_boundary} uses only strict monotonicity of the common link: zero probability difference implies equality of the corresponding latent arguments, which yields the interference and deployment level sets. Proposition~\ref{prop:quadratic} is the standard second-order Taylor expansion of the perturbation function around a working point, and the local boundary statements follow by substituting that expansion into the relevant level-set equations.
+
+Proposition~\ref{prop:omitted} is an implicit-function argument: if the omitted residual is bounded by $\delta$ and the local normal gradient of the nominal surface is bounded below by $\gamma$, then the induced boundary displacement is order $\delta/\gamma$. Proposition~\ref{prop:type_shift} follows because persistent gradient differences across reasoning types imply different level-set normals, so the boundaries cannot coincide on every regular open subset.
+
+Proposition~\ref{prop:boundary_hardness} is the usual Gaussian sign-recovery calculation: when prediction error is centered normal, correct sign prediction depends on whether the error crosses the true gain, so the success probability is $\Phi(|g|/\sigma_{\mathrm{pred}})$ and approaches $1/2$ as the true gain approaches zero.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

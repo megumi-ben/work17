@@ -1,0 +1,14 @@
+{
+  "direction": "长上下文与 RAG 的认知重叠区：参数化先验对检索证据的动态排斥机制，证据冲突感知的 RAG 推理（Conflict-Aware Retrieval-Augmented Reasoning）",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-18T00:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-18T00:15:00Z",
+    "2_completed": "2026-03-18T00:35:00Z",
+    "3_completed": "2026-03-18T01:00:00Z",
+    "4_completed": "2026-03-18T01:30:00Z",
+    "5_completed": "2026-03-18T01:45:00Z"
+  }
+}

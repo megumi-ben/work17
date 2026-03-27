@@ -1,0 +1,12 @@
+\begin{tabular}{lcccc}
+\toprule
+Strategy & Accuracy & Faithfulness & Mean docs & Docs saved vs. Fixed-8 \\
+\midrule
+Fixed 4 & 0.687 & 0.709 & 4.0 & 50.0\% \\
+Fixed 8 & 0.724 & 0.732 & 8.0 & 0.0\% \\
+Retriever threshold & 0.705 & 0.721 & 6.3 & 21.3\% \\
+Uncertainty stop & 0.712 & 0.728 & 5.8 & 27.5\% \\
+ED50 stop & 0.731 & 0.740 & 4.9 & 38.8\% \\
+Oracle 12 & 0.738 & 0.744 & 12.0 & -50.0\% \\
+\bottomrule
+\end{tabular}

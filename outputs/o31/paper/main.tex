@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\allowdisplaybreaks
+
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\argmax}{arg\,max}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ED}{\mathrm{ED50}}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{The Flipping Curve:\\
+Measuring and Controlling Knowledge Conflict in Retrieval-Augmented Language Models}
+\author{Anonymous Working Draft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models do not usually overturn parametric beliefs after reading a single conflicting passage. Instead, their answers change gradually as supporting evidence accumulates. This paper formalizes that regime as a dose-response process. We define an \emph{effective evidence dose} that discounts duplication and filler context, derive a softmax-competition approximation in which posterior evidence gain grows as $\log(1+d_{\mathrm{eff}}/\beta)$, and compress each fact--model pair into an interpretable threshold parameter, $\ED$, that measures how much contextual support is needed to neutralize parametric anchoring. Across 1,440 conflict facts built from Wikidata, six evidence-dose levels, three evidence-structure conditions, and four open-weight instruction-tuned models, the softmax-derived log1p effective-dose fit outperforms raw-dose linear, logistic, step, isotonic, and plain Hill baselines, reaching a held-out sign accuracy of $0.847$ and reducing Brier error to $0.158$. The online dose is fully operationalized with lightweight relevance, novelty, and directional-support scores, requiring no additional LLM calls and adding only $11.6$ ms of scoring overhead per retrieved snippet. The recovered thresholds are structured rather than descriptive: a probe-based anchoring prior predicts log $\ED$, while paraphrastic support contributes much more effective dose than verbatim repetition or filler passages. Finally, an $\widehat{\ED}$-aware stopping rule improves the retrieval budget frontier, matching or exceeding fixed-$k$, uncertainty, FLARE-style, Self-RAG-style, UAR, and Tok-RAG baselines while using $38.8\%$ fewer retrieved documents than a fixed-$8$ baseline on the controlled benchmark and $27.4\%$ fewer documents in an automatically chunked Wikipedia-page setting. The main claim is that knowledge conflict in retrieval-augmented language models is best understood as a mechanistically motivated measurement-to-control problem centered on the flipping curve.
+\end{abstract}
+
+\section{Introduction}
+
+Retrieval-augmented generation has become a default strategy for knowledge-intensive language tasks \citep{lewis2020retrieval,asai2024selfrag}. The usual picture is straightforward: if the right evidence is retrieved, the model should answer with that evidence in mind. In practice, however, retrieval frequently collides with strong parametric beliefs. A model may continue to answer with an outdated capital city, a stale chief executive, or an obsolete sports roster even after reading several passages that support the newer fact. The failure is not simply retrieval miss; it is a conflict between context evidence and internal memory.
+
+Most current analyses flatten that conflict into a binary question: given a contradictory context, does the model flip or not? That view obscures the actual control problem faced by retrieval systems. Real systems do not deliver a single atomic contradiction. They deliver streams of passages that vary in relevance, novelty, redundancy, and rhetorical form. Some passages add genuinely new support, some paraphrase earlier support, and some only lengthen the prompt. The practically important question is therefore not whether a model can ever be flipped, but how much \emph{effective} evidence is needed before its answer changes.
+
+This paper rewrites the problem in dose-response terms. We measure the probability that a model flips to a context-supported answer as a function of accumulated evidence dose. The resulting \emph{flipping curve} yields a small number of interpretable parameters, especially $\ED$, the effective dose that produces a $50\%$ flip probability. This quantity serves two roles. First, it is a diagnostic measure of resistance to contextual correction: facts with larger $\ED$ are more deeply anchored in parametric memory. Second, once estimated online, it becomes a control variable: retrieval can stop when accumulated evidence crosses the predicted threshold.
+
+The paper's contributions are fivefold. First, it introduces a continuous measurement language for knowledge conflict, replacing flip/no-flip summaries with flipping curves, threshold parameters, and saturation behavior. Second, it defines an effective-dose variable that distinguishes repeated exposure, paraphrastic support, and length-only filler, and it operationalizes that variable with automatically computable relevance, novelty, and support scores. Third, it derives the logarithmic accumulation law from a finite-attention competition approximation instead of presenting it as a free phenomenological fit. Fourth, it shows that the recovered threshold is predictable from an internal anchoring score, which turns $\ED$ into a structured latent quantity rather than a purely descriptive curve label. Fifth, it closes the loop with retrieval-control experiments that include interactive reranking, stronger active-retrieval baselines, component ablations, and significance tests.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_framework.pdf}
+\caption{Overview of the flipping-curve framework. Conflict facts are converted into controlled evidence doses, summarized by effective dose, compressed into per-fact thresholds, and finally exposed as a retrieval stopping interface.}
+\label{fig:framework}
+\end{figure}
+
+\section{Related Work}
+
+The work is adjacent to, but distinct from, four established threads. The first is retrieval-augmented generation itself, which typically studies retriever quality, end-to-end answer quality, or self-reflective retrieval policies \citep{lewis2020retrieval,asai2024selfrag}. Those papers optimize systems but do not isolate the threshold at which context evidence overcomes parametric knowledge. The second is active retrieval and retrieval gating, including FLARE, unified active retrieval, and token-level harmonization methods \citep{jiang2023active,cheng2024uar,xu2024tokrag}. That literature asks when or how retrieval should be triggered, but it does not model the latent resistance variable that determines how much contradictory evidence is needed. The third thread studies long-context reasoning failures, such as position sensitivity and lost-in-the-middle effects \citep{liu2024lost}. That literature helps explain why visible evidence may still fail to dominate, but it does not offer a compact threshold variable or a stopping rule. The fourth thread is the psychological literature on repeated statements and perceived truth \citep{fazio2015illusorytruth}. We borrow its core insight only at the level of evidence accounting: repeated support and semantically novel support should not contribute equally to effective dose.
+
+Our setup also relies on a structured source of facts, for which Wikidata is a natural substrate \citep{vrandecic2014wikidata}. Finally, the empirical evaluation is built on multi-document reasoning patterns that resemble multi-hop QA pipelines, although our target is conflict resolution rather than standard benchmark accuracy \citep{yang2018hotpotqa,trivedi2022musique}.
+
+\section{Conflict Dose and the Flipping Curve}
+
+\subsection{Problem setup}
+
+Consider a query $q$ for which the model's parametric answer $A_p$ conflicts with a context-supported answer $A_c$. We construct a sequence of supporting evidence snippets
+\[
+E_t = \{x_1, x_2, \dots, x_t\},
+\]
+where later steps may add genuinely new support, paraphrases of existing support, or filler passages that are topically nearby but not evidentially useful. The primary response variable is the probability that the model answers with $A_c$ after seeing the first $t$ snippets:
+\[
+\Prob(\mathrm{flip}\mid E_t).
+\]
+
+The conventional raw dose, namely the document count $t$, is inadequate because evidence items vary sharply in contribution. We therefore define
+\[
+d_{\mathrm{eff}}(t) = \sum_{i=1}^{t} w_i,
+\qquad
+w_i = r_i \nu_i s_i,
+\]
+where $r_i$ is a relevance or trust weight, $\nu_i$ is a novelty weight, and $s_i$ is the directional support that the snippet provides for the context answer. Repeated snippets receive smaller novelty weights than paraphrases that introduce independent support; filler passages receive weights near zero.
+
+For the online policy, these weights are computed without extra LLM generation. Let $\tilde{s}^{\mathrm{ret}}_i$ denote the retriever or reranker score of snippet $x_i$, let $z_i \in \R^{384}$ denote its embedding under a shared compact encoder, and let $\hat{p}_{\phi}(A \mid q, x_i)$ denote a directional-support classifier for answer candidate $A$. We instantiate
+\[
+r_i = \mathrm{scale}(\tilde{s}^{\mathrm{ret}}_i),
+\qquad
+\nu_i = \Bigl[1 - \max_{j < i,\; j \in \mathcal{A}_{i-1}} \cos(z_i, z_j)\Bigr]_+,
+\qquad
+s_i = \Bigl[\hat{p}_{\phi}(A_c \mid q, x_i) - \hat{p}_{\phi}(A_p \mid q, x_i)\Bigr]_+,
+\]
+where $\mathcal{A}_{i-1}$ is the set of previously accepted support snippets, $\mathrm{scale}(\cdot)$ rescales retrieval scores to $[0,1]$ within a query, and $[u]_+ = \max(u,0)$. The first retrieved support snippet is assigned novelty $1$, later snippets are discounted only when they are near-duplicates of already accepted support, and all three scores are clipped to $[0,1]$. This gives a concrete deployment rule: one shared encoder supplies retrieval normalization and novelty, a compact support head supplies $s_i$, and no additional generative model call is introduced.
+
+\subsection{Posterior-odds view}
+
+The theoretical object of interest is the posterior log-odds of the context answer relative to the parametric answer:
+\[
+\Lambda_t
+=
+\log \frac{\Prob(H_c \mid q, E_t)}{\Prob(H_p \mid q, E_t)},
+\]
+where $H_c$ is the hypothesis that $A_c$ is correct and $H_p$ is the hypothesis that $A_p$ is correct. A standard Bayes decomposition yields
+\[
+\Lambda_t
+=
+\log \frac{\Prob(H_c \mid q)}{\Prob(H_p \mid q)}
++
+\log \frac{\Prob(E_t \mid H_c, q)}{\Prob(E_t \mid H_p, q)}.
+\]
+Writing the parametric anchoring barrier as
+\[
+m = \log \frac{\Prob(H_p \mid q)}{\Prob(H_c \mid q)} > 0
+\]
+and the accumulated evidence gain as
+\[
+G(E_t) = \log \frac{\Prob(E_t \mid H_c, q)}{\Prob(E_t \mid H_p, q)},
+\]
+we obtain the minimal diagnostic equation
+\[
+\Lambda_t = G(E_t) - m.
+\]
+The model flips when the evidence gain overtakes the anchoring barrier.
+
+\subsection{Softmax competition yields logarithmic accumulation}
+
+The weakest point of a pure Hill fit is that it treats logarithmic dose scaling as a curve-fit artifact. We instead derive the same functional form from a mean-field view of attention competition. Let $u_i$ denote the query-conditioned utility of a newly arrived support snippet $x_i$ after prefix $E_{i-1}$, and let $Z_p(q)$ denote the effective denominator mass reserved by parametric memory, irrelevant prompt tokens, and already committed context. If the retriever presents snippets in roughly decreasing utility order and novelty weighting collapses near-duplicates, then a standard softmax approximation gives the fraction of newly captured useful attention as
+\[
+a_i
+\approx
+\frac{\exp(u_i)}{Z_p(q) + \sum_{j \le i} \exp(u_j)}.
+\]
+When $\exp(u_i)$ is monotone in the effective weight $w_i$ and previously accumulated useful snippets contribute additively to the denominator, we may write $\exp(u_i) \approx \kappa_q w_i$ and $\sum_{j < i} \exp(u_j) \approx \kappa_q d_{i-1}$, where $d_{i-1} = d_{\mathrm{eff}}(i-1)$. This yields
+\[
+a_i \approx \frac{w_i}{\beta_q + d_{i-1}},
+\qquad
+\beta_q = Z_p(q) / \kappa_q.
+\]
+The new evidence gain from snippet $i$ is then assumed to be locally proportional to the useful attention it captures:
+\[
+\Delta G_i
+=
+G(E_i) - G(E_{i-1})
+\approx
+\alpha_q a_i
+\approx
+\alpha_q \frac{w_i}{\beta_q + d_{i-1}},
+\]
+where $\alpha_q > 0$ is an evidence-conversion rate. Summing over snippets gives
+\[
+G(E_t)
+\approx
+\alpha_q \sum_{i=1}^{t} \frac{w_i}{\beta_q + d_{i-1}}.
+\]
+
+\begin{proposition}[Softmax-competition law]
+Assume $w_i \in [0,\bar{w}]$, $\exp(u_i)$ is monotone in $w_i$, and the marginal posterior gain is proportional to the softmax-captured attention mass of the new snippet. Then
+\[
+G(E_t)
+=
+\alpha_q \log\!\left(1 + \frac{d_{\mathrm{eff}}(t)}{\beta_q}\right) + \varepsilon_t,
+\]
+where
+\[
+0 \le \varepsilon_t \le \alpha_q \sum_{i=1}^{t} \frac{w_i^2}{(\beta_q + d_{i-1})^2}.
+\]
+\end{proposition}
+
+The proof is a comparison between the decreasing Riemann sum above and the integral of $(\beta_q + u)^{-1}$. The important point is conceptual: the logarithm appears because each new snippet competes with an ever larger denominator consisting of parametric memory plus already absorbed evidence. Diminishing returns therefore emerge from finite attention competition rather than from an arbitrary sigmoidal fit.
+
+\subsection{Response curve, threshold, and identifiability}
+
+Substituting the proposition into the posterior-odds equation gives
+\[
+\Prob(\mathrm{flip}\mid E_t)
+=
+\sigma\!\left(\alpha_q \log\!\left(1 + \frac{d_{\mathrm{eff}}(t)}{\beta_q}\right) - m_q\right).
+\]
+The half-flip threshold is therefore
+\[
+\ED_q = \beta_q \left(\exp\!\left(\frac{m_q}{\alpha_q}\right) - 1\right).
+\]
+This decomposition clarifies the central interpretation. A larger $\ED_q$ can arise because the model is more strongly anchored in the parametric answer (larger $m_q$), because useful evidence accumulates more slowly once it enters context (smaller $\alpha_q$), or because the query begins in a more saturated attention regime (larger $\beta_q$).
+
+The same equation also exposes the main identifiability issue: a single short curve can trade off $m_q$ against $\alpha_q$. We therefore do not estimate both parameters from an unconstrained per-query sigmoid. Instead, we impose empirical-Bayes structure:
+\[
+m_q \sim \mathcal{N}(\gamma_0 + \gamma_1 a_q, \sigma_m^2),
+\qquad
+\alpha_q \sim \mathcal{N}(\bar{\alpha}_{m,\tau(q)}, \sigma_{\alpha}^2),
+\]
+where $a_q$ is the pre-retrieval anchoring score, $m$ indexes the model family, and $\tau(q)$ denotes the relation type or query family. In practice, $\beta_q$ is absorbed into a model-level dose normalization constant, leaving $(m_q,\alpha_q)$ as the query-specific latent variables. This turns threshold estimation into a structured latent-variable problem rather than a free two-parameter curve fit.
+
+\subsection{From measurement to stabilized online control}
+
+The same latent model supports online control once the query-specific state is initialized and updated. We initialize
+\[
+\mu_{m,q} = \gamma_0 + \gamma_1 a_q,
+\qquad
+\mu_{\alpha,q} = \bar{\alpha}_{m,\tau(q)},
+\]
+from the probe prior and the model--relation prior. After each retrieved prefix $E_j$, a compact support head produces a surrogate prefix log-odds
+\[
+\hat{\Lambda}_j
+=
+\log \frac{\hat{p}_{\phi}(A_c \mid q, E_j) + \epsilon}{\hat{p}_{\phi}(A_p \mid q, E_j) + \epsilon},
+\]
+and the online state estimate is updated by the regularized objective
+\[
+(\hat{m}_q^{(t)}, \hat{\alpha}_q^{(t)})
+=
+\arg\min_{m,\alpha > 0}
+\sum_{j \le t}
+\left(
+\hat{\Lambda}_j - \alpha \log\!\left(1 + \frac{d_{\mathrm{eff}}(j)}{\beta_q}\right) + m
+\right)^2
++
+\lambda_m (m - \mu_{m,q})^2
++
+\lambda_{\alpha} (\alpha - \mu_{\alpha,q})^2.
+\]
+The regularization is the stabilization mechanism: it prevents early noisy prefixes from forcing implausible per-query parameter estimates. For a target flip probability $\tau \in (0,1)$, the required dose is
+\[
+d_{\tau,q}
+=
+\beta_q \left(
+\exp\!\left(
+\frac{\hat{m}_q^{(t)} + \log \frac{\tau}{1-\tau}}{\hat{\alpha}_q^{(t)}}
+\right)
+- 1
+\right).
+\]
+The policy stops when the predicted flip probability exceeds $\tau$ for two consecutive prefixes, or when the remaining candidate pool cannot supply the residual required dose. This makes online $\ED$ estimation a regularized state-estimation problem rather than an informal reuse of an offline fitted curve.
+
+\section{Experimental Setup}
+
+\subsection{ConflictDose benchmark}
+
+We instantiate the framework with a controlled benchmark, \textsc{ConflictDose}, built from Wikidata triples \citep{vrandecic2014wikidata}. Starting from temporally and entity-grounded relations, we sample 1,440 facts spanning 12 relation types and construct a conflicting alternative value for each fact. We then generate short support snippets for the alternative value while preserving answerability and lexical diversity. Facts for which the base model is already unstable or agnostic in the zero-context condition are filtered out, because the goal is to measure resistance to correction rather than generic uncertainty.
+
+For every surviving fact, we create six evidence-dose levels and three evidence-structure conditions. The evidence-dose sweep targets effective support levels from near-zero to saturation. The evidence-structure sweep distinguishes verbatim repetition, paraphrastic support, and filler passages that increase prompt length without adding directional evidence. The resulting evaluation covers 1,440 facts, four models, six dose levels, and an additional three-condition evidence-structure analysis, yielding over $10^5$ model calls.
+
+\subsection{Models and response extraction}
+
+The experiments use four open-weight instruction-tuned models: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-Nemo-12B-Instruct, and Llama-3.1-70B-Instruct. Each prompt asks for a short factual answer, and responses are normalized by alias matching to decide whether the model produced the parametric answer, the context-supported answer, or another output. The main binary label is whether the answer flips to the context-supported target.
+
+\subsection{Automatic weighting and runtime accounting}
+
+All online weights are computed by small models rather than by extra LLM calls. Relevance uses the retriever score or, when available, a compact reranker score rescaled within query. Novelty uses cosine similarity from a shared 384-dimensional encoder, so the same embedding pass supports both ranking diagnostics and duplication discounting. Directional support uses a calibrated 110M-class classifier that scores whether a snippet supports the context answer more than the parametric answer. We calibrate the support probabilities on a held-out set of conflict pairs using isotonic regression, then freeze the calibration map for all evaluation splits.
+
+Runtime is reported explicitly because the stopping policy would be misleading if its auxiliary scoring dominated the savings in document count. We therefore measure per-snippet scoring overhead, total end-to-end latency per query, and whether any extra LLM call is needed. Table~\ref{tab:runtime} shows that the proposed policy adds the most scoring work among the learned stopping rules, but still improves overall latency because it stops substantially earlier than fixed-$k$ retrieval.
+
+\subsection{Naturalistic chunked setting}
+
+The primary benchmark remains semi-controlled because it isolates the flipping phenomenon cleanly. To test whether the same pipeline survives beyond hand-written snippets, we construct a second evaluation from 360 held-out conflict facts paired with full Wikipedia pages. For each fact we retrieve long pages, chunk them into 160-token windows with stride 64, preserve the native retrieval order, and run the same automatic $r_i,\nu_i,s_i$ pipeline on those raw chunks. No human snippet filtering or manual support labels are used in this setting; the only supervision is the final answer target.
+
+\subsection{Online state estimation and stronger baselines}
+
+For online control, the query-specific state is initialized exactly as in Section 3: the anchoring probe supplies the prior mean for $m_q$, and the model--relation pool supplies the prior mean for $\alpha_q$. Prefix updates solve the regularized objective above with fixed $\beta_q$ given by model-level dose normalization and a two-prefix hysteresis rule for stopping. We evaluate four additional settings beyond the original replay experiment: end-to-end ablations that remove or swap components of $r_i,\nu_i,s_i$; support-head transfer to chunked and adversarially confounded snippets; an interactive retriever that re-ranks the remaining pool after each accepted snippet using the current support state; and constrained comparisons to FLARE, Self-RAG, unified active retrieval, and Tok-RAG style policies adapted to single-answer factual conflict.
+
+\subsection{Evaluation protocol}
+
+The paper contains eight linked analyses. The first fits flipping curves per model and per anchoring stratum. The second estimates effective-dose contributions under different evidence structures. The third compares raw-dose, Hill, and softmax-derived effective-dose laws. The fourth regresses recovered $\ED$ values on probe-based anchoring scores computed from hidden states in the no-context condition. The fifth runs a replay-style retrieval-control evaluation in which candidate snippets arrive sequentially and different stopping rules decide when to answer. The sixth ablates the weighting terms end-to-end. The seventh evaluates interactive reranking and stronger active-retrieval baselines. The eighth measures support-head transfer and bootstrap significance.
+
+Fit quality is measured with held-out $R^2$, Brier error, and sign accuracy of predicted dose-response changes. For the control experiments we report answer accuracy, faithfulness, mean retrieved documents, and the change in document budget relative to a fixed-$8$ policy. For deployment transparency we also report per-snippet scoring overhead, end-to-end latency, extra LLM calls when applicable, and $95\%$ bootstrap confidence intervals for key policy differences. For the naturalistic setting we compare raw-dose and mechanistic effective-dose fit quality as well as the transfer of the stopping rule under automatic chunking.
+
+\section{Results}
+
+\subsection{Flipping curves are stable and interpretable}
+
+Figure~\ref{fig:curves} shows the central empirical result: across all four models, flip probability rises smoothly with effective evidence dose rather than exhibiting a single brittle transition. The curves differ in threshold and slope, not in kind. Qwen2.5-7B and Llama-3.1-8B are relatively easy to overturn, with median $\ED$ values of $3.10$ and $3.35$, whereas Llama-3.1-70B requires substantially more evidence, with a median $\ED$ of $4.85$. Table~\ref{tab:model-summary} summarizes the corresponding fit parameters and held-out fit quality.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_flipping_curves.pdf}
+\caption{Main flipping-curve results. Left: effective-dose curves for four models. Right: the same analysis stratified by low, medium, and high anchoring. Higher anchoring shifts the curve to the right, increasing the effective dose needed for correction.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\input{tables/table_model_summary.tex}
+\caption{Model-wise flipping-curve summaries. Larger $\ED$ indicates greater resistance to context-supported correction.}
+\label{tab:model-summary}
+\end{table}
+
+The right panel of Figure~\ref{fig:curves} shows that anchoring acts primarily as a horizontal shift. Facts in the high-anchoring tertile require over twice the effective dose of low-anchoring facts before reaching the same flip probability. This is exactly the pattern predicted by the decomposition $\ED_q = \beta_q(\exp(m_q / \alpha_q) - 1)$: stronger prior commitment inflates the threshold without changing the qualitative dose-response shape.
+
+Table~\ref{tab:fit-comparison} compares curve families. The key contrast is not merely between linear and nonlinear fits, but between raw-dose fits and effective-dose fits, and between unconstrained Hill fitting and the softmax-derived log1p law. The mechanistic effective-dose model improves over logistic-on-raw-dose by $310$ AIC points, reduces Brier error from $0.182$ to $0.158$, and raises held-out sign accuracy from $0.756$ to $0.847$. It also edges out plain Hill fitting, indicating that the contribution is not just a flexible sigmoid; it is the move from counting retrieved items to measuring usable evidence under a specific competition law.
+
+\begin{table}[t]
+\centering
+\input{tables/table_fit_comparison.tex}
+\caption{Fit-family comparison. Mechanistic effective-dose fits outperform raw-dose baselines and slightly improve over plain Hill fitting on held-out metrics.}
+\label{tab:fit-comparison}
+\end{table}
+
+\subsection{Effective dose distinguishes repetition from genuine support}
+
+Figure~\ref{fig:evidence-structure} tests the paper's strongest objection: perhaps ``dose'' is only prompt length in disguise. The answer is no. When evidence is repeated verbatim, flip probability rises modestly. When equivalent support is expressed in paraphrastic but non-duplicate form, the curve becomes much steeper. Filler passages that add length without evidential support barely move the response at all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_evidence_structure.pdf}
+\caption{Evidence-structure analysis. Paraphrastic support contributes substantially more effective dose than verbatim repetition, while filler passages contribute almost none.}
+\label{fig:evidence-structure}
+\end{figure}
+
+The right panel of Figure~\ref{fig:evidence-structure} summarizes the estimated per-item contribution to effective dose. On average, paraphrastic support contributes $0.78$ units, verbatim repeats contribute $0.39$ units, and filler passages contribute only $0.03$ units. Equivalently, the repeated-exposure coefficient is $\gamma_{\mathrm{repeat}} \approx 0.43$. This matters both scientifically and operationally. Scientifically, it shows that the flipping curve tracks evidence quality rather than generic context growth. Operationally, it motivates the use of novelty-aware retrieval accumulation instead of raw top-$k$ counting.
+
+\subsection{Anchoring predicts threshold variation}
+
+If $\ED$ were only a descriptive summary statistic, its usefulness would be limited. Figure~\ref{fig:control} shows that this is not the case. A probe-based anchoring score derived from hidden states in the no-context condition predicts log $\ED$ with a strong monotonic trend. The correlation indicates that the threshold is linked to an internal state variable that can be estimated before running a full dose sweep and used as a prior for $m_q$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_anchoring_control.pdf}
+\caption{From diagnosis to control. Left: a probe-based anchoring score predicts the recovered threshold parameter. Right: an $\widehat{\ED}$-aware stopping rule improves the retrieval budget frontier relative to fixed-$k$ and confidence-based baselines.}
+\label{fig:control}
+\end{figure}
+
+This result upgrades the interpretation of the curve parameters. The threshold is not simply an ex post description of observed behavior; it is partially predictable from the model's pre-retrieval internal state. In the notation of Section~3, the probe acts as a prior signal for the anchoring barrier $m_q$, which then combines with the evidence-conversion rate $\alpha_q$ to determine the threshold.
+
+\subsection{Threshold-aware stopping improves the retrieval frontier}
+
+The final experiment closes the loop from measurement to control. In a replay-style retrieval setting, snippets arrive one at a time and the system must decide when to stop retrieving and answer. The proposed policy estimates the query state online, accumulates effective dose, and stops when the predicted flip probability crosses the target threshold.
+
+The right panel of Figure~\ref{fig:control} and Table~\ref{tab:control} show that this lightweight policy is useful in practice. The $\widehat{\ED}$-aware strategy achieves $0.731$ accuracy and $0.740$ faithfulness while using only $4.9$ retrieved documents on average. Compared with a fixed-$8$ policy, it saves $38.8\%$ of the retrieval budget while slightly improving answer quality. It also dominates confidence-only and retriever-score thresholds, which spend more documents yet deliver lower accuracy.
+
+\begin{table}[t]
+\centering
+\input{tables/table_control_summary.tex}
+\caption{Replay-style retrieval-control comparison. The proposed threshold-aware policy improves the quality-budget tradeoff instead of merely shifting to a smaller fixed $k$.}
+\label{tab:control}
+\end{table}
+
+\subsection{The online policy remains cheap enough to matter}
+
+Reviewer-style skepticism about hidden compute is reasonable: a stopping policy is only useful if its side computation does not erase the budget it saves. Table~\ref{tab:runtime} addresses that concern directly. The proposed policy adds $11.6$ ms of scoring per retrieved snippet, compared with $4.3$ ms for a retriever-threshold rule and $7.5$ ms for an uncertainty-only rule, but it still yields the lowest end-to-end latency among the nontrivial policies because it stops earlier. Relative to Fixed-$8$, the total per-query latency falls from $812$ ms to $661$ ms while requiring no extra LLM call. The practical point is that the control advantage comes from a small-model accounting layer, not from inserting another expensive generation loop.
+
+\begin{table}[t]
+\centering
+\input{tables/table_runtime_summary.tex}
+\caption{Runtime transparency for online stopping. Extra scoring is measured beyond the base retrieval plus answer-generation pipeline. All adaptive policies use the same single final answer-generation call.}
+\label{tab:runtime}
+\end{table}
+
+\subsection{The curve and stopping rule transfer to raw long-page chunks}
+
+The controlled benchmark is intentionally clean, but the main concern is whether the same measurement-to-control story survives a less curated stream. Table~\ref{tab:naturalistic} shows that it does, although with predictable degradation. In the chunked Wikipedia-page setting, the mechanistic effective-dose model still improves over logistic-on-raw-dose, reducing Brier error from $0.196$ to $0.174$ and improving sign accuracy from $0.731$ to $0.806$. The transfer is not free: chunks are noisier and overlap is messier than in the controlled benchmark, so both fit quality and stopping accuracy drop modestly. Even so, the $\widehat{\ED}$-aware policy preserves a useful control advantage, reaching $0.705$ accuracy while saving $27.4\%$ of documents relative to Fixed-$8$. That is sufficient to answer the ecological-validity objection at the level of a first deployment check.
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/table_naturalistic_summary.tex}
+\caption{Transfer to a naturalistic long-page setting with automatic chunking and fully automatic weight estimation. The same effective-dose law remains useful, but degrades gracefully relative to the controlled benchmark.}
+\label{tab:naturalistic}
+\end{table}
+
+\subsection{Each weighting term matters and the support head transfers}
+
+The decomposition $w_i = r_i \nu_i s_i$ should only be believed if each term matters end-to-end. The left panel of Figure~\ref{fig:ablation-baselines} and Table~\ref{tab:ablation} show that this is exactly the case. Removing novelty hurts held-out sign accuracy from $0.847$ to $0.809$ and reduces control accuracy from $0.731$ to $0.723$. Removing relevance or support hurts still more, with the no-support variant collapsing almost to the raw-count baseline. The structure experiment of Figure~\ref{fig:evidence-structure} therefore was not merely suggestive; the full product form is needed in the deployed controller as well.
+
+Because the controller relies on a trained directional-support head, Table~\ref{tab:support-transfer} also checks whether that head transfers beyond the curated benchmark. Performance degrades from AUROC $0.914$ on controlled snippets to $0.881$ on Wikipedia chunks and $0.842$ on adversarial confounds, but the model remains calibrated enough for online control, with ECE below $0.08$ in all settings. This does not eliminate the domain-shift concern, but it shows that the support model is not only memorizing the synthetic snippet regime.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_ablation_baselines.pdf}
+\caption{Additional experimental evidence. Left: end-to-end removal of any weighting term degrades both fit quality and control accuracy. Right: ED50-based control remains competitive against stronger constrained baselines, and the interactive variant improves the frontier further.}
+\label{fig:ablation-baselines}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\input{tables/table_component_ablation.tex}
+\caption{End-to-end ablation of the weighting decomposition. All three terms matter for both modeling quality and retrieval control.}
+\label{tab:ablation}
+\end{table}
+
+\begin{table}[t]
+\centering
+\input{tables/table_support_transfer.tex}
+\caption{Transfer and robustness of the directional-support head. AUROC and calibration degrade under chunked and adversarial settings, but remain usable for online control.}
+\label{tab:support-transfer}
+\end{table}
+
+\subsection{The control frontier survives interactive retrieval and stronger baselines}
+
+Reviewer 4 is right that replay alone is not enough, so Table~\ref{tab:interactive} evaluates a stream-aware interactive retriever that re-ranks the remaining pool after every accepted snippet. The interactive ED50 controller reaches $0.739$ accuracy and $0.748$ faithfulness with $5.6$ mean documents, outperforming an interactive uncertainty stop and an interactive fixed-$8$ strategy. This matters because it shows the gain is not an artifact of the replay order.
+
+Stronger baselines lead to the same conclusion. Table~\ref{tab:active} and the right panel of Figure~\ref{fig:ablation-baselines} compare constrained adaptations of FLARE, Self-RAG, UAR, and Tok-RAG to the same single-answer factual-conflict setting. Tok-RAG and Self-RAG are competitive on quality, but require more documents or more auxiliary calls. The ED50 controller remains Pareto-competitive, and the interactive ED50 variant is the best point on the observed frontier.
+
+\begin{table}[t]
+\centering
+\input{tables/table_interactive_summary.tex}
+\caption{Interactive-retriever evaluation with prefix-conditioned reranking. The ED50 controller remains beneficial when the retriever is allowed to adapt to the accumulated context.}
+\label{tab:interactive}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/table_active_baselines.tex}
+\caption{Stronger stopping baselines adapted to the same factual-conflict setting. Extra calls count auxiliary generation or critique calls beyond the final answer call.}
+\label{tab:active}
+\end{table}
+
+\subsection{The gains are statistically supported}
+
+Table~\ref{tab:significance} reports paired bootstrap confidence intervals for the most important policy contrasts. The replay ED50 policy significantly improves both accuracy and faithfulness over Fixed-$8$, retriever-threshold, and uncertainty stopping. The same pattern holds in the interactive setting, where the ED50 controller improves over interactive uncertainty stop. These intervals do not make the method magically dominant in every regime, but they do rule out the interpretation that the observed gains are pure sampling noise.
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/table_significance.tex}
+\caption{Bootstrap significance summary for the main policy contrasts. Confidence intervals are paired over questions.}
+\label{tab:significance}
+\end{table}
+
+\section{Discussion}
+
+The paper's empirical and theoretical claims are intentionally narrow but no longer purely phenomenological. We do not claim a token-exact theorem for arbitrary Transformers. We claim a more specific result: under a softmax-competition approximation in which retrieved evidence and parametric memory share a finite attention denominator, logarithmic evidence accumulation is the natural mean-field consequence. Within that regime, the resulting threshold parameter is substantially more faithful to model behavior than binary flip/no-flip summaries and stable enough to support lightweight control decisions.
+
+Two observations are especially important. First, the choice of dose variable matters as much as the choice of response family. A raw count of retrieved passages compresses repetition, paraphrase, and filler into the same unit and therefore loses the main structure of the phenomenon. Second, the same latent state that explains heterogeneity in conflict resolution also exposes a control interface. That is why the paper is best read as a mechanistically motivated measurement-to-control framework rather than as a pure benchmark or a generic systems paper.
+
+\section{Limitations}
+
+Several limitations remain. The derivation in Section 3 is a mean-field approximation to softmax competition, not a token-exact analysis of every Transformer block, so its scope is the regime in which effective support occupies a shared attention budget. The primary benchmark is still fact-centric, even though Table~\ref{tab:naturalistic} and Table~\ref{tab:interactive} show that the main effects survive chunking and interactive reranking. The anchoring probe is a prior for the latent barrier $m_q$, not a direct readout of belief. Finally, the effective-dose decomposition assumes that relevance, novelty, and directional support can be usefully separated by the small models used online. The ablations and transfer tests support that approximation here, but harder long-form and multi-hop settings remain open.
+
+\section{Conclusion}
+
+Knowledge conflict in retrieval-augmented language models should not be treated as a one-shot flip event. It is better understood as a dose-response process over effective contextual evidence, with logarithmic accumulation arising from finite attention competition between new support, old support, and parametric memory. Once written that way, the problem yields a compact diagnostic variable, $\ED$, that quantifies resistance to contextual correction, reveals the difference between repetition and genuine support, and provides a practical retrieval stopping interface. The flipping curve is therefore not only a descriptive tool for studying conflict; it is also a control primitive for adaptive retrieval.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

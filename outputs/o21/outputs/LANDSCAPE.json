@@ -1,0 +1,480 @@
+{
+  "topic": "面向\"过度思考\"失效区间的测试时计算分配机制",
+  "date": "2026-03-19",
+  "paper_count": 27,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Inverse Scaling in Test-Time Compute",
+      "authors": ["Wen et al."],
+      "year": 2025,
+      "venue": "arXiv (under review)",
+      "method": "构造性评估任务，测试延长推理是否导致性能下降",
+      "key_result": "发现5种逆向缩放失效模式，不同模型家族表现不同",
+      "relevance": "直接定义了\"过度思考\"失效区间的实验框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.14417",
+      "themes": ["过度思考的诊断与表征", "思考链可控性与安全"]
+    },
+    {
+      "id": "P02",
+      "title": "The Illusion of Thinking",
+      "authors": ["Apple Research"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "可控复杂度拼图环境评估",
+      "key_result": "三个性能区间：低（LRM反而差）、中（LRM优势）、高（完全崩溃）",
+      "relevance": "首次系统刻画复杂度与推理模型性能的非单调关系",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.06941",
+      "themes": ["过度思考的诊断与表征"]
+    },
+    {
+      "id": "P03",
+      "title": "Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning",
+      "authors": ["Wenkai Yang", "Shuming Ma", "Yankai Lin", "Furu Wei"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "Thinking-Optimal Scaling策略 + 自改进",
+      "key_result": "Qwen2.5-32B超越其他32B蒸馏模型，最优思考长度因领域而异",
+      "relevance": "首次提出\"最优思考长度分布\"因领域而异",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.18080",
+      "themes": ["测试时计算的理论框架"]
+    },
+    {
+      "id": "P04",
+      "title": "The Virtues of Brevity: Avoid Overthinking in Parallel Test-Time Reasoning",
+      "authors": ["Raul Cavalcante Dinardi", "Bruno Yamamoto", "Anna Helena Reali Costa", "Artur Jordao"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "最短答案启发式选择",
+      "key_result": "Pareto优于self-consistency，发现简洁/冗余区间临界点",
+      "relevance": "从并行采样视角揭示过度思考的两个运行区间",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.21067",
+      "themes": ["过度思考的诊断与表征"]
+    },
+    {
+      "id": "P05",
+      "title": "Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models",
+      "authors": ["Survey"],
+      "year": 2025,
+      "venue": "TMLR 2025",
+      "method": "综述",
+      "key_result": "系统分类高效推理方法",
+      "relevance": "领域权威综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.16419",
+      "themes": ["过度思考的诊断与表征"]
+    },
+    {
+      "id": "P06",
+      "title": "OptimalThinkingBench: Evaluating Over and Underthinking in LLMs",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "OverthinkingBench + UnderthinkingBench评估基准",
+      "key_result": "33个模型评估，无模型能实现\"最优思考\"",
+      "relevance": "首个联合评估过度/不足思考的benchmark",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.13141",
+      "themes": ["过度思考的诊断与表征"]
+    },
+    {
+      "id": "P07",
+      "title": "Dynamic Early Exit in Reasoning Models",
+      "authors": ["Chenxu Yang", "Qingyi Si", "Yongjie Duan", "Zheliang Zhu", "Chenyu Zhu", "Qiaowei Li", "Minghui Chen", "Zheng Lin", "Weiping Wang"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "监控推理转折点的置信度触发早退",
+      "key_result": "11个模型上减少CoT长度19.1%-80.1%，准确率提升0.3%-5.0%",
+      "relevance": "无训练早退的代表性工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.15895",
+      "themes": ["推理时早退与动态终止"]
+    },
+    {
+      "id": "P08",
+      "title": "The Evolution of Thought: Tracking LLM Overthinking via Reasoning Dynamics Analysis",
+      "authors": ["Zihao Wei", "Liang Pang", "Jiahao Liu", "Wenjie Shi", "Jingcheng Deng", "Shicheng Xu", "Zenghao Duan", "Fei Sun", "Huawei Shen", "Xueqi Cheng"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "Reasoning Completion Point Detector (RCPD)",
+      "key_result": "token使用减少44%，保持准确率",
+      "relevance": "提出实例级\"推理完成点\"概念",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.17627",
+      "themes": ["推理时早退与动态终止"]
+    },
+    {
+      "id": "P09",
+      "title": "NEAT: Neuron-Based Early Exit for Large Reasoning Models",
+      "authors": ["Kang Liu", "Yongkang Liu", "Xiaocui Yang", "Peidong Wang", "Wen Zhang", "Shi Feng", "Yifei Zhang", "Daling Wang"],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "神经元级激活动态监控",
+      "key_result": "平均token减少22%-28%，保持准确率",
+      "relevance": "首个利用模型内部神经元信号的早退方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.02010",
+      "themes": ["推理时早退与动态终止"]
+    },
+    {
+      "id": "P10",
+      "title": "TERMINATOR: Learning Optimal Exit Points for Early Stopping in CoT Reasoning",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "有监督学习最优退出点",
+      "key_result": "CoT长度减少14%-55%",
+      "relevance": "学习式退出策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.12529",
+      "themes": ["推理时早退与动态终止"]
+    },
+    {
+      "id": "P11",
+      "title": "Mitigating Overthinking via Reasoning Path Deviation Monitoring",
+      "authors": ["Weixin Guan", "Liang Li", "Jiapeng Liu", "Bing Li", "Peng Fu", "Chengyang Fang", "Xiaoshuai Hao", "Can Ma", "Weiping Wang"],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "高熵转移token的路径偏离指数监控",
+      "key_result": "比现有早退方法更大的性能提升",
+      "relevance": "利用过度思考导致推理路径偏离的洞察",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.14251",
+      "themes": ["推理时早退与动态终止"]
+    },
+    {
+      "id": "P12",
+      "title": "The Zero-Step Thinking: Mode Selection as Harder Early Exit",
+      "authors": ["Yuqiao Tan", "Shizhu He", "Kang Liu", "Jun Zhao"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "Mode Selection（推理前选择Thinking/NoThinking模式）",
+      "key_result": "prompt方法失效，内部信息方法不稳定",
+      "relevance": "直接研究\"推理开始前\"的计算决策",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.19176",
+      "themes": ["推理时早退与动态终止"]
+    },
+    {
+      "id": "P13",
+      "title": "Scaling LLM Test-Time Compute Optimally",
+      "authors": ["Charlie Snell", "Jaehoon Lee", "Kelvin Xu", "Aviral Kumar"],
+      "year": 2024,
+      "venue": "ICLR 2025 Oral",
+      "method": "计算最优缩放策略 + 过程验证器",
+      "key_result": "效率提升4x+；小模型可超越14x大模型",
+      "relevance": "测试时计算分配的开创性工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.03314",
+      "themes": ["自适应计算预算分配"]
+    },
+    {
+      "id": "P14",
+      "title": "Token-Budget-Aware LLM Reasoning (TALE)",
+      "authors": ["Han et al."],
+      "year": 2024,
+      "venue": "ACL 2025 Findings",
+      "method": "TALE-EP（估计+提示）/ TALE-PT（后训练）",
+      "key_result": "token开销减少67%，成本降低59%",
+      "relevance": "基于难度的预算预估代表工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.18547",
+      "themes": ["自适应计算预算分配"]
+    },
+    {
+      "id": "P15",
+      "title": "SelfBudgeter: Adaptive Token Allocation for Efficient LLM Reasoning",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "自主预算估计+严格遵守",
+      "key_result": "自适应token分配，兼顾准确率与效率",
+      "relevance": "模型自主决定计算预算",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.11274",
+      "themes": ["自适应计算预算分配"]
+    },
+    {
+      "id": "P16",
+      "title": "AdaptiveComp: Adaptive Test-Time Compute Allocation via Query Complexity Estimation",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "信息论复杂度估计器+连续资源分配",
+      "key_result": "计算成本减少47.3%，保持性能",
+      "relevance": "理论最优性保证的自适应分配",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=ZNWpUfwisS",
+      "themes": ["自适应计算预算分配"]
+    },
+    {
+      "id": "P17",
+      "title": "Plan and Budget: Effective and Efficient Test-Time Scaling (BAM)",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "Budget Allocation Model，将推理建模为子问题序列",
+      "key_result": "E3指标量化正确性-效率权衡",
+      "relevance": "理论建模推理为子问题序列的资源分配",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=ctspw4CqbS",
+      "themes": ["自适应计算预算分配"]
+    },
+    {
+      "id": "P18",
+      "title": "Input-Adaptive Allocation of LM Computation",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "输入自适应计算分配",
+      "key_result": "根据输入动态调整推理深度",
+      "relevance": "ICLR 2025录用的计算分配工作",
+      "source": "web",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ff414825df833edb8b1839e3d5d495e9-Paper-Conference.pdf",
+      "themes": ["自适应计算预算分配"]
+    },
+    {
+      "id": "P19",
+      "title": "Not All Tokens Are What You Need In Thinking",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "Conditional Token Selection (CTS)",
+      "key_result": "GPQA准确率+9.1%，token减少13.2%",
+      "relevance": "token级细粒度推理压缩",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.17827",
+      "themes": ["推理Token冗余剪裁"]
+    },
+    {
+      "id": "P20",
+      "title": "Think Clearly: Improving Reasoning via Redundant Token Pruning",
+      "authors": ["Amazon"],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "基于attention score的token剪裁",
+      "key_result": "无训练提升推理benchmark准确率",
+      "relevance": "ICML 2025录用的token剪裁工作",
+      "source": "web",
+      "url": "https://icml.cc/virtual/2025/51783",
+      "themes": ["推理Token冗余剪裁"]
+    },
+    {
+      "id": "P21",
+      "title": "Wait, We Don't Need to 'Wait'! Removing Thinking Tokens Improves Reasoning Efficiency",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "EMNLP 2025 Findings",
+      "method": "移除自我反思token",
+      "key_result": "CoT减少27%-51%，不影响性能",
+      "relevance": "发现某些token类型可完全安全移除",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.08343",
+      "themes": ["推理Token冗余剪裁"]
+    },
+    {
+      "id": "P22",
+      "title": "Reasoning on a Budget: A Survey of Adaptive and Controllable Test-Time Compute in LLMs",
+      "authors": ["Mohammad Ali Alomrani et al."],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "L1-可控性 / L2-自适应性 分类法",
+      "key_result": "全面综述高效TTC策略",
+      "relevance": "定义了该领域的分类框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.02076",
+      "themes": ["测试时计算的理论框架"]
+    },
+    {
+      "id": "P23",
+      "title": "What, How, Where, and How Well? A Survey on Test-Time Scaling in Large Language Models",
+      "authors": ["Survey team"],
+      "year": 2025,
+      "venue": "arXiv + Website",
+      "method": "综述",
+      "key_result": "短视野/长视野分类",
+      "relevance": "另一份权威综述",
+      "source": "web",
+      "url": "https://testtimescaling.github.io/",
+      "themes": ["测试时计算的理论框架"]
+    },
+    {
+      "id": "P24",
+      "title": "The Art of Scaling Test-Time Compute for Large Language Models",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "多维度分析与实用指南",
+      "key_result": "无单一策略普遍最优",
+      "relevance": "实用指南",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.02008",
+      "themes": ["测试时计算的理论框架"]
+    },
+    {
+      "id": "P25",
+      "title": "Sleep-time Compute: Beyond Inference Scaling at Test-time",
+      "authors": ["Kevin Lin", "Charlie Snell", "Yu Wang", "Charles Packer", "Sarah Wooders", "Ion Stoica", "Joseph E. Gonzalez"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "离线预计算 + 查询预测",
+      "key_result": "测试时计算需求减少5x",
+      "relevance": "将计算分配延伸到推理前",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.13171",
+      "themes": ["测试时计算的理论框架"]
+    },
+    {
+      "id": "P26",
+      "title": "Test-Time Scaling Limits in Reasoning Models",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "系统评估TTS在不同任务类型上的限制",
+      "key_result": "知识密集型任务上TTS无效甚至有害",
+      "relevance": "揭示TTC的任务类型边界",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.04210",
+      "themes": ["过度思考的诊断与表征"]
+    },
+    {
+      "id": "P27",
+      "title": "Reasoning Models Struggle to Control their Chains of Thought",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "CoT可控性实验",
+      "key_result": "Claude Sonnet 4.5仅2.7% CoT可控率",
+      "relevance": "揭示推理过程的不可控性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.05706",
+      "themes": ["思考链可控性与安全"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "过度思考的诊断与表征",
+      "papers": ["P01", "P02", "P04", "P05", "P06", "P26"],
+      "status": "active",
+      "dominant_approach": "构造性评估 + 性能区间识别",
+      "summary": "系统量化过度思考现象，识别三个性能区间（低/中/高复杂度），发现五种逆向缩放失效模式，建立评估benchmark。核心发现是过度思考普遍存在且与问题复杂度呈非线性关系。"
+    },
+    {
+      "name": "推理时早退与动态终止",
+      "papers": ["P07", "P08", "P09", "P10", "P11", "P12"],
+      "status": "active",
+      "dominant_approach": "基于置信度/语义/神经元信号的推理过程监控",
+      "summary": "在推理过程中动态检测并终止不必要的思考。方法从输出层置信度监控发展到模型内部神经元激活监控。关键趋势是从后验检测走向先验预测。开放问题是不处理\"完全失效区间\"。"
+    },
+    {
+      "name": "自适应计算预算分配",
+      "papers": ["P13", "P14", "P15", "P16", "P17", "P18"],
+      "status": "active",
+      "dominant_approach": "难度估计 → 预算分配 → 受约束生成",
+      "summary": "在推理前预分配计算预算。Snell et al.奠定基础，后续沿外部估计和模型自估两条路线发展。核心瓶颈是零信息条件下的难度估计准确性。"
+    },
+    {
+      "name": "推理Token冗余剪裁",
+      "papers": ["P19", "P20", "P21"],
+      "status": "emerging",
+      "dominant_approach": "基于attention/重要性评分的token选择与移除",
+      "summary": "从token级别优化推理效率。核心洞察是CoT中token重要性服从重尾分布，大量补全token可安全移除。"
+    },
+    {
+      "name": "测试时计算的理论框架",
+      "papers": ["P03", "P22", "P23", "P24", "P25"],
+      "status": "mature",
+      "dominant_approach": "分类法 + 理论建模",
+      "summary": "建立领域分类框架（L1-可控性/L2-自适应性），发现最优推理长度因领域而异，将计算分配延伸到推理前离线预计算。"
+    },
+    {
+      "name": "思考链可控性与安全",
+      "papers": ["P01", "P27"],
+      "status": "emerging",
+      "dominant_approach": "评估 + 对抗构造",
+      "summary": "推理模型的CoT可控性极低，延长推理可能放大有害倾向。效率优化与安全对齐目前独立研究。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏\"有效思考→过度思考\"相变边界的形式化模型。三个性能区间已被识别，但边界如何随模型架构、训练数据、任务类型变化尚无理论描述。",
+      "type": "untested assumption",
+      "evidence_papers": ["P02", "P01", "P04"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "\"零步\"难度估计的根本困难未被解决。在推理开始前准确估计问题难度极为困难，现有启发式方法不稳定。",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P12", "P14", "P16"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "早退方法不处理\"完全失效区间\"。所有早退方法假设正确答案已在推理链中出现，但高复杂度任务中模型可能永远找不到正确答案，需要\"放弃并回退\"。",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P07", "P08", "P09", "P02"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "过程验证器在失效区间的可靠性未被研究。Snell et al.的计算最优策略依赖过程验证器，但验证器在高复杂度区间是否也会失效尚不清楚。",
+      "type": "untested assumption",
+      "evidence_papers": ["P13", "P26"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "并行采样vs串行深思的最优资源分配缺乏理论分析。给定固定计算预算，何时选择\"多次短思考+投票\"、何时选择\"一次长思考\"？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P04", "P13", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "缺少跨任务通用的计算分配理论。现有工作主要在数学推理上验证，知识密集型、代码生成、多步规划任务上的通用性未被系统验证。",
+      "type": "scaling frontier",
+      "evidence_papers": ["P22", "P26", "P24"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "训练时免疫过度思考的方法不足。当前方法多为推理时干预，缺少训练阶段就让模型学会\"知难而退\"的方案。",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P03", "P14"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "过度思考的安全-效率联合分析框架缺失。延长推理可能放大有害行为，但效率优化和安全对齐独立研究。",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P27"],
+      "confidence": "LOW"
+    },
+    {
+      "id": "G9",
+      "description": "缺乏对推理\"质量\"而非\"长度\"的实时度量。现有方法用token数量代理计算量，但同等长度推理的质量差异巨大。",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P08", "P19", "P20"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "多模型/多策略组合的计算分配未被探索。实际部署中多个不同能力模型可用，模型间资源分配是开放问题。",
+      "type": "scaling frontier",
+      "evidence_papers": ["P22", "P24"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

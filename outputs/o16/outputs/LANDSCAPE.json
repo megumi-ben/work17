@@ -1,0 +1,382 @@
+{
+  "topic": "模型知识编辑的涟漪效应：单点修改对关联知识的级联影响",
+  "date": "2026-03-19",
+  "paper_count": 20,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Evaluating the Ripple Effects of Knowledge Editing in Language Models",
+      "authors": ["Roi Cohen", "Eden Biran", "Ori Yoran", "Amir Globerson", "Mor Geva"],
+      "year": 2024,
+      "venue": "TACL",
+      "method": "RippleEdits 基准：5K 事实编辑，6 类涟漪效应测试维度（逻辑泛化、组合性 I/II、主体别名、保留性、关系特异性）",
+      "key_result": "所有现有编辑方法在涟漪效应上表现不佳，Subject Aliasing 准确率≥86.8%，但其他维度大幅下降",
+      "relevance": "核心基准论文，首次系统定义和评估知识编辑的涟漪效应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2307.12976",
+      "themes": ["涟漪效应评估基准与方法论"]
+    },
+    {
+      "id": "P02",
+      "title": "ChainEdit: Propagating Ripple Effects in LLM Knowledge Editing through Logical Rule-Guided Chains",
+      "authors": [],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "知识图谱逻辑规则 + LLM 推理能力协同，自动提取逻辑模式进行系统性链式更新",
+      "key_result": "逻辑泛化指标提升 40.1%，同时保持 specificity",
+      "relevance": "直接利用知识图谱规则引导涟漪效应传播",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.acl-long.665/",
+      "themes": ["涟漪效应传播与缓解方法"]
+    },
+    {
+      "id": "P03",
+      "title": "RippleCOT: Amplifying Ripple Effect of Knowledge Editing via Chain-of-Thought In-Context Learning",
+      "authors": ["Zihao Zhao", "Yuchen Yang", "Yijiang Li", "Yinzhi Cao"],
+      "year": 2024,
+      "venue": "EMNLP 2024 Findings",
+      "method": "ICL + CoT 推理：newfact→question→thought→answer 结构化示例",
+      "key_result": "准确率提升 7.8%-87.1%",
+      "relevance": "利用 Chain-of-Thought 推理增强涟漪效应传播",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.03122",
+      "themes": ["涟漪效应传播与缓解方法"]
+    },
+    {
+      "id": "P04",
+      "title": "Efficiently Quantifying and Mitigating Ripple Effects in Model Editing",
+      "authors": ["Jianchen Wang"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "GIE（图形影响评估）：基于三元组相似性量化涟漪；SIR（选择性影响修正）：定向缓解",
+      "key_result": "有效量化和缓解隐藏空间中的涟漪效应",
+      "relevance": "首次从隐藏空间角度量化涟漪效应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2403.07825",
+      "themes": ["涟漪效应传播与缓解方法"]
+    },
+    {
+      "id": "P05",
+      "title": "RippleBench: Capturing Ripple Effects by Leveraging Existing Knowledge Repositories",
+      "authors": [],
+      "year": 2025,
+      "venue": "NeurIPS 2025 Workshop",
+      "method": "WikiRAG 管道自动生成不同语义距离的多选题，度量涟漪传播范围",
+      "key_result": "8 种 unlearning 方法均展现非平凡的准确率下降传播模式，各有独特传播轮廓",
+      "relevance": "将涟漪效应评估扩展到 unlearning 场景，引入语义距离维度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.04144",
+      "themes": ["涟漪效应评估基准与方法论"]
+    },
+    {
+      "id": "P06",
+      "title": "AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models",
+      "authors": ["Junfeng Fang", "Houcheng Jiang", "Kun Wang", "Yunshan Ma", "Jie Shi", "Xiang Wang", "Xiangnan He", "Tat-Seng Chua"],
+      "year": 2025,
+      "venue": "ICLR 2025 (Outstanding Paper)",
+      "method": "将编辑参数扰动投影到保留知识 key 矩阵的零空间，最小化对保留知识的破坏",
+      "key_result": "平均提升 36.7%，仅需一行投影代码",
+      "relevance": "从参数空间约束角度控制涟漪效应的负面传播",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.02355",
+      "themes": ["编辑副作用与模型保护"]
+    },
+    {
+      "id": "P07",
+      "title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing",
+      "authors": [],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "method": "双参数记忆方案：主记忆保持预训练知识，侧记忆存储编辑知识，路由器决定查询走向",
+      "key_result": "克服了可靠性-泛化-局部性的不可能三角",
+      "relevance": "终身编辑场景下的涟漪效应隔离管理",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2405.14768",
+      "themes": ["编辑副作用与模型保护"]
+    },
+    {
+      "id": "P08",
+      "title": "Model Editing Harms General Abilities of LLMs: Regularization to the Rescue",
+      "authors": ["Jia-Chen Gu"],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "RECT：基于权重相对变化（RElative Change in weighT）的正则化约束",
+      "key_result": "显著缓解编辑副作用，同时保持 94% 以上编辑性能",
+      "relevance": "系统性揭示编辑对通用能力（推理、NLI、QA）的损害",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2401.04700",
+      "themes": ["编辑副作用与模型保护"]
+    },
+    {
+      "id": "P09",
+      "title": "MAKE: Memory-Associated Knowledge Editing",
+      "authors": ["Seongsik Park", "Sangmin Park", "Jaieun Kim", "Harksoo Kim"],
+      "year": 2025,
+      "venue": "TACL 2025",
+      "method": "利用模型内部知识召回间接关联知识，在编辑过程中考虑关联知识的转移",
+      "key_result": "在 zsRE+, CounterFact+, MQuAKE 数据集上达到 SOTA",
+      "relevance": "首次系统性考虑编辑过程中关联知识的自动转移",
+      "source": "web",
+      "url": "https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.26",
+      "themes": ["涟漪效应传播与缓解方法"]
+    },
+    {
+      "id": "P10",
+      "title": "Unveiling the Pitfalls of Knowledge Editing for Large Language Models",
+      "authors": ["Zhoubo Li"],
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "method": "揭示知识冲突（编辑逻辑冲突事实放大不一致性）和知识扭曲（参数修改扭曲知识结构）两类副作用",
+      "key_result": "编辑冲突事实会放大 LLM 固有的知识不一致性",
+      "relevance": "涟漪效应的根因分析，区分了两类本质不同的副作用机制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2310.02129",
+      "themes": ["编辑副作用与模型保护"]
+    },
+    {
+      "id": "P11",
+      "title": "MQuAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions",
+      "authors": ["Zexuan Zhong", "Zhengxuan Wu", "Christopher D. Manning", "Christopher Potts", "Danqi Chen"],
+      "year": 2023,
+      "venue": "EMNLP 2023",
+      "method": "MQuAKE 基准（多跳问题）+ MeLLo（外部记忆 + 迭代提示）",
+      "key_result": "现有编辑方法在多跳问题上灾难性失败；MeLLo 显著优于参数编辑方法",
+      "relevance": "首次从多跳推理角度暴露涟漪效应传播失败",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2305.14795",
+      "themes": ["涟漪效应评估基准与方法论"]
+    },
+    {
+      "id": "P12",
+      "title": "EVEDIT: Event-based Knowledge Editing for Deterministic Knowledge Propagation",
+      "authors": [],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "事件描述 + 推导锚点（deduction anchor）：明确哪些知识不变，以此为基础推导变化",
+      "key_result": "一致性提升 55.6%，同时保持生成自然性",
+      "relevance": "引入推导锚点概念，从三元组编辑扩展到事件级编辑",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.11324",
+      "themes": ["涟漪效应传播与缓解方法"]
+    },
+    {
+      "id": "P13",
+      "title": "Propagation and Pitfalls: Reasoning-based Assessment of Knowledge Editing through Counterfactual Tasks",
+      "authors": [],
+      "year": 2024,
+      "venue": "ACL 2024 Findings",
+      "method": "ReCoE 基准：6 种推理模式的反事实编辑评估",
+      "key_result": "模型可更新单一事实，但在推理任务中无法召回；locate-and-edit 严重损害语言建模能力",
+      "relevance": "推理视角的涟漪传播评估，揭示编辑与推理的根本矛盾",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2401.17585",
+      "themes": ["涟漪效应评估基准与方法论"]
+    },
+    {
+      "id": "P14",
+      "title": "RelEdit: Evaluating Conceptual Knowledge Editing via Relational Reasoning",
+      "authors": ["Yifan Niu", "Miao Peng", "Nuo Chen", "Yatao Bian", "Tingyang Xu", "Jia Li"],
+      "year": 2025,
+      "venue": "ACL 2025 Findings",
+      "method": "概念级 + 实例级关系推理评估 + MICE 基线（记忆增强上下文编辑）",
+      "key_result": "现有方法难以推理相关概念知识；MICE 通过外部记忆获得最佳分数",
+      "relevance": "首次将涟漪效应评估提升到概念层面，超越事实三元组",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.findings-acl.533/",
+      "themes": ["涟漪效应评估基准与方法论"]
+    },
+    {
+      "id": "P15",
+      "title": "Knowledge Editing for Large Language Models: A Survey",
+      "authors": [],
+      "year": 2024,
+      "venue": "ACM Computing Surveys",
+      "method": "全面分类：meta-learning（MEND, MALMEN）、locate-and-edit（ROME, MEMIT）、外部记忆",
+      "key_result": "ROME/MEND 在≤10 edits 有效但快速退化；MEMIT 可扩展到 1K edits",
+      "relevance": "领域全景综述，提供方法分类和性能对比基线",
+      "source": "web",
+      "url": "https://dl.acm.org/doi/10.1145/3698590",
+      "themes": ["综述与系统工具"]
+    },
+    {
+      "id": "P16",
+      "title": "Rethinking Knowledge Editing in Reasoning Era",
+      "authors": [],
+      "year": 2025,
+      "venue": "preprint (Nov 2025)",
+      "method": "从预训练时代到推理时代的知识编辑演进分析；提出知识纠缠性理论",
+      "key_result": "模块化编辑范式与知识互依性本质存在根本矛盾；需因果论证、上下文支架和一致性验证",
+      "relevance": "为涟漪效应研究提供理论新视角——知识纠缠性",
+      "source": "web",
+      "url": "https://d197for5662m48.cloudfront.net/documents/publicationstatus/289099/preprint_pdf/4a7dd5fbc871bef360e2474c017a0c37.pdf",
+      "themes": ["知识编辑的机制理解与理论分析"]
+    },
+    {
+      "id": "P17",
+      "title": "KnowledgeSmith: Uncovering Knowledge Updating in LLMs with Model Editing and Unlearning",
+      "authors": [],
+      "year": 2025,
+      "venue": "preprint (Oct 2025)",
+      "method": "统一框架：编辑和遗忘作为受约束优化；自动数据集生成器，支持多图层级和数据规模",
+      "key_result": "发现一致性-容量权衡；LLM 知识更新模式与人类认知更新不同",
+      "relevance": "系统性分析知识传播、可塑性缩放和一致性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.02392",
+      "themes": ["知识编辑的机制理解与理论分析"]
+    },
+    {
+      "id": "P18",
+      "title": "基于关联神经元识别的知识编辑方法",
+      "authors": ["吴钰璋", "穆永誉", "王成龙", "何荞至", "肖桐", "马安香", "张春良", "朱靖波"],
+      "year": 2025,
+      "venue": "CCL 2025",
+      "method": "LAND：轻量级关联神经元识别器，学习不同表达形式的知识神经元差异，自动补全遗漏神经元",
+      "key_result": "同一知识不同表达形式的知识神经元重合率仅 21.86%；LAND 显著提升覆盖率",
+      "relevance": "从神经元层面揭示涟漪效应的物理基础——知识分布高度分散",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.ccl-1.55.pdf",
+      "themes": ["知识编辑的机制理解与理论分析"]
+    },
+    {
+      "id": "P19",
+      "title": "Why Does New Knowledge Create Messy Ripple Effects in LLMs?",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "双维度涟漪效应分析：逻辑关联知识的必要同步 + 无关知识的稳定性保持",
+      "key_result": "编辑可能过度扩散至无关节点（尤其在高层节点），unlearning 则倾向传播不足",
+      "relevance": "区分了涟漪效应的两种失败模式：过度扩散和传播不足",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.12828",
+      "themes": ["知识编辑的机制理解与理论分析"]
+    },
+    {
+      "id": "P20",
+      "title": "The Mirage of Model Editing: Revisiting Evaluation in the Wild",
+      "authors": [],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "野外评估框架，在真实场景中重新评估现有编辑方法",
+      "key_result": "现有方法在真实场景中表现远低于基准测试",
+      "relevance": "反思评估方法论，揭示实验室结果与真实效果的差距",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.acl-long.745/",
+      "themes": ["涟漪效应评估基准与方法论", "综述与系统工具"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "涟漪效应评估基准与方法论",
+      "papers": ["P01", "P05", "P11", "P13", "P14", "P20"],
+      "status": "active",
+      "dominant_approach": "基于知识图谱的事实关联测试 + 多跳推理评估",
+      "summary": "建立了评估知识编辑涟漪效应的基础设施，从事实召回到多跳推理到概念推理的评估维度不断扩展，但评估覆盖度仍然不足"
+    },
+    {
+      "name": "涟漪效应传播与缓解方法",
+      "papers": ["P02", "P03", "P04", "P09", "P12"],
+      "status": "active",
+      "dominant_approach": "知识图谱引导的链式传播 + CoT 推理增强",
+      "summary": "从被动评估涟漪效应到主动设计传播机制的范式转变，但仍依赖外部知识图谱或预定义关联规则"
+    },
+    {
+      "name": "编辑副作用与模型保护",
+      "papers": ["P06", "P07", "P08", "P10"],
+      "status": "active",
+      "dominant_approach": "参数空间约束（零空间投影、正则化、双记忆）",
+      "summary": "AlphaEdit 零空间投影为代表，通过约束编辑扰动方向来保护保留知识，但仍无法完全消除副作用"
+    },
+    {
+      "name": "知识编辑的机制理解与理论分析",
+      "papers": ["P16", "P17", "P18", "P19"],
+      "status": "emerging",
+      "dominant_approach": "知识纠缠性分析、神经元归因、统一优化框架",
+      "summary": "新兴方向，试图从根本上理解涟漪效应的产生机制，揭示知识在 LLM 中的分布式和纠缠式存储本质"
+    },
+    {
+      "name": "综述与系统工具",
+      "papers": ["P15", "P20"],
+      "status": "mature",
+      "dominant_approach": "方法分类法 + 统一实验平台",
+      "summary": "提供领域全景视图和实验工具支持"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏涟漪效应的理论预测模型：当前所有工作都是事后评估涟漪效应，没有方法能在编辑前预测涟漪传播的范围和深度",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P04", "P16", "P17"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "隐式关联知识的检测缺失：现有评估基准假设知识关联已知，但 LLM 中大量关联知识是隐式的、无法通过知识图谱覆盖",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P12", "P14", "P18"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "推理时代模型（o1/o3）上的涟漪效应行为未知：推理模型的 CoT 能力可能放大或改变涟漪传播模式",
+      "type": "scaling frontier",
+      "evidence_papers": ["P16", "P13"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "序列编辑场景下涟漪效应的叠加规律未明：多次编辑的涟漪如何交互（增强、抵消、新涟漪）缺乏系统研究",
+      "type": "untested assumption",
+      "evidence_papers": ["P06", "P07", "P17"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "缺乏跨语言知识编辑的涟漪效应评估：编辑英文事实后，其他语言对应知识是否同步更新",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "知识编辑涟漪效应与模型规模的 scaling law 未知",
+      "type": "scaling frontier",
+      "evidence_papers": ["P15", "P16"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "编辑传播的可控性缺失：过度传播与传播不足之间缺乏精细控制机制",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P12", "P19", "P10"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "涟漪效应在多模态模型中完全未探索：视觉-语言模型中文本编辑对视觉理解的影响未知",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "缺乏基于因果推断的涟漪效应分析框架：当前分析主要在相关性层面",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P16", "P19"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "神经元级涟漪传播路径的追踪方法缺失：缺乏追踪编辑信号在神经元网络中传播路径的方法论",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P18", "P04"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

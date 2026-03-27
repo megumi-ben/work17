@@ -1,0 +1,12 @@
+{
+  "direction": "面向\u201c过度思考\u201d失效区间的测试时计算分配机制 -- venue: ICML",
+  "venue": "ICML",
+  "current_phase": 4,
+  "completed_phases": [1, 2, 3],
+  "started_at": "2026-03-19T00:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T00:15:00Z",
+    "2_completed": "2026-03-19T00:35:00Z",
+    "3_completed": "2026-03-19T01:00:00Z"
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "topic": "长上下文中'证据定位失败'与'证据使用失败'的可分离建模",
+  "date": "2026-03-19",
+  "paper_count": 22,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+      "authors": ["Yufeng Du", "Minyang Tian", "Srikanth Ronanki", "Subendhu Rongali", "Sravan Bodapati", "Aram Galstyan", "Azton Wells", "Roy Schwartz", "Eliu A Huerta", "Hao Peng"],
+      "year": 2025,
+      "venue": "EMNLP Findings 2025",
+      "method": "控制实验：给模型完美检索结果，测量不同上下文长度下性能变化",
+      "key_result": "即使完美检索(100% exact match)，性能仍降13.9%-85%；recite-then-solve策略可部分缓解",
+      "relevance": "直接证明定位失败和使用失败可分离：完美定位≠完美使用",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.05381",
+      "themes": ["检索-使用失败可分离性"]
+    },
+    {
+      "id": "P02",
+      "title": "Insights into LLM Long-Context Failures: When Transformers Know but Don't Tell",
+      "authors": ["Taiming Lu", "Muhan Gao", "Kuai Yu", "Adam Byerly", "Daniel Khashabi"],
+      "year": 2024,
+      "venue": "EMNLP Findings 2024",
+      "method": "Probing隐藏状态分析模型内部信息编码与输出的关系",
+      "key_result": "模型隐层编码了目标信息位置，但生成时无法利用——'know but don't tell'现象",
+      "relevance": "提供了使用失败的直接机制证据：定位成功但输出失败",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.14673",
+      "themes": ["检索-使用失败可分离性"]
+    },
+    {
+      "id": "P03",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": ["Nelson F. Liu", "Kevin Lin", "John Hewitt", "Ashwin Paranjape", "Michele Bevilacqua", "Fabio Petroni", "Percy Liang"],
+      "year": 2024,
+      "venue": "TACL 2024",
+      "method": "系统变换相关信息在上下文中的位置，测量性能变化",
+      "key_result": "U-shaped性能曲线：开头和结尾好，中间差",
+      "relevance": "经典位置偏差研究，但未区分定位失败和使用失败",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "themes": ["位置偏差与Context Rot"]
+    },
+    {
+      "id": "P04",
+      "title": "Long-context Language Models Fail in Basic Retrieval Tasks Without Sufficient Reasoning Steps",
+      "authors": ["Yijiong Yu", "Yongfeng Huang", "Zhixiao Qi", "Wei Wang", "Weifeng Liu", "Ran Chen", "Ji Pei"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "CoT prompting实验：测试推理步骤是否能修复检索失败",
+      "key_result": "增加推理步骤可修复某些看似检索失败的问题",
+      "relevance": "暗示部分'检索失败'实际是'使用失败'——CoT修复的是使用而非定位",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.04422",
+      "themes": ["检索-使用失败可分离性"]
+    },
+    {
+      "id": "P05",
+      "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+      "authors": ["Guangxuan Xiao", "Jiaming Tang", "Jingwei Zuo", "Junxian Guo", "Shang Yang", "Haotian Tang", "Yao Fu", "Song Han"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "轻量级算法分类注意力头为Retrieval Heads和Streaming Heads",
+      "key_result": "仅少数Retrieval Heads对长上下文关键；内存减少2.55x，速度提升2.18x",
+      "relevance": "提供了机制层面的定位（retrieval heads）- 使用分离基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.10819",
+      "themes": ["注意力头功能分化"]
+    },
+    {
+      "id": "P06",
+      "title": "Not All Heads Matter: A Head-Level KV Cache Compression Method with Integrated Retrieval and Reasoning",
+      "authors": ["Yu Fu", "Zefan Cai", "Abedelkadir Asi", "Wayne Xiong", "Yue Dong", "Wen Xiao"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "HeadKV-R2：基于contextual reasoning ability评估的头级别KV cache压缩",
+      "key_result": "保留1.5% KV cache即可达到97%性能；整合检索和推理评分",
+      "relevance": "首次在头级别同时度量retrieval和reasoning能力",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.19258",
+      "themes": ["注意力头功能分化"]
+    },
+    {
+      "id": "P07",
+      "title": "From Interpretability to Performance: Optimizing Retrieval Heads for Long-Context Language Models",
+      "authors": ["Youmi Ma", "Naoaki Okazaki"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "RetMask: 对比正常输出与retrieval head消融输出，生成训练信号",
+      "key_result": "HELMET@128K提升2.28分；retrieval head集中的模型效果更显著",
+      "relevance": "证明retrieval head优化直接提升长上下文性能",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.11020",
+      "themes": ["注意力头功能分化"]
+    },
+    {
+      "id": "P08",
+      "title": "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack",
+      "authors": ["Yuri Kuratov", "Aydar Bulatov", "Petr Anokhin", "Ivan Rodkin", "Dmitry Sorokin", "Artyom Sorokin", "Mikhail Burtsev"],
+      "year": 2024,
+      "venue": "NeurIPS 2024 D&B",
+      "method": "20种推理任务嵌入超长文本（最高10M tokens）",
+      "key_result": "模型仅利用10-20%上下文；推理复杂度越高退化越严重",
+      "relevance": "任务分解思路可用于分离定位和使用能力",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.10149",
+      "themes": ["长上下文基准"]
+    },
+    {
+      "id": "P09",
+      "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+      "authors": ["Cheng-Ping Hsieh", "Simeng Sun", "Samuel Kriman", "Shantanu Acharya", "Dima Rekesh", "Fei Jia", "Yang Zhang", "Boris Ginsburg"],
+      "year": 2024,
+      "venue": "COLM 2024",
+      "method": "4类合成任务：NIAH变体、多跳追踪、聚合、QA",
+      "key_result": "半数模型在32K时即无法维持性能；vanilla NIAH已饱和",
+      "relevance": "多跳+聚合任务天然涉及定位+使用两个阶段",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2404.06654",
+      "themes": ["长上下文基准"]
+    },
+    {
+      "id": "P10",
+      "title": "Leave No Document Behind: Benchmarking Long-Context LLMs with Extended Multi-Doc QA (Loong)",
+      "authors": ["Minzheng Wang", "Longze Chen", "Cheng Fu", "et al."],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "4类任务：Spotlight Locating、Comparison、Clustering、Chain of Reasoning",
+      "key_result": "每篇文档都与答案相关；RAG效果差",
+      "relevance": "直接分离了证据定位（Spotlight）与推理（Chain of Reasoning）任务",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.17419",
+      "themes": ["长上下文基准"]
+    },
+    {
+      "id": "P11",
+      "title": "NovelHopQA: Diagnosing Multi-Hop Reasoning Failures in Long Narrative Contexts",
+      "authors": ["Abhay Gupta", "Michael Lu", "Kevin Zhu", "Sean O'Brien", "Vasu Sharma"],
+      "year": 2025,
+      "venue": "EMNLP 2025",
+      "method": "1-4跳QA over 64k-128k token小说文本",
+      "key_result": "失败模式：最后一跳整合失败、长程漂移；规模不能解决问题",
+      "relevance": "诊断了多跳推理中的特定使用失败模式",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.02000",
+      "themes": ["长上下文基准"]
+    },
+    {
+      "id": "P12",
+      "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+      "authors": ["Kelly Hong", "Anton Troynikov", "Jeff Huber"],
+      "year": 2025,
+      "venue": "Chroma Technical Report",
+      "method": "18个前沿模型在多种干扰条件下的系统测试",
+      "key_result": "所有模型都退化；语义相似干扰器影响更大；三种叠加机制",
+      "relevance": "定量展示了上下文腐化现象的普遍性",
+      "source": "web",
+      "url": "https://research.trychroma.com/context-rot",
+      "themes": ["位置偏差与Context Rot"]
+    },
+    {
+      "id": "P13",
+      "title": "What is Wrong with Perplexity for Long-context Language Modeling? (LongPPL)",
+      "authors": ["Lizhe Fang", "Yifei Wang", "Zhaoyang Liu", "Chenheng Zhang", "Stefanie Jegelka", "Jinyang Gao", "Bolin Ding", "Yisen Wang"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "长-短上下文对比识别关键token；LongPPL聚焦关键token的困惑度",
+      "key_result": "LongPPL与长上下文benchmark相关系数达-0.96；LongCE训练损失提升性能",
+      "relevance": "轻量级诊断思路：通过API logprob对比长短上下文即可识别关键token",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.23771",
+      "themes": ["轻量级诊断方法"]
+    },
+    {
+      "id": "P14",
+      "title": "Pay Attention to What You Need (Scaled ReAttention, SRA)",
+      "authors": ["Yifei Gao", "Shaohong Chen", "Lei Wang", "et al."],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "推理时对注意力分数进行重缩放，强化对关键信息的注意",
+      "key_result": "无训练即可提升长上下文检索和理解能力",
+      "relevance": "无GPU训练的推理时干预；可作为修复定位失败的工具",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2307.13365",
+      "themes": ["推理时干预"]
+    },
+    {
+      "id": "P15",
+      "title": "Attention Heads of Large Language Models: A Survey",
+      "authors": ["IAAR-Shanghai"],
+      "year": 2025,
+      "venue": "Patterns",
+      "method": "四阶段框架综述：Knowledge Recalling → In-Context Identification → Latent Reasoning → Expression Preparation",
+      "key_result": "系统分类了attention head的功能角色",
+      "relevance": "四阶段框架可映射为：定位=前两阶段，使用=后两阶段",
+      "source": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873009/",
+      "themes": ["注意力头功能分化"]
+    },
+    {
+      "id": "P16",
+      "title": "Citation Failure: Definition, Analysis and Efficient Mitigation",
+      "authors": ["Jan Buchmann", "Iryna Gurevych"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "CITECONTROL benchmark + CITENTION framework; 解耦引用失败与响应失败",
+      "key_result": "引用失败随关系复杂度增加；多方法组合可改善",
+      "relevance": "类比思路：引用失败≈证据定位失败，响应失败≈证据使用失败",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.20303",
+      "themes": ["检索-使用失败可分离性"]
+    },
+    {
+      "id": "P17",
+      "title": "How Do Large Language Models Understand Relevance? A Mechanistic Interpretability Perspective",
+      "authors": ["Various"],
+      "year": 2025,
+      "venue": "ACM TOIS",
+      "method": "Activation patching + 电路分析追踪信息流",
+      "key_result": "三阶段处理：早期信息提取→中层指令处理→晚层判断生成",
+      "relevance": "揭示了信息在层间流动的机制，可用于定位失败发生的层",
+      "source": "web",
+      "url": "https://dl.acm.org/doi/10.1145/3774942",
+      "themes": ["注意力头功能分化"]
+    },
+    {
+      "id": "P18",
+      "title": "TokenShapley: Token Level Context Attribution with Shapley Value",
+      "authors": ["Various"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "Shapley值计算每个上下文token对输出的贡献",
+      "key_result": "比baseline提升11-23%归因准确率",
+      "relevance": "轻量级token归因方法，可用于识别模型实际使用了哪些证据",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.05261",
+      "themes": ["轻量级诊断方法"]
+    },
+    {
+      "id": "P19",
+      "title": "How Is LLM Reasoning Distracted by Irrelevant Context?",
+      "authors": ["Various"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "控制基准测试：系统变化干扰内容的语义相似度",
+      "key_result": "语义相近干扰器导致>45%性能下降",
+      "relevance": "语义干扰器既可导致定位失败（误选）也可导致使用失败（混淆推理）",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.18761",
+      "themes": ["位置偏差与Context Rot"]
+    },
+    {
+      "id": "P20",
+      "title": "ReAttention: Training-Free Infinite Context with Finite Attention Scope",
+      "authors": ["Various"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "Position-agnostic top-k attention（定位）+ position-aware self-attention（使用）",
+      "key_result": "无训练扩展至1M+上下文",
+      "relevance": "显式分离了定位阶段（top-k选择）和使用阶段（self-attention）",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.15176",
+      "themes": ["推理时干预"]
+    },
+    {
+      "id": "P21",
+      "title": "Adaptive Distraction: Probing LLM Contextual Robustness with Automated Tree Search",
+      "authors": ["Various"],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "自动化树搜索生成对抗性干扰",
+      "key_result": "系统化探测上下文鲁棒性",
+      "relevance": "自动化诊断工具的参考",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=WABbFRIpjc",
+      "themes": ["长上下文基准"]
+    },
+    {
+      "id": "P22",
+      "title": "LongBench v2",
+      "authors": ["THUDM"],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "深度理解和推理任务，8k-2M words",
+      "key_result": "评测深度理解能力而非简单检索",
+      "relevance": "主流长上下文基准之一",
+      "source": "web",
+      "url": "https://longbench2.github.io/",
+      "themes": ["长上下文基准"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "检索-使用失败的可分离性证据",
+      "papers": ["P01", "P02", "P04", "P16"],
+      "status": "emerging",
+      "dominant_approach": "控制实验 + 隐层探测",
+      "summary": "P01证明即使完美检索性能仍退化；P02发现模型内部'知道'但不输出；但缺乏统一诊断框架"
+    },
+    {
+      "name": "注意力头功能分化与机制分析",
+      "papers": ["P05", "P06", "P07", "P15", "P17"],
+      "status": "active",
+      "dominant_approach": "注意力头分类 + KV cache优化 + 因果干预",
+      "summary": "Retrieval Heads vs Streaming Heads已被发现；但主要应用于推理加速，未用于失败诊断"
+    },
+    {
+      "name": "长上下文评测基准体系",
+      "papers": ["P03", "P08", "P09", "P10", "P11", "P12", "P19", "P21", "P22"],
+      "status": "active",
+      "dominant_approach": "合成任务 + 自然文本基准",
+      "summary": "Loong分离了定位和推理任务，但不提供自动失败归因；BABILong和RULER提供多维评测"
+    },
+    {
+      "name": "位置偏差与Context Rot",
+      "papers": ["P03", "P12", "P19"],
+      "status": "mature",
+      "dominant_approach": "位置变换实验 + 干扰分析",
+      "summary": "U-shaped曲线和context rot现象已被充分记录，但未区分两类失败的贡献"
+    },
+    {
+      "name": "轻量级诊断与API兼容方法",
+      "papers": ["P13", "P14", "P18"],
+      "status": "emerging",
+      "dominant_approach": "关键token识别 + logprob分析 + Shapley归因",
+      "summary": "LongPPL展示了基于logprob对比的可行性；但尚无专门用于分离两类失败的方法"
+    },
+    {
+      "name": "推理时干预与修复",
+      "papers": ["P14", "P20"],
+      "status": "emerging",
+      "dominant_approach": "注意力重缩放 + position-agnostic attention",
+      "summary": "无训练方法可改善性能，但不清楚修复的是哪类失败"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏统一诊断框架，能分别量化'证据定位失败'和'证据使用失败'各自对长上下文性能退化的贡献",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P02", "P10"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "注意力头功能分化（retrieval heads vs reasoning heads）已被发现，但未被用于构建两类失败的自动诊断归因工具",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P05", "P06", "P07", "P15"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "缺少轻量级、可通过API logprob或CPU运行的长上下文失败模式诊断方法",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P13", "P18"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "Loong等基准虽然分离了任务类型但不提供自动失败归因——只有分数没有原因",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P10", "P11", "P09"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "'know but don't tell'现象与retrieval head类型学之间缺少桥接：定位成功但使用失败在机制层面对应哪些注意力头？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P02", "P05", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "CoT等推理链方法对两类失败的修复效果未被分离度量",
+      "type": "untested assumption",
+      "evidence_papers": ["P04", "P01"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "位置偏差研究将定位失败和使用失败混为一谈；中间位置退化可能是两种失败的不同混合",
+      "type": "untested assumption",
+      "evidence_papers": ["P03", "P12"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "注意力头消融作为因果干预工具可用于量化两类失败的可分离度，但尚无人做",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P07", "P17"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "跨模型的失败模式分布对比缺失：不同架构/尺度的模型，定位失败和使用失败的比例是否不同？",
+      "type": "scaling frontier",
+      "evidence_papers": ["P01", "P12"],
+      "confidence": "LOW"
+    },
+    {
+      "id": "G10",
+      "description": "推理时干预方法修复的具体是哪一类失败尚不清楚",
+      "type": "untested assumption",
+      "evidence_papers": ["P14", "P20"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

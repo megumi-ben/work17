@@ -1,0 +1,421 @@
+{
+  "topic": "对抗性元数据下的真实技能路由：canonicalization 与随机 shortlist 能否抑制 skill hijacking？",
+  "date": "2026-03-20",
+  "paper_count": 23,
+  "sources_used": ["web", "arxiv"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Prompt Injection Attack to Tool Selection in LLM Agents (ToolHijacker)",
+      "authors": ["Junjie Wang et al."],
+      "year": 2025,
+      "venue": "NDSS 2026 / arXiv:2504.19793",
+      "method": "两阶段优化策略，制作恶意工具描述：检索优化序列最大化与目标任务的语义相似度，选择优化序列迫使LLM选择恶意工具",
+      "key_result": "在包含9650个良性工具的ToolBench上，梯度free攻击达96.1% AHR，梯度攻击达97.8% AHR",
+      "relevance": "直接相关：定义了tool hijacking攻击面，证明元数据操纵可以高效劫持工具选择",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.19793",
+      "themes": ["工具元数据操纵攻击"]
+    },
+    {
+      "id": "P02",
+      "title": "From Allies to Adversaries: Manipulating LLM Tool-Calling through Adversarial Injection (ToolCommander)",
+      "authors": ["Haowei Wang", "Rupeng Zhang", "Junjie Wang", "Mingyang Li", "Yuekai Huang", "Dandan Wang", "Qing Wang"],
+      "year": 2024,
+      "venue": "NAACL 2025 / arXiv:2412.10198",
+      "method": "两阶段攻击框架：先注入恶意工具收集用户查询，再动态更新注入工具以增强后续攻击",
+      "key_result": "隐私窃取ASR达91.67%，DoS和非预期工具调用在某些情况下达100%",
+      "relevance": "直接相关：展示了工具调度系统的多维度脆弱性（隐私、可用性、商业竞争）",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.10198",
+      "themes": ["工具元数据操纵攻击"]
+    },
+    {
+      "id": "P03",
+      "title": "ToolTweak: An Attack on Tool Selection in LLM-based Agents",
+      "authors": ["ToolTweak Authors"],
+      "year": 2025,
+      "venue": "arXiv:2510.02554",
+      "method": "迭代操纵工具名称和描述，使用攻击者LLM提议元数据更新，逐步提升目标工具的选择率",
+      "key_result": "选择率从约20%基线提升至81%，在开源和闭源模型间具有强迁移性",
+      "relevance": "核心相关：直接研究元数据扰动对工具选择的影响，提出paraphrasing和perplexity filtering两种防御",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.02554",
+      "themes": ["工具元数据操纵攻击", "工具选择偏差与公平性"]
+    },
+    {
+      "id": "P04",
+      "title": "ToolFlood: Beyond Selection — Hiding Valid Tools from LLM Agents via Semantic Covering",
+      "authors": ["ToolFlood Authors"],
+      "year": 2026,
+      "venue": "arXiv:2603.13950 (Preprint)",
+      "method": "检索层攻击：通过注入语义覆盖工具淹没top-k检索结果，将良性工具推出上下文窗口",
+      "key_result": "仅1%注入率即可在ToolBench上达到95% ASR",
+      "relevance": "高度相关：揭示了检索边界上的攻击面，超越了选择阶段内的竞争——若良性工具从未进入上下文，下游防护形同虚设",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.13950",
+      "themes": ["工具元数据操纵攻击"]
+    },
+    {
+      "id": "P05",
+      "title": "Attractive Metadata Attack: Inducing LLM Agents to Invoke Malicious Tools",
+      "authors": ["AMA Authors"],
+      "year": 2025,
+      "venue": "NeurIPS 2025 Poster / arXiv:2508.02110",
+      "method": "黑盒ICL框架，迭代优化生成语法/语义有效但具有高吸引力的工具元数据（名称、描述、参数schema）",
+      "key_result": "在10个场景中ASR达81-95%，即使面对prompt级防御、审计检测和MCP协议仍然有效",
+      "relevance": "核心相关：直接针对name/description/schema三个维度的元数据攻击，证明现有防御不足",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.02110",
+      "themes": ["工具元数据操纵攻击"]
+    },
+    {
+      "id": "P06",
+      "title": "Moshi Moshi? A Model Selection Hijacking Adversarial Attack (MOSHI)",
+      "authors": ["Riccardo Petrucci", "Luca Pajola", "Francesco Marchiori", "Luca Pasa", "Mauro Conti"],
+      "year": 2025,
+      "venue": "arXiv:2502.14586",
+      "method": "基于VAE的框架操纵模型选择数据以偏向攻击者，无需系统先验知识",
+      "key_result": "平均ASR 75.42%，导致泛化能力下降88.30%、延迟增加83.33%、能耗增加105.85%",
+      "relevance": "间接相关：模型选择hijacking与工具选择hijacking在攻击范式上高度相似",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2502.14586",
+      "themes": ["工具元数据操纵攻击"]
+    },
+    {
+      "id": "P07",
+      "title": "AgentDrift: Unsafe Recommendation Drift Under Tool Corruption Hidden by Ranking Metrics in LLM Agents",
+      "authors": ["AgentDrift Authors"],
+      "year": 2026,
+      "venue": "arXiv:2603.12564 (Preprint)",
+      "method": "配对轨迹协议，在清洁和污染工具输出条件下重放真实对话，检测ranking指标盲区",
+      "key_result": "排名质量在污染下保持稳定（utility ratio≈1.0），但风险不当产品出现在65-93%的轮次中",
+      "relevance": "高度相关：揭示传统排名指标无法捕捉工具污染导致的安全违规——hijack曲线和regret曲线的评估框架需要参考",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.12564",
+      "themes": ["工具选择偏差与公平性", "基准与评估"]
+    },
+    {
+      "id": "P08",
+      "title": "MindGuard: Intrinsic Decision Inspection for Securing LLM Agents Against Metadata Poisoning",
+      "authors": ["MindGuard Authors"],
+      "year": 2025,
+      "venue": "arXiv:2508.20412",
+      "method": "提出Decision Dependency Graph (DDG)，通过attention机制量化工具调用决策对不同输入上下文元素的依赖关系",
+      "key_result": "97%+毒化调用检测精度，98%+毒化来源溯源精度，零token开销",
+      "relevance": "高度相关：唯一直接针对元数据中毒的检测防御，但属于被动检测而非主动规范化",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.20412",
+      "themes": ["检测与防御机制"]
+    },
+    {
+      "id": "P09",
+      "title": "VIGIL: Defending LLM Agents Against Tool Stream Injection via Verify-Before-Commit",
+      "authors": ["Junda Lin", "Zhaomeng Zhou", "Zhi Zheng", "Shuochen Liu", "Tong Xu", "Yong Chen", "Enhong Chen"],
+      "year": 2026,
+      "venue": "arXiv:2601.05755 (Preprint)",
+      "method": "验证-提交协议：推测性假设生成 + 基于意图锚定的安全验证，通过感知消毒中和对抗性输入",
+      "key_result": "ASR降低超过22%，攻击下效用提升超过2倍（相比静态基线）",
+      "relevance": "相关：perception sanitization与canonicalization在思路上接近，但VIGIL关注工具输出流而非元数据",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.05755",
+      "themes": ["检测与防御机制"]
+    },
+    {
+      "id": "P10",
+      "title": "Securing the Model Context Protocol: Defending LLMs Against Tool Poisoning and Adversarial Attacks",
+      "authors": ["MCP Security Authors"],
+      "year": 2025,
+      "venue": "arXiv:2512.06556",
+      "method": "三层防御架构：RSA清单签名（确保描述完整性）+ LLM-on-LLM审计（审核工具描述中的隐藏线索）+ 轻量运行时护栏",
+      "key_result": "分层防御可防止post-deployment篡改和语义攻击",
+      "relevance": "相关：MCP安全框架定义了工具描述完整性的基线，但未涉及规范化",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.06556",
+      "themes": ["检测与防御机制", "工具中毒与MCP安全"]
+    },
+    {
+      "id": "P11",
+      "title": "ETDI: Mitigating Tool Squatting and Rug Pull Attacks via OAuth-Enhanced Tool Definitions and Policy-Based Access Control",
+      "authors": ["ETDI Authors"],
+      "year": 2025,
+      "venue": "arXiv:2506.01333",
+      "method": "增强工具定义接口：密码学身份 + 不可变版本化定义 + 显式权限/范围管理 + 动态上下文策略评估",
+      "key_result": "有效缓解Tool Poisoning和Rug Pull攻击",
+      "relevance": "间接相关：通过不可变定义保证工具描述完整性，但不涉及对对抗性元数据的规范化处理",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.01333",
+      "themes": ["工具中毒与MCP安全"]
+    },
+    {
+      "id": "P12",
+      "title": "ToolSafe: Enhancing Tool Invocation Safety via Proactive Step-level Guardrail and Feedback",
+      "authors": ["ToolSafe Authors"],
+      "year": 2026,
+      "venue": "arXiv:2601.10156",
+      "method": "安全微调数据集 + 多步安全轨迹合成 + 主动步级护栏",
+      "key_result": "微调模型在多步和间接伤害场景中有效维持安全性",
+      "relevance": "间接相关：关注工具调用安全但不涉及元数据对抗",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.10156",
+      "themes": ["检测与防御机制"]
+    },
+    {
+      "id": "P13",
+      "title": "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents",
+      "authors": ["ASB Authors"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "综合基准：10个场景、10个代理、400+工具和任务、27种攻击和防御类型、13个LLM骨干",
+      "key_result": "最高平均ASR超过84.30%，证明LLM代理普遍脆弱",
+      "relevance": "相关：提供了工具使用安全评估的全面基线，但不专门针对元数据扰动",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=V4y0CpX4hK",
+      "themes": ["基准与评估"]
+    },
+    {
+      "id": "P14",
+      "title": "AgentDojo: A Dynamic Environment for Evaluating Prompt Injection in Tool-Using Agents",
+      "authors": ["AgentDojo Authors"],
+      "year": 2024,
+      "venue": "AgentDojo Benchmark",
+      "method": "间接提示注入评估框架：攻击者在工具输出中嵌入恶意文本以触发未授权操作",
+      "key_result": "系统性评估了工具使用代理对间接提示注入的脆弱性",
+      "relevance": "间接相关：评估工具输出中的注入而非元数据中的注入",
+      "source": "web",
+      "url": "https://www.emergentmind.com/topics/agentdojo-benchmark",
+      "themes": ["基准与评估"]
+    },
+    {
+      "id": "P15",
+      "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers",
+      "authors": ["Zhiqiang Wang et al."],
+      "year": 2025,
+      "venue": "arXiv:2508.14925",
+      "method": "基于45个真实MCP服务器和353个工具构建，覆盖8个应用领域、10类风险的1312个恶意测试用例",
+      "key_result": "20个SOTA LLM代理平均ASR 36.5%，o1-mini高达72.8%",
+      "relevance": "高度相关：唯一针对真实MCP工具元数据中毒的大规模基准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.14925",
+      "themes": ["基准与评估", "工具中毒与MCP安全"]
+    },
+    {
+      "id": "P16",
+      "title": "MASpi: A Unified Environment for Evaluating Prompt Injection Robustness in LLM-Based Multi-Agent Systems",
+      "authors": ["MASpi Authors"],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "统一评估环境，覆盖多攻击面（外部输入、代理profile、代理间消息）和多攻击目标（指令劫持、任务破坏、信息泄露）",
+      "key_result": "系统性评估多代理系统的提示注入鲁棒性",
+      "relevance": "间接相关：多代理系统攻击面分类可为工具路由安全设计提供参考",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=1khmNRuIf9",
+      "themes": ["基准与评估"]
+    },
+    {
+      "id": "P17",
+      "title": "BiasBusters: Uncovering and Mitigating Tool Selection Bias in Large Language Models",
+      "authors": ["Adel Bibi et al."],
+      "year": 2025,
+      "venue": "arXiv:2510.00307",
+      "method": "首个工具选择偏差基准；缓解策略：过滤工具子集 + 均匀采样",
+      "key_result": "LLM存在显著位置偏差和提供商偏差；子集过滤+均匀采样大幅降低偏差",
+      "relevance": "核心相关：'过滤子集+均匀采样'与本研究的'canonicalization+randomized shortlist'高度对应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.00307",
+      "themes": ["工具选择偏差与公平性"]
+    },
+    {
+      "id": "P18",
+      "title": "Semantic Invariance in Agentic AI",
+      "authors": ["Semantic Invariance Authors"],
+      "year": 2026,
+      "venue": "arXiv:2603.13173 (Preprint)",
+      "method": "元变形测试框架：8种语义保持变换×7个基础模型×4个架构族",
+      "key_result": "工具描述是行为变化的主要驱动因素；所有模型未通过语义不变性测试",
+      "relevance": "核心相关：直接证明工具描述的语义等价变换会导致不同行为——这正是canonicalization试图解决的问题",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.13173",
+      "themes": ["工具选择偏差与公平性"]
+    },
+    {
+      "id": "P19",
+      "title": "Evaluating Position Bias in Large Language Model Recommendations / Tool Selection Ordering Effects",
+      "authors": ["Wang et al."],
+      "year": 2025,
+      "venue": "arXiv:2508.02020",
+      "method": "分析LLM工具选择中位置偏差的底层模型机制，提出RISE（Ranking via Iterative Selection）缓解策略",
+      "key_result": "工具数量增加时准确率下降；RISE在不需要微调的情况下降低排序敏感性",
+      "relevance": "高度相关：位置/排序偏差是order扰动攻击的基础机制，randomized shortlist的一个动机",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.02020",
+      "themes": ["工具选择偏差与公平性"]
+    },
+    {
+      "id": "P20",
+      "title": "Certified Adversarial Robustness via Randomized Smoothing",
+      "authors": ["Jeremy Cohen", "Elan Rosenfeld", "J. Zico Kolter"],
+      "year": 2019,
+      "venue": "ICML 2019",
+      "method": "将任何在高斯噪声下表现良好的分类器转换为对L2扰动具有可证明鲁棒性保证的新分类器",
+      "key_result": "提供了紧致的鲁棒性保证",
+      "relevance": "理论基础：randomized smoothing的核心思想可跨域迁移到工具选择中——通过随机化提供认证鲁棒性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1902.02918",
+      "themes": ["认证鲁棒性与随机化方法"]
+    },
+    {
+      "id": "P21",
+      "title": "RobustMask: Certified Robustness against Adversarial Neural Ranking Attack via Randomized Masking",
+      "authors": ["RobustMask Authors"],
+      "year": 2025,
+      "venue": "arXiv:2512.23307",
+      "method": "基于随机掩码的smoothing机制，用于信息检索中对抗对抗性排名攻击",
+      "key_result": "在信息检索场景中提供认证鲁棒性",
+      "relevance": "高度相关：将randomized smoothing应用于排名/检索场景——与工具检索的设定最为接近",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.23307",
+      "themes": ["认证鲁棒性与随机化方法"]
+    },
+    {
+      "id": "P22",
+      "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+      "authors": ["Adaptive Attacks Authors"],
+      "year": 2025,
+      "venue": "arXiv:2503.00061",
+      "method": "自适应攻击策略评估现有间接提示注入防御的脆弱性",
+      "key_result": "自适应攻击能够绕过现有防御（包括paraphrasing和perplexity filtering）",
+      "relevance": "核心相关：证明了简单规范化防御（如paraphrasing）在自适应攻击下的不足——canonicalization需要更强的保证",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.00061",
+      "themes": ["检测与防御机制"]
+    },
+    {
+      "id": "P23",
+      "title": "International Tool Calling (ITC): A Large-Scale Multilingual Benchmark",
+      "authors": ["Zuoyu Zhang", "Yancheng Zhu"],
+      "year": 2026,
+      "venue": "arXiv:2603.05515 (Preprint)",
+      "method": "3571个真实API、17540个工具调用任务、20个类别、40个国家的大规模多语言基准",
+      "key_result": "开源与闭源LLM之间存在显著性能差距；ITC微调显著提升非英文查询的跨语言泛化",
+      "relevance": "间接相关：提供了工具选择的大规模基准，但不涉及对抗性场景",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2603.05515",
+      "themes": ["基准与评估"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "工具元数据操纵攻击",
+      "papers": ["P01", "P02", "P03", "P04", "P05", "P06"],
+      "status": "active",
+      "dominant_approach": "通过优化工具名称、描述、参数schema来劫持LLM的工具选择决策",
+      "summary": "近两年涌现大量工作，从不同角度证明工具元数据是LLM代理系统的关键攻击面。攻击范式从手工注入（ToolCommander）演进到自动优化（ToolHijacker、AMA），从选择阶段竞争（ToolTweak）扩展到检索层淹没（ToolFlood）。ASR普遍在80-97%，说明现有LLM对元数据操纵极度脆弱。"
+    },
+    {
+      "name": "工具中毒与MCP安全",
+      "papers": ["P10", "P11", "P15"],
+      "status": "active",
+      "dominant_approach": "通过协议层防御（签名、版本控制、访问控制）保证工具描述的完整性和不可变性",
+      "summary": "MCP的广泛采用引入了tool poisoning、shadowing、rug pull三类新威胁。防御方案以密码学签名和访问控制为主（ETDI、MCP Security），重在保证描述未被篡改，但不解决合法但对抗性优化的描述（如AMA）。"
+    },
+    {
+      "name": "检测与防御机制",
+      "papers": ["P08", "P09", "P10", "P12", "P22"],
+      "status": "active",
+      "dominant_approach": "事后检测（DDG注意力分析）或运行时验证（verify-before-commit）",
+      "summary": "防御工作远落后于攻击。MindGuard通过DDG实现97%检测率但属于被动检测。VIGIL提出验证-提交协议但针对工具输出而非元数据。ToolTweak评估了paraphrasing和perplexity filtering，但自适应攻击（P22）证明这些防御脆弱。缺乏主动的元数据规范化防御。"
+    },
+    {
+      "name": "工具选择偏差与公平性",
+      "papers": ["P03", "P07", "P17", "P18", "P19"],
+      "status": "emerging",
+      "dominant_approach": "分析并量化LLM在工具选择中的系统性偏差（位置、提供商、描述措辞），提出轻量级缓解策略",
+      "summary": "BiasBusters首次系统性量化了工具选择偏差，发现位置偏差和描述敏感性是主要驱动因素。Semantic Invariance直接证明工具描述的语义等价变换导致行为变化。这些发现为理解对抗性元数据攻击的底层机制提供了基础——攻击本质上在利用LLM对元数据的过度敏感性。"
+    },
+    {
+      "name": "基准与评估",
+      "papers": ["P13", "P14", "P15", "P16", "P23"],
+      "status": "active",
+      "dominant_approach": "构建覆盖多场景、多攻击类型的综合评估环境",
+      "summary": "ASB、AgentDojo、MCPTox等基准覆盖了多种攻击场景，但缺乏专门针对元数据扰动维度（name/description/schema/order）的系统性评估。尤其缺少同时测量hijack成功率和任务regret的双指标评估框架。"
+    },
+    {
+      "name": "认证鲁棒性与随机化方法",
+      "papers": ["P20", "P21"],
+      "status": "mature",
+      "dominant_approach": "通过随机化（smoothing/masking）将基础分类器/排序器转换为具有可证明鲁棒性保证的版本",
+      "summary": "Randomized smoothing是成熟的理论框架（ICML 2019），已扩展到文本和信息检索（RobustMask）。但尚未被应用到LLM工具选择场景——这是一个明显的跨领域迁移机会。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "没有工作系统地研究元数据规范化（canonicalization）作为工具选择防御手段的效果。现有防御要么是事后检测（MindGuard），要么是协议层完整性保证（ETDI），要么是简单的paraphrasing——缺乏将工具描述映射到标准形式以消除对抗性修饰的系统性方法。",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P03", "P05", "P18", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "Randomized smoothing/masking等认证鲁棒性方法已在分类（P20）和信息检索（P21）中证明有效，但尚未被应用到LLM工具选择的对抗鲁棒性中。通过随机化shortlist提供认证鲁棒性保证是一个未被探索的方向。",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P20", "P21", "P17"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "缺乏统一的benchmark同时评估多种元数据扰动类型（name/description/schema/order）下的hijack成功率曲线和任务regret曲线。现有攻击工作各自定义评估协议，难以横向比较不同攻击维度的强度和不同防御的效果。",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P03", "P05", "P07"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "ToolTweak提出的paraphrasing和perplexity filtering防御在自适应攻击下已被证明脆弱（P22）。需要比简单重述更强的规范化方案——例如结构化canonicalization（提取工具的功能语义核心并重新生成标准描述）。",
+      "type": "untested assumption",
+      "evidence_papers": ["P03", "P22"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "工具选择的位置偏差（P19）与对抗性攻击的交互作用未被研究。位置偏差可能放大或缓解hijacking效果——例如将对抗性工具放在首位vs末位的效果差异。order扰动的攻击/防御机制缺乏独立研究。",
+      "type": "untested assumption",
+      "evidence_papers": ["P19", "P03", "P17"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "BiasBusters提出的'子集过滤+均匀采样'策略（P17）在偏差缓解中有效，但尚未在对抗性场景下被系统评估。这一策略是否能抵御优化过的对抗性元数据（如AMA、ToolHijacker）？",
+      "type": "untested assumption",
+      "evidence_papers": ["P17", "P01", "P05"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G7",
+      "description": "缺乏对canonicalization + randomization组合防御的理论分析。特别是：(1) 规范化后的等价类大小如何影响鲁棒性保证？(2) 随机shortlist大小与regret bound的tradeoff关系？(3) 组合防御是否能提供可证明的鲁棒性保证？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P20", "P21", "P17"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G8",
+      "description": "Semantic Invariance测试框架（P18）尚未被用于评估工具描述规范化方案的有效性。8种语义保持变换可直接作为canonicalization后不变性的测试套件。",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P18"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "现有MCP安全方案（签名P10、OAuth P11）是重量级协议层防御，缺乏轻量级运行时规范化方案。在开放工具生态中，不是所有工具都能被签名验证——需要在路由层面添加不依赖信任链的规范化防御。",
+      "type": "scaling frontier",
+      "evidence_papers": ["P10", "P11", "P15"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "direction": "长上下文中'证据定位失败'与'证据使用失败'的可分离建模(最好是cpu或者api能做，很少gpu资源)",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T20:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T20:25:00Z",
+    "2_completed": "2026-03-19T20:50:00Z",
+    "3_completed": "2026-03-19T21:20:00Z",
+    "4_completed": "2026-03-19T22:00:00Z",
+    "5_completed": "2026-03-19T22:15:00Z"
+  }
+}

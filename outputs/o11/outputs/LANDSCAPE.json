@@ -1,0 +1,447 @@
+{
+  "topic": "上下文学习（ICL）中示例顺序敏感性的几何拓扑解析与免训练去偏",
+  "date": "2026-03-18",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity",
+      "authors": ["Yao Lu", "Max Bartolo", "Alastair Moore", "Sebastian Riedel", "Pontus Stenetorp"],
+      "year": 2022,
+      "venue": "ACL",
+      "method": "基于熵统计的排列选择，用生成式LM构造人工开发集评估候选排列",
+      "key_result": "不同排列导致近SOTA到随机猜测波动；entropy-based选择提升13%",
+      "relevance": "奠基性工作，首次系统研究ICL顺序敏感性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2104.08786",
+      "themes": ["ICL顺序敏感性现象刻画"]
+    },
+    {
+      "id": "P02",
+      "title": "Calibrate Before Use: Improving Few-Shot Performance of Language Models",
+      "authors": ["Tony Z. Zhao", "Eric Wallace", "Shi Feng", "Dan Klein", "Sameer Singh"],
+      "year": 2021,
+      "venue": "ICML",
+      "method": "Contextual calibration：用内容无关输入估计模型偏差，拟合校准参数使预测均匀化",
+      "key_result": "识别majority label bias、recency bias、common token bias；校准后提升30%",
+      "relevance": "首次识别ICL三大偏差来源，contextual calibration是后续校准方法的基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2102.09690",
+      "themes": ["ICL顺序敏感性现象刻画", "ICL校准与去偏方法"]
+    },
+    {
+      "id": "P03",
+      "title": "Addressing Order Sensitivity of In-Context Demonstration Examples in Causal Language Models",
+      "authors": ["Yanzheng Xiang", "Hanqi Yan", "Lin Gui", "Yulan He"],
+      "year": 2024,
+      "venue": "ACL Findings",
+      "method": "对比学习对齐不同位置的表示 + 一致性损失确保不同排列的相似表示",
+      "key_result": "CausalLM比PrefixLM更敏感；因果注意力掩码导致不同位置感受野不同",
+      "relevance": "直接分析因果掩码导致的表示差异，但需要无监督微调",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.15637",
+      "themes": ["位置偏差理论解析", "ICL校准与去偏方法"]
+    },
+    {
+      "id": "P04",
+      "title": "Rethinking Invariance in In-Context Learning",
+      "authors": ["Lizhe Fang", "Yifei Wang", "Khashayar Gatmiry", "Lei Fang", "Yisen Wang"],
+      "year": 2025,
+      "venue": "ICLR",
+      "method": "InvICL：同时满足信息不泄漏和上下文相互依赖的排列不变ICL算法",
+      "key_result": "超越已有不变性和非不变性方法，优越的OOD泛化能力",
+      "relevance": "排列不变性架构设计，但需要架构修改而非免训练",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.04994",
+      "themes": ["ICL校准与去偏方法"]
+    },
+    {
+      "id": "P05",
+      "title": "On the Emergence of Position Bias in Transformers",
+      "authors": ["Xinyi Wu et al."],
+      "year": 2025,
+      "venue": "ICLR/ICML",
+      "method": "图论框架：将注意力掩码建模为有向图，量化token间基于位置的交互",
+      "key_result": "因果掩码固有偏向早期位置；与RoPE位置编码的竞争效应",
+      "relevance": "从图论角度解析位置偏差的涌现机制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.01951",
+      "themes": ["位置偏差理论解析"]
+    },
+    {
+      "id": "P06",
+      "title": "Lost in the Middle at Birth: An Exact Theory of Transformer Position Bias",
+      "authors": ["(anonymous)"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "精确数学理论：因果掩码→对数发散的Primacy Tail，残差连接→O(1)的Recency Delta",
+      "key_result": "U形位置偏差在初始化时（Step 0）就存在；标准训练无法克服拓扑谷；RoPE无影响",
+      "relevance": "证明位置偏差是架构拓扑性质而非训练产物——理论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.10123",
+      "themes": ["位置偏差理论解析"]
+    },
+    {
+      "id": "P07",
+      "title": "A Residual-Aware Theory of Position Bias in Transformers",
+      "authors": ["(anonymous)"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "残差连接对位置偏差的理论分析",
+      "key_result": "残差连接保证recency bias；与因果掩码的primacy bias共同塑造U形",
+      "relevance": "补充P06的理论框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.16837",
+      "themes": ["位置偏差理论解析"]
+    },
+    {
+      "id": "P08",
+      "title": "Unifying Attention Heads and Task Vectors via Hidden State Geometry in In-Context Learning",
+      "authors": ["Haolin Yang et al."],
+      "year": 2025,
+      "venue": "NeurIPS",
+      "method": "隐状态几何分析：separability（可分离性）+ alignment（对齐）两因子框架",
+      "key_result": "两阶段机制：早期层Previous Token Heads→separability；后期层Induction Heads+task vectors→alignment",
+      "relevance": "ICL隐状态几何的层级演化机制，核心参考",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.18752",
+      "themes": ["ICL内部机制与隐状态几何"]
+    },
+    {
+      "id": "P09",
+      "title": "The Atlas of In-Context Learning: How Attention Heads Shape ICL Retrieval Augmentation",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "NeurIPS",
+      "method": "系统性注意力头功能图谱",
+      "key_result": "不同类型注意力头在ICL中的角色图谱",
+      "relevance": "ICL机制的注意力头层面系统性分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.15807",
+      "themes": ["ICL内部机制与隐状态几何"]
+    },
+    {
+      "id": "P10",
+      "title": "Localizing Task Recognition and Task Learning in ICL via Attention Head Analysis",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "区分Task Recognition heads（投影到任务子空间）和Task Learning heads（子空间内旋转）",
+      "key_result": "TR heads对齐隐状态与任务子空间；TL heads在子空间内旋转向正确标签",
+      "relevance": "几何视角的任务识别与学习分离机制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.24164",
+      "themes": ["ICL内部机制与隐状态几何"]
+    },
+    {
+      "id": "P11",
+      "title": "Batch Calibration: Rethinking Calibration for In-Context Learning and Prompt Engineering",
+      "authors": ["Shangmin Han et al."],
+      "year": 2024,
+      "venue": "ICLR",
+      "method": "批量校准：从批量输入中估计并消除上下文偏差",
+      "key_result": "零样本、仅推理时、几乎无额外开销的校准方法",
+      "relevance": "代表性免训练校准方法，但在输出层操作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2309.17249",
+      "themes": ["ICL校准与去偏方法"]
+    },
+    {
+      "id": "P12",
+      "title": "A Study on the Calibration of In-context Learning",
+      "authors": ["Peiyi Zhang et al."],
+      "year": 2024,
+      "venue": "NAACL",
+      "method": "系统研究ICL校准特性，测试多种校准方法",
+      "key_result": "示例增多时准确率上升但校准先恶化再改善；scaling-binning calibrator效果最稳定",
+      "relevance": "ICL校准的经验性发现",
+      "source": "web",
+      "url": "https://aclanthology.org/2024.naacl-long.340/",
+      "themes": ["ICL校准与去偏方法"]
+    },
+    {
+      "id": "P13",
+      "title": "Enhancing In-context Learning via Linear Probe Calibration",
+      "authors": ["Momin Abbas et al."],
+      "year": 2024,
+      "venue": "AISTATS",
+      "method": "线性探针作为校准层，免微调",
+      "key_result": "线性探针校准改善ICL性能，不需要训练主模型",
+      "relevance": "免训练校准方法，但仍在输出层操作",
+      "source": "web",
+      "url": "",
+      "themes": ["ICL校准与去偏方法"]
+    },
+    {
+      "id": "P14",
+      "title": "Surprise Calibration for Better In-Context Learning",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "EMNLP",
+      "method": "基于surprise信号（预测-真实不匹配）的校准",
+      "key_result": "利用surprise信号改善ICL校准",
+      "relevance": "新颖校准视角",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.emnlp-main.1175.pdf",
+      "themes": ["ICL校准与去偏方法"]
+    },
+    {
+      "id": "P15",
+      "title": "Debiasing In-Context Learning by Instructing LLMs How to Follow Demonstrations",
+      "authors": ["Shengyao Li et al."],
+      "year": 2024,
+      "venue": "ACL Findings",
+      "method": "通过指令引导LLM正确跟随示例",
+      "key_result": "指令工程可减轻示例偏差",
+      "relevance": "去偏方法，依赖提示工程",
+      "source": "web",
+      "url": "https://aclanthology.org/2024.findings-acl.430/",
+      "themes": ["ICL校准与去偏方法"]
+    },
+    {
+      "id": "P16",
+      "title": "Optimizing Example Ordering for In-Context Learning",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "基于对数概率的排列评分与选择",
+      "key_result": "6-10.5个百分点的一致提升；但计算开销随示例数指数增长",
+      "relevance": "运行时排列优化方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2501.15030",
+      "themes": ["ICL顺序敏感性现象刻画", "ICL校准与去偏方法"]
+    },
+    {
+      "id": "P17",
+      "title": "Order Matters: Rethinking Prompt Construction in In-Context Learning",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "系统比较示例选择效应vs排序效应",
+      "key_result": "排序方差可比于不同示例集的方差；好的排序可用开发集识别",
+      "relevance": "排序效应重要性的经验性深度分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2511.09700",
+      "themes": ["ICL顺序敏感性现象刻画"]
+    },
+    {
+      "id": "P18",
+      "title": "In-Context Example Ordering Guided by Label Distributions",
+      "authors": ["(anonymous)"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "基于标签分布的排序策略",
+      "key_result": "标签分布引导的排序改善ICL",
+      "relevance": "启发式排序方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.11447",
+      "themes": ["ICL顺序敏感性现象刻画"]
+    },
+    {
+      "id": "P19",
+      "title": "In-context Learning and Induction Heads",
+      "authors": ["Catherine Olsson et al."],
+      "year": 2022,
+      "venue": "Transformer Circuits",
+      "method": "Induction heads的发现与机制分析",
+      "key_result": "ICL能力与induction heads的形成存在因果关系",
+      "relevance": "ICL核心机制的基础性工作",
+      "source": "web",
+      "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/",
+      "themes": ["ICL内部机制与隐状态几何"]
+    },
+    {
+      "id": "P20",
+      "title": "Hidden Holes: Topological Aspects of Language Models",
+      "authors": ["Stephen Fitz", "Peter Romero", "Jiyan Jonas Schneider"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "Persistent homology + simplicial mapping + sliding window embedding分析LM隐状态拓扑",
+      "key_result": "深层表示在训练中发展复杂拓扑结构（perforation增加）；嵌入层拓扑基本不变",
+      "relevance": "拓扑分析工具直接适用于ICL表示分析的方法论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.05798",
+      "themes": ["神经网络表示拓扑分析"]
+    },
+    {
+      "id": "P21",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": ["Nelson F. Liu et al."],
+      "year": 2023,
+      "venue": "TACL",
+      "method": "经验性分析LLM对长上下文不同位置信息的利用效率",
+      "key_result": "中间位置信息检索准确率显著下降（U形曲线）",
+      "relevance": "位置偏差的经验基础",
+      "source": "web",
+      "url": "https://cs.stanford.edu/~nfliu/papers/lost-in-the-middle.arxiv2023.pdf",
+      "themes": ["ICL顺序敏感性现象刻画"]
+    },
+    {
+      "id": "P22",
+      "title": "In-context Vectors: Making ICL More Effective and Controllable Through Latent Space Steering",
+      "authors": ["Sheng Liu et al."],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "从示例前向传播提取in-context vectors用于潜空间引导",
+      "key_result": "不需要示例即可通过向量加法复现ICL行为",
+      "relevance": "ICL的潜空间表示与操控方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2311.06668",
+      "themes": ["ICL内部机制与隐状态几何"]
+    },
+    {
+      "id": "P23",
+      "title": "A Survey on In-context Learning",
+      "authors": ["Qingxiu Dong et al."],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "method": "全面综述ICL",
+      "key_result": "系统梳理ICL的训练、推理、分析视角",
+      "relevance": "背景综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2301.00234",
+      "themes": ["ICL顺序敏感性现象刻画"]
+    },
+    {
+      "id": "P24",
+      "title": "The Origins of Representation Manifolds in Large Language Models",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "LLM表示流形的起源分析",
+      "key_result": "LLM编码连续语义变量为流形；特征表示可形式化为从概念度量空间到表示空间的同胚映射",
+      "relevance": "表示空间几何/拓扑结构的理论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.18235",
+      "themes": ["神经网络表示拓扑分析"]
+    },
+    {
+      "id": "P25",
+      "title": "Revisiting In-Context Learning Inference Circuit in Large Language Models",
+      "authors": ["(anonymous)"],
+      "year": 2025,
+      "venue": "ICLR",
+      "method": "分解ICL推理为原子操作：输入编码→任务识别→预测",
+      "key_result": "ICL内部有模块化分工的推理电路",
+      "relevance": "ICL内部机制的模块化理解",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.13981",
+      "themes": ["ICL内部机制与隐状态几何"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "ICL顺序敏感性现象刻画",
+      "papers": ["P01", "P02", "P17", "P18", "P21", "P23"],
+      "status": "active",
+      "dominant_approach": "经验性分析 + 偏差分类学",
+      "summary": "系统揭示ICL顺序敏感性现象，分类偏差类型（majority label, recency, common token），分析排序效应的重要性"
+    },
+    {
+      "name": "位置偏差理论解析",
+      "papers": ["P03", "P05", "P06", "P07"],
+      "status": "active",
+      "dominant_approach": "图论分析 + 精确数学理论",
+      "summary": "从因果掩码和残差连接的数学性质推导位置偏差的架构根源，证明U形偏差是初始化时即存在的拓扑性质"
+    },
+    {
+      "name": "ICL内部机制与隐状态几何",
+      "papers": ["P08", "P09", "P10", "P19", "P22", "P25"],
+      "status": "active",
+      "dominant_approach": "注意力头分析 + 隐状态几何 + 因果干预",
+      "summary": "揭示ICL的两阶段几何机制（separability→alignment），区分不同功能注意力头的几何操作"
+    },
+    {
+      "name": "ICL校准与去偏方法",
+      "papers": ["P02", "P03", "P04", "P11", "P12", "P13", "P14", "P15", "P16"],
+      "status": "active",
+      "dominant_approach": "输出层校准 / 对比学习 / 架构修改",
+      "summary": "从contextual calibration到batch calibration，从对比学习到排列不变架构，但免训练方法均在输出层操作"
+    },
+    {
+      "name": "神经网络表示拓扑分析",
+      "papers": ["P20", "P24"],
+      "status": "emerging",
+      "dominant_approach": "Persistent homology + 流形分析",
+      "summary": "将拓扑数据分析工具应用于神经网络隐状态，发现训练中拓扑复杂度的演化规律"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏从几何/拓扑视角统一解释ICL顺序敏感性如何在表示空间中产生、传播和积累的理论框架。位置偏差理论和隐状态几何是两条平行线，尚未交叉。",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P05", "P06", "P08", "P10"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "Persistent homology等拓扑工具从未被用于分析ICL中不同排列导致的隐状态拓扑变化（如Betti数、persistence diagram的排列依赖性）。",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P08", "P20", "P24"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "现有免训练去偏方法均在输出logits层操作，缺乏在表示空间/隐状态层面进行免训练几何干预的方法。",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P02", "P03", "P04", "P11"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "Separability和alignment两阶段机制在不同排列下如何变化？是separability先崩溃还是alignment先偏移？缺乏系统性排列-几何因果实验。",
+      "type": "untested assumption",
+      "evidence_papers": ["P08", "P01", "P03"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "因果掩码的拓扑死区理论预测中间位置示例的梯度信息结构性弱，但对ICL推理时不同位置示例的表示质量的具体影响尚不清楚。",
+      "type": "untested assumption",
+      "evidence_papers": ["P06", "P21", "P08"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "排列不变架构（InvICL）的信息处理效率是否受损？排列不变是否必然牺牲位置编码带来的有用归纳偏置？",
+      "type": "untested assumption",
+      "evidence_papers": ["P04", "P05"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "TR heads和TL heads的几何操作（投影vs旋转）的排列敏感性是否不同？是否可以仅对排列敏感的头做定向干预？",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P10", "P08"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "缺乏标准化benchmark来衡量ICL顺序去偏效果——现有工作使用不同数据集、评估指标、模型，难以横向比较。",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P03", "P04", "P16"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "长上下文ICL（>10个示例）中顺序敏感性是否质变而非量变？长上下文的拓扑结构是否有特殊性质？",
+      "type": "scaling frontier",
+      "evidence_papers": ["P17", "P21"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "从多个排列中提取排列不变的task representation（结合in-context vectors或function vectors）是否可行？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P22", "P08", "P10"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

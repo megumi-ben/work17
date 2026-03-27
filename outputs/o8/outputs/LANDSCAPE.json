@@ -1,0 +1,448 @@
+{
+  "topic": "长上下文中的证据位置偏置与引用失真建模（Position-Bias-Aware Evidence Aggregation）",
+  "date": "2026-03-18",
+  "paper_count": 23,
+  "sources_used": ["arXiv API", "web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": ["Nelson F. Liu", "Kevin Lin", "John Hewitt", "Ashwin Paranjape", "Michele Bevilacqua", "Fabio Petroni", "Percy Liang"],
+      "year": 2023,
+      "venue": "TACL",
+      "method": "多文档QA位置扰动实验",
+      "key_result": "LLM在中间位置信息利用率显著下降，U-shaped性能曲线",
+      "relevance": "奠基性工作，定义了核心问题",
+      "source": "web",
+      "url": "https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00638/119630",
+      "themes": ["位置偏置的发现与实证表征"]
+    },
+    {
+      "id": "P02",
+      "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+      "authors": ["Cheng-Yu Hsieh", "Yung-Sung Chuang", "Chun-Liang Li", "Zifeng Wang", "Long T. Le", "Abhishek Kumar", "James Glass", "Alexander Ratner", "Chen-Yu Lee", "Ranjay Krishna", "Tomas Pfister"],
+      "year": 2024,
+      "venue": "ACL Findings",
+      "method": "注意力分数校准去偏",
+      "key_result": "RAG任务提升高达15个百分点",
+      "relevance": "核心去偏方法，注意力校准框架",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2406.16008",
+      "themes": ["去偏方法与实用方案"]
+    },
+    {
+      "id": "P03",
+      "title": "On Positional Bias of Faithfulness for Long-form Summarization",
+      "authors": ["David Wan", "Jesse Vig", "Mohit Bansal", "Shafiq Joty"],
+      "year": 2024,
+      "venue": "NAACL 2025",
+      "method": "8个数据集的忠实性元评估",
+      "key_result": "摘要忠实性呈U-shaped趋势，中间内容被忽略",
+      "relevance": "直接证据：位置偏置→引用失真",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2410.23609",
+      "themes": ["忠实性退化与输出端位置偏置"]
+    },
+    {
+      "id": "P04",
+      "title": "Insights into LLM Long-Context Failures: When Transformers Know but Don't Tell",
+      "authors": ["Muhan Gao", "TaiMing Lu", "Kuai Yu", "Adam Byerly", "Daniel Khashabi"],
+      "year": 2024,
+      "venue": "EMNLP Findings",
+      "method": "隐藏表征probing实验",
+      "key_result": "模型内部编码了正确位置但输出错误答案",
+      "relevance": "揭示内部表征与输出的断裂",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.14673",
+      "themes": ["位置偏置的发现与实证表征"]
+    },
+    {
+      "id": "P05",
+      "title": "On the Emergence of Position Bias in Transformers",
+      "authors": ["Xinyi Wu", "et al."],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "图论框架分析attention mask与位置编码交互",
+      "key_result": "Causal mask固有偏向早期位置；RoPE引入距离衰减与累积效应的权衡",
+      "relevance": "理论基础，ICML 2025",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2502.01951",
+      "themes": ["位置偏置的理论分析与机制理解"]
+    },
+    {
+      "id": "P06",
+      "title": "Eliminating Position Bias of Language Models: A Mechanistic Approach (PINE)",
+      "authors": ["Ziqi Wang", "Hanlin Zhang", "Xiner Li", "Kuan-Hao Huang", "Chi Han", "Shuiwang Ji", "Sham M. Kakade", "Hao Peng", "Heng Ji"],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "双向注意力+注意力值排序",
+      "key_result": "Llama-3-70B超越GPT-4o在RewardBench推理集",
+      "relevance": "训练无关的去偏方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.01100",
+      "themes": ["去偏方法与实用方案"]
+    },
+    {
+      "id": "P07",
+      "title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "Self-consistency在长上下文中的评估",
+      "key_result": "53/56任务-模型对无显著提升，SC放大位置偏置",
+      "relevance": "说明常规缓解策略失效",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2411.01101",
+      "themes": ["位置偏置的发现与实证表征"]
+    },
+    {
+      "id": "P08",
+      "title": "Token Homogenization under Positional Bias",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "层间token表征相似性分析",
+      "key_result": "Token在深层趋向均质化，依赖于位置注意力机制",
+      "relevance": "解释位置偏置的表征层面影响",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.17126",
+      "themes": ["位置偏置的发现与实证表征"]
+    },
+    {
+      "id": "P09",
+      "title": "Deconstructing Positional Information: From Attention Logits to Training Biases",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "加法vs乘法位置编码解构",
+      "key_result": "RoPE乘法结构导致shallow layer的single-head deposit模式",
+      "relevance": "深入PE机制分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.13027",
+      "themes": ["位置偏置的理论分析与机制理解"]
+    },
+    {
+      "id": "P10",
+      "title": "Where is the answer? Positional bias for parametric knowledge extraction",
+      "authors": ["Kuniaki Saito", "Chen-Yu Lee", "Kihyuk Sohn", "Yoshitaka Ushiku"],
+      "year": 2025,
+      "venue": "NAACL 2025",
+      "method": "参数化知识提取的位置扰动",
+      "key_result": "自回归预训练是位置偏置的根源；D-AR方法显著缓解",
+      "relevance": "指向训练过程的根本原因",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.naacl-long.58/",
+      "themes": ["位置偏置的发现与实证表征"]
+    },
+    {
+      "id": "P11",
+      "title": "Hallucinate at the Last in Long Response Generation",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "长摘要中幻觉的位置分布分析",
+      "key_result": "幻觉不成比例地集中在长输出的末尾",
+      "relevance": "输出端位置偏置的互补视角",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.15291",
+      "themes": ["忠实性退化与输出端位置偏置"]
+    },
+    {
+      "id": "P12",
+      "title": "From Single to Multi: How LLMs Hallucinate in Multi-Document Summarization",
+      "authors": [],
+      "year": 2024,
+      "venue": "NAACL Findings 2025",
+      "method": "多文档摘要幻觉分析",
+      "key_result": "平均75%的摘要内容为幻觉，末尾更严重",
+      "relevance": "多文档场景的幻觉分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.13961",
+      "themes": ["忠实性退化与输出端位置偏置"]
+    },
+    {
+      "id": "P13",
+      "title": "PaTH Attention: Position Encoding via Accumulating Householder Transformations",
+      "authors": ["Greg Yang", "et al."],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "数据依赖的自适应位置编码",
+      "key_result": "困惑度和推理benchmark均优于RoPE",
+      "relevance": "新型PE可能从根本上缓解位置偏置",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.16381",
+      "themes": ["位置偏置的理论分析与机制理解"]
+    },
+    {
+      "id": "P14",
+      "title": "Long-form factuality in large language models (SAFE)",
+      "authors": ["Jerry Wei", "Chengrun Yang", "Xinying Song", "Yifeng Lu", "et al."],
+      "year": 2024,
+      "venue": "arXiv (Google DeepMind)",
+      "method": "LLM-agent评估长文本事实性",
+      "key_result": "SAFE比人类标注者更准确且便宜20x",
+      "relevance": "评估框架",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2403.18802",
+      "themes": ["忠实性退化与输出端位置偏置"]
+    },
+    {
+      "id": "P15",
+      "title": "MADAM-RAG: RAG with Conflicting Evidence",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "多agent辩论+证据聚合",
+      "key_result": "AmbigDocs提升11.4%，FaithEval提升15.8%",
+      "relevance": "多agent证据聚合方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.13079",
+      "themes": ["RAG系统中的证据聚合与位置偏置"]
+    },
+    {
+      "id": "P16",
+      "title": "ReFaRAG: Re-ranking for Bias Mitigation in RAG",
+      "authors": [],
+      "year": 2025,
+      "venue": "FEHDA 2025",
+      "method": "重排序控制偏置极性概率",
+      "key_result": "实现近似无偏的RAG系统",
+      "relevance": "RAG去偏实用方案",
+      "source": "web",
+      "url": "https://homepages.tuni.fi/konstantinos.stefanidis/docs/FEHDA2025.pdf",
+      "themes": ["RAG系统中的证据聚合与位置偏置"]
+    },
+    {
+      "id": "P17",
+      "title": "HoPE: Hyperbolic Rotary Positional Encoding",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "双曲旋转位置编码",
+      "key_result": "解决RoPE的振荡问题，实现单调衰减",
+      "relevance": "PE改进方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.05218",
+      "themes": ["位置偏置的理论分析与机制理解"]
+    },
+    {
+      "id": "P18",
+      "title": "Mitigate Position Bias in LLMs via Scaling a Single Hidden States Channel",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "单通道缩放隐藏状态",
+      "key_result": "轻量级去偏，无需重训练",
+      "relevance": "轻量去偏方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.02536",
+      "themes": ["去偏方法与实用方案"]
+    },
+    {
+      "id": "P19",
+      "title": "Long-Context LLMs Meet RAG",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "长上下文与RAG的系统性对比",
+      "key_result": "长上下文不能完全替代RAG",
+      "relevance": "系统性分析",
+      "source": "web",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/5df5b1f121c915d8bdd00db6aac20827-Paper-Conference.pdf",
+      "themes": ["RAG系统中的证据聚合与位置偏置"]
+    },
+    {
+      "id": "P20",
+      "title": "Diagnosing Retrieval Bias Under Multiple In-Context Knowledge Updates",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "多次知识更新下的检索偏置诊断",
+      "key_result": "知识更新的位置影响检索偏置模式",
+      "relevance": "最新诊断工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.12271",
+      "themes": ["RAG系统中的证据聚合与位置偏置"]
+    },
+    {
+      "id": "P21",
+      "title": "Context Shapes LLMs Retrieval-Augmented Fact-Checking Effectiveness",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "RAG事实核查中的上下文效应",
+      "key_result": "证据位置显著影响事实核查准确性",
+      "relevance": "事实核查中的位置效应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.14044",
+      "themes": ["RAG系统中的证据聚合与位置偏置"]
+    },
+    {
+      "id": "P22",
+      "title": "A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "authors": [],
+      "year": 2025,
+      "venue": "IJCNLP 2025",
+      "method": "成对评估中的位置偏置系统研究",
+      "key_result": "位置偏置在LLM评估中普遍存在",
+      "relevance": "评估场景的位置偏置",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.ijcnlp-long.18.pdf",
+      "themes": ["位置偏置的发现与实证表征"]
+    },
+    {
+      "id": "P23",
+      "title": "Inference Scaling for Bridging Retrieval and Augmented Generation",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "推理时计算缩放弥合检索与生成",
+      "key_result": "更强的重排序可能反而损害生成",
+      "relevance": "检索-生成桥接",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.10684",
+      "themes": ["RAG系统中的证据聚合与位置偏置"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "位置偏置的发现与实证表征",
+      "papers": ["P01", "P04", "P07", "P08", "P10", "P22"],
+      "status": "mature",
+      "dominant_approach": "位置扰动实验 + 性能度量",
+      "summary": "U-shaped性能曲线已在多文档QA、摘要、评估等多个场景中被确认。模型内部表征可正确编码位置信息但输出仍受偏置影响。自回归预训练被认为是根本原因之一。"
+    },
+    {
+      "name": "位置偏置的理论分析与机制理解",
+      "papers": ["P05", "P09", "P13", "P17"],
+      "status": "active",
+      "dominant_approach": "数学分析 + 受控实验",
+      "summary": "图论框架分析causal mask与位置编码交互，RoPE乘法结构导致特定训练偏置。新型位置编码（PaTH, HoPE）尝试从根本上改变位置信息编码方式。"
+    },
+    {
+      "name": "忠实性退化与输出端位置偏置",
+      "papers": ["P03", "P11", "P12", "P14"],
+      "status": "active",
+      "dominant_approach": "大规模评估benchmark + 位置分布分析",
+      "summary": "摘要忠实性呈U-shaped分布，长输出末尾幻觉浓度不成比例地高。输入端和输出端位置偏置并存但关联机制未建立。"
+    },
+    {
+      "name": "去偏方法与实用方案",
+      "papers": ["P02", "P06", "P18"],
+      "status": "active",
+      "dominant_approach": "注意力校准 / 架构修改 / 推理策略",
+      "summary": "从重到轻：架构修改→推理时双向注意力(PINE)→注意力校准→单通道缩放。主要在单跳检索任务上验证。"
+    },
+    {
+      "name": "RAG系统中的证据聚合与位置偏置",
+      "papers": ["P15", "P16", "P19", "P20", "P21", "P23"],
+      "status": "active",
+      "dominant_approach": "文档重排序 / 多agent系统 / 推理时缩放",
+      "summary": "多agent辩论框架处理冲突证据，重排序控制偏置。但这些方案大多独立于位置偏置的注意力机制分析。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏统一的'引用失真'（Citation Distortion）定量建模框架。没有将'位置偏置→证据选择偏差→引用失真'建模为端到端的因果过程",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P11", "P12", "P14"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "RAG多agent辩论框架（MADAM-RAG）尚未结合位置偏置的注意力校准机制（Found-in-the-Middle）。两者结合可实现'位置感知的证据聚合'",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P02", "P06", "P15"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "位置偏置在推理过程中的动态传播建模不足。缺乏对位置偏置随layer depth、decoding step和上下文长度动态变化的建模",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P04", "P05", "P08", "P09"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G4",
+      "description": "缺乏面向多证据聚合的位置偏置评估基准。现有benchmark仅测试单一信息检索（needle-in-a-haystack），不测试多证据聚合场景",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P07", "P15"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "输出端位置偏置（Hallucinate at the Last）与输入端位置偏置（U-shaped）之间的因果关联尚未建立",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P01", "P03", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "位置偏置的scaling law不清晰。位置偏置如何随模型规模、上下文长度、证据数量系统性变化缺乏定量描述",
+      "type": "scaling frontier",
+      "evidence_papers": ["P05", "P07", "P10"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "新型位置编码（PaTH, HoPE）是否能从根本上消除位置偏置对证据聚合的影响，缺乏实证验证",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P02", "P13", "P17"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G8",
+      "description": "现有去偏方法在多跳推理和多证据综合场景中的有效性未知",
+      "type": "untested assumption",
+      "evidence_papers": ["P02", "P06", "P15", "P18"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": true,
+    "top_authors": [
+      {
+        "name": "Nelson F. Liu",
+        "affiliation": "Stanford",
+        "recent_focus": "长上下文利用、LLM评估",
+        "direction": "从现象发现转向系统性评估框架",
+        "key_recent_papers": ["Lost in the Middle"]
+      },
+      {
+        "name": "Cheng-Yu Hsieh / Ranjay Krishna",
+        "affiliation": "Google / UW",
+        "recent_focus": "注意力校准、RAG系统优化",
+        "direction": "从理论分析转向实用去偏方法",
+        "key_recent_papers": ["Found in the Middle"]
+      },
+      {
+        "name": "Ziqi Wang / Heng Ji",
+        "affiliation": "UIUC",
+        "recent_focus": "机械式可解释性、位置偏置消除",
+        "direction": "从现象分析转向因果干预",
+        "key_recent_papers": ["PINE"]
+      }
+    ],
+    "coauthor_clusters": [
+      {
+        "label": "Google Research + UW",
+        "members": ["Hsieh", "Krishna", "Pfister", "Ratner"],
+        "focus": "注意力校准和RAG优化",
+        "relationship_to_other_groups": "与UIUC集群互补（方法vs理论）"
+      },
+      {
+        "label": "UIUC可解释性集群",
+        "members": ["Wang", "Ji", "Han"],
+        "focus": "机械式分析和因果干预",
+        "relationship_to_other_groups": "与Google集群方法互补"
+      },
+      {
+        "label": "MIT + IBM",
+        "members": ["Yang", "Shen"],
+        "focus": "新型位置编码设计",
+        "relationship_to_other_groups": "独立于去偏方法，聚焦架构层面"
+      }
+    ]
+  }
+}

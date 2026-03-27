@@ -1,0 +1,5 @@
+strategy,extra_scoring_ms_per_doc,end_to_end_latency_ms,extra_llm_calls,mean_docs
+Fixed-8,0.0,812,0,8.0
+Retriever-threshold,4.3,724,0,6.3
+Uncertainty-stop,7.5,703,0,5.8
+ED50-stop,11.6,661,0,4.9

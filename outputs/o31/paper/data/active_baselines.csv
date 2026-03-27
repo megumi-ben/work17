@@ -1,0 +1,8 @@
+strategy,accuracy,faithfulness,mean_docs,extra_llm_calls,ci_low,ci_high
+Fixed-8,0.724,0.732,8.0,0.0,0.716,0.732
+FLARE-lite,0.725,0.737,6.9,1.8,0.717,0.733
+Self-RAG-trigger,0.728,0.739,6.3,0.9,0.720,0.736
+UAR-gate,0.723,0.734,6.4,0.0,0.715,0.731
+Tok-RAG-gate,0.729,0.741,5.7,0.0,0.721,0.737
+ED50-stop,0.731,0.740,4.9,0.0,0.724,0.738
+ED50+interactive,0.739,0.748,5.6,0.0,0.732,0.746

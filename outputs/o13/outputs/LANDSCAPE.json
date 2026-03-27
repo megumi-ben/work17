@@ -1,0 +1,454 @@
+{
+  "topic": "多智能体中的会话漂移与共享记忆退化（Conversation Drift in Multi-Agent Shared Memory）",
+  "date": "2026-03-18",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems Over Extended Interactions",
+      "authors": ["Abhishek Rath"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "Agent Stability Index (ASI)，12维度量框架，涵盖响应一致性、工具使用模式、推理路径稳定性、agent间一致率",
+      "key_result": "600轮交互中近50%的多agent工作流出现语义漂移",
+      "relevance": "核心论文——首次系统定义并度量多agent行为漂移",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.04170",
+      "themes": ["多Agent行为漂移的度量与形式化"]
+    },
+    {
+      "id": "P02",
+      "title": "Stay Focused: Problem Drift in Multi-Agent Debate",
+      "authors": ["Jonas Becker", "Lars Benedikt Kaesberg", "Andreas Stephan", "Jan Philip Wahle", "Terry Ruas", "Bela Gipp"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "DRIFTJudge（LLM判别器）+ DRIFTPolicy（漂移缓解策略），170组人工专家标注",
+      "key_result": "漂移三大根因：进展不足(35%)、反馈质量差(26%)、清晰度不足(25%)",
+      "relevance": "核心论文——多agent辩论中问题漂移的诊断与缓解",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.19559",
+      "themes": ["多Agent行为漂移的度量与形式化", "多Agent辩论中的性能退化"]
+    },
+    {
+      "id": "P03",
+      "title": "Drift No More? Context Equilibria in Multi-Turn LLM Interactions",
+      "authors": ["Vardhan Dongre", "Ryan A. Rossi", "Viet Dac Lai", "David Seunghyun Yoon", "Dilek Hakkani-Tür", "Trung Bui"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "基于KL散度的有界随机过程均衡模型，简单提醒干预机制",
+      "key_result": "漂移可被建模为可控均衡而非不可逆退化",
+      "relevance": "核心论文——漂移的理论形式化，提供数学框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.07777",
+      "themes": ["多Agent行为漂移的度量与形式化"]
+    },
+    {
+      "id": "P04",
+      "title": "Multi-Agent Memory from a Computer Architecture Perspective: Visions and Challenges Ahead",
+      "authors": ["Zhongming Yu", "Naicheng Yu", "Hejia Zhang", "Wentao Ni", "Mingrui Yin", "Jiaying Yang", "Yujie Zhao", "Jishen Zhao"],
+      "year": 2026,
+      "venue": "arXiv preprint (SIGARCH)",
+      "method": "三层记忆层次(I/O, cache, memory)，共享vs分布式范式分析",
+      "key_result": "缓存共享和结构化访问控制为两大协议空白；一致性为首要挑战",
+      "relevance": "核心论文——从体系结构视角系统分析多agent记忆",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.10062",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P05",
+      "title": "G-Memory: Tracing Hierarchical Memory for Multi-Agent Systems",
+      "authors": ["Guibin Zhang", "Muxin Fu", "Guancheng Wan", "Miao Yu", "Kun Wang", "Shuicheng Yan"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "三层图层次(insight graph, query graph, interaction graph)，组织记忆理论启发",
+      "key_result": "具身任务成功率提升20.89%，知识QA准确率提升10.12%",
+      "relevance": "核心论文——多agent层次化记忆系统",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.07398",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P06",
+      "title": "Collaborative Memory: Multi-User Memory Sharing in LLM Agents with Dynamic Access Control",
+      "authors": ["Alireza Rezazadeh", "Zichao Li", "Ange Lou", "Yuying Zhao", "Wei Wei", "Yujia Bao"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "双层记忆(private/shared) + 动态访问控制 + 溯源追踪",
+      "key_result": "细粒度读写策略和可审计知识共享",
+      "relevance": "共享记忆的访问控制框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.18279",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P07",
+      "title": "Memory Sharing for Large Language Model based Agents (INMS)",
+      "authors": ["Hang Gao", "Yongfeng Zhang"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "异步交互范式，共享对话记忆池，基于交互历史动态优化检索",
+      "key_result": "跨三个领域显著提升响应精度",
+      "relevance": "多agent记忆共享的早期工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2404.09982",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P08",
+      "title": "A-MEM: Agentic Memory for LLM Agents",
+      "authors": ["Wujiang Xu", "Zujie Liang", "Kai Mei", "Hang Gao", "Juntao Tan", "Yongfeng Zhang"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "Zettelkasten方法 + Ebbinghaus遗忘曲线 + 动态索引链接",
+      "key_result": "自适应记忆组织和遗忘机制",
+      "relevance": "单agent遗忘机制，可推广至多agent",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.12110",
+      "themes": ["单Agent记忆管理与遗忘机制"]
+    },
+    {
+      "id": "P09",
+      "title": "LightMem: Lightweight and Efficient Memory-Augmented Generation",
+      "authors": ["Fang et al."],
+      "year": 2025,
+      "venue": "ICLR 2026",
+      "method": "Atkinson-Shiffrin三阶段记忆模型 + LLMLingua-2压缩 + 主题分割",
+      "key_result": "Token使用降低10x-38x，准确率提升2-6%",
+      "relevance": "高效记忆管理，主题分割防止信息干扰",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.18866",
+      "themes": ["单Agent记忆管理与遗忘机制"]
+    },
+    {
+      "id": "P10",
+      "title": "MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents",
+      "authors": ["Dongming Jiang", "Yi Li", "Guanpeng Li", "Bingzhe Li"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "多图(语义/时序/因果/实体)解耦记忆 + 策略引导图遍历检索",
+      "key_result": "推理准确率提升45.5%，token消耗降低95%",
+      "relevance": "记忆表征解耦设计",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.03236",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P11",
+      "title": "Memory as a Service (MaaS): Rethinking Contextual Memory as Service-Oriented Modules for Collaborative Agents",
+      "authors": ["Haichang Li"],
+      "year": 2025,
+      "venue": "arXiv position paper",
+      "method": "将记忆从绑定状态解耦为独立可调用、动态可组合、细粒度治理的服务",
+      "key_result": "提出记忆的公私二重性和按需互操作概念",
+      "relevance": "共享记忆的服务化架构思路",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.22815",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P12",
+      "title": "MemIndex: Agentic Event-based Distributed Memory Management for Multi-agent Systems",
+      "authors": ["Saleh et al."],
+      "year": 2025,
+      "venue": "ACM TAAS",
+      "method": "意图索引二部图 + 发布/订阅模型 + 协商驱动卸载",
+      "key_result": "延迟降低34-56%，CPU降低57-75%，内存降低23-76%",
+      "relevance": "分布式记忆管理的工程实现",
+      "source": "web",
+      "url": "https://dl.acm.org/doi/10.1145/3774946",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P13",
+      "title": "Intrinsic Memory Agents: Heterogeneous Multi-Agent LLM Systems through Structured Contextual Memory",
+      "authors": ["Sizhe Yuen", "Francisco Gomez Medina", "Ting Su", "Yali Du", "Adam J. Sobey"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "Agent特有的内在记忆模板，随输出演化",
+      "key_result": "PDDL/FEVER/ALFWorld上达到或超过现有方法",
+      "relevance": "异构agent的独立记忆演化",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.08997",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P14",
+      "title": "Improving Factuality and Reasoning in Language Models with Multiagent Debate",
+      "authors": ["Yilun Du", "Shuang Li", "Antonio Torralba", "Joshua B. Tenenbaum", "Igor Mordatch"],
+      "year": 2023,
+      "venue": "ICML 2024",
+      "method": "多agent辩论提升事实性和推理能力",
+      "key_result": "辩论可提升推理质量但存在规模上限",
+      "relevance": "多agent辩论的开创性工作",
+      "source": "web",
+      "url": "https://composable-models.github.io/llm_debate/",
+      "themes": ["多Agent辩论中的性能退化"]
+    },
+    {
+      "id": "P15",
+      "title": "M3MAD-Bench: Are Multi-Agent Debates Really Effective Across Domains and Modalities?",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "5领域多模态统一评测框架",
+      "key_result": "Agent数量饱和效应；轮次增加超阈值后性能下降",
+      "relevance": "漂移/退化的评测基准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.02854",
+      "themes": ["多Agent辩论中的性能退化"]
+    },
+    {
+      "id": "P16",
+      "title": "DebateSim: CoT Drift in Multi-Agent Debate Systems",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "Workshop paper",
+      "method": "多角色辩论架构 + CoT漂移分析",
+      "key_result": "测量辩论轮次间的引用密度和反驳率变化",
+      "relevance": "CoT漂移的专门分析",
+      "source": "web",
+      "url": "https://openreview.net/pdf?id=5yxNX2pmhJ",
+      "themes": ["多Agent辩论中的性能退化"]
+    },
+    {
+      "id": "P17",
+      "title": "Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv survey",
+      "method": "系统综述：记忆形成/演化/检索",
+      "key_result": "识别记忆一致性和多agent同步为关键挑战",
+      "relevance": "最新记忆综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.07670",
+      "themes": ["Agent记忆综述与基准"]
+    },
+    {
+      "id": "P18",
+      "title": "Memory in the Age of AI Agents: A Survey",
+      "authors": ["Liu et al."],
+      "year": 2025,
+      "venue": "arXiv survey",
+      "method": "全面综述agent记忆机制",
+      "key_result": "涵盖记忆类型分类、评估框架和新兴方向",
+      "relevance": "权威综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.13564",
+      "themes": ["Agent记忆综述与基准"]
+    },
+    {
+      "id": "P19",
+      "title": "Rethinking Memory Mechanisms of Foundation Agents",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv survey",
+      "method": "记忆机制的重新审视",
+      "key_result": "关注记忆动态、整合和遗忘的新范式",
+      "relevance": "最新记忆机制综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.06052",
+      "themes": ["Agent记忆综述与基准"]
+    },
+    {
+      "id": "P20",
+      "title": "Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "记忆评估和系统限制的实证分析",
+      "key_result": "建立记忆机制分类法并揭示评估局限",
+      "relevance": "记忆机制的系统性分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.19320",
+      "themes": ["Agent记忆综述与基准"]
+    },
+    {
+      "id": "P21",
+      "title": "Collaborative Multi-Agent Optimization for Personalized Memory System",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "多agent协作优化个性化记忆",
+      "key_result": "通过协作优化提升记忆个性化质量",
+      "relevance": "中等相关",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.12631",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P22",
+      "title": "Memory Management and Contextual Consistency for Long-Running Low-Code Agents",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "长期运行agent的上下文一致性管理",
+      "key_result": "解决长时运行中的记忆管理和上下文保持",
+      "relevance": "上下文一致性的工程方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.25250",
+      "themes": ["单Agent记忆管理与遗忘机制"]
+    },
+    {
+      "id": "P23",
+      "title": "Free-MAD: Consensus-Free Multi-Agent Debate",
+      "authors": ["Yu Cui", "Hang Fu", "Haibin Zhang"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "无共识多agent辩论",
+      "key_result": "避免虚假共识（Collective Delusion），保持观点多样性",
+      "relevance": "辩论中共识形成的替代方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.11035",
+      "themes": ["多Agent辩论中的性能退化"]
+    },
+    {
+      "id": "P24",
+      "title": "AgentRM: An OS-Inspired Resource Manager for LLM Agent Systems",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "操作系统启发的agent资源管理",
+      "key_result": "包括记忆资源的统一管理框架",
+      "relevance": "系统层面的资源管理视角",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.13110",
+      "themes": ["多Agent共享记忆架构"]
+    },
+    {
+      "id": "P25",
+      "title": "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "统一长短期记忆管理的学习方法",
+      "key_result": "通过学习策略平衡记忆保留与遗忘",
+      "relevance": "记忆管理的学习方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.01885",
+      "themes": ["单Agent记忆管理与遗忘机制"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "多Agent行为漂移的度量与形式化",
+      "papers": ["P01", "P02", "P03", "P15", "P16"],
+      "status": "emerging",
+      "dominant_approach": "漂移分类(语义/协调/行为) + 量化度量指标",
+      "summary": "2025-2026年快速发展的方向。Agent Drift(P01)首次系统定义多agent漂移并提出ASI度量框架。Stay Focused(P02)在辩论场景中诊断问题漂移根因。Drift No More(P03)提供最强理论贡献，将漂移形式化为可控均衡。"
+    },
+    {
+      "name": "多Agent共享记忆架构",
+      "papers": ["P04", "P05", "P06", "P07", "P10", "P11", "P12", "P13", "P21", "P24"],
+      "status": "active",
+      "dominant_approach": "层次化记忆 + 访问控制 + 图结构",
+      "summary": "文献最密集的方向。从计算机体系结构(P04)到组织理论(P05)到服务化(P11)，多种范式并存。记忆一致性被普遍识别为最关键未解问题。"
+    },
+    {
+      "name": "单Agent记忆管理与遗忘机制",
+      "papers": ["P08", "P09", "P22", "P25"],
+      "status": "active",
+      "dominant_approach": "认知科学启发的记忆架构 + 自适应遗忘",
+      "summary": "A-MEM(P08)和LightMem(P09)分别从Ebbinghaus遗忘曲线和Atkinson-Shiffrin模型获取灵感。这些单agent方法为理解记忆退化提供基础，但尚未扩展到多agent场景。"
+    },
+    {
+      "name": "多Agent辩论中的性能退化",
+      "papers": ["P02", "P14", "P15", "P16", "P23"],
+      "status": "active",
+      "dominant_approach": "多轮辩论 + 性能追踪 + 干预策略",
+      "summary": "多agent辩论是研究漂移的天然实验场。M3MAD-Bench(P15)揭示规模效应：agent数量饱和、轮次超阈值后退化。Free-MAD(P23)发现强制共识可能导致集体妄想。"
+    },
+    {
+      "name": "Agent记忆综述与基准",
+      "papers": ["P17", "P18", "P19", "P20"],
+      "status": "mature",
+      "dominant_approach": "综合综述 + 分类法 + 评测框架",
+      "summary": "多篇高质量综述系统梳理agent记忆全貌，普遍指出多agent记忆是最薄弱环节，多agent记忆一致性是首要未解挑战。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "漂移-退化因果闭环未建模：共享记忆退化导致agent漂移，漂移又污染共享记忆，但无工作形式化这个因果闭环",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P03", "P04", "P05"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "多agent记忆一致性模型缺失：无形式化一致性模型（如类似分布式系统的线性一致性/因果一致性定义）",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P04", "P06", "P07"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "共享记忆退化的专用评测基准不存在：无专门测量共享记忆内容退化（信息损失、矛盾累积、过时残留）的基准",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P15", "P20"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "单agent遗忘策略未扩展到多agent共享场景：多agent共享记忆的协调遗忘完全未探索",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P08", "P09", "P05", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "漂移度量的理论分歧未解：P01视漂移为退化，P03视为可控均衡，在多agent共享记忆场景下能否统一",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P01", "P03"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "辩论漂移与共享推理链退化的关联未建立：未分析底层共享推理状态的退化过程",
+      "type": "untested assumption",
+      "evidence_papers": ["P02", "P16", "P14"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "记忆一致性在异构agent系统中的挑战未研究：不同能力的agent共享记忆时的不一致性影响未知",
+      "type": "scaling frontier",
+      "evidence_papers": ["P04", "P13"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "错误传播的记忆放大效应缺乏实证：agent间错误通过共享记忆放大的速率和边界条件未知",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "时序一致性与因果一致性的记忆协议设计空白：无协议保证多agent看到的记忆在时序和因果上一致",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P04", "P10"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "记忆退化的可观测性工具缺失：实时监测共享记忆退化的工具和方法完全空白",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P04", "P12", "P22"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G11",
+      "description": "认知科学遗忘模型在多agent协作场景的适用性未验证：集体遗忘是否遵循类似规律",
+      "type": "untested assumption",
+      "evidence_papers": ["P08", "P09"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

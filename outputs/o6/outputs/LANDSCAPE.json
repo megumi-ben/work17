@@ -1,0 +1,461 @@
+{
+  "topic": "机器遗忘中的低成本遗忘质量评估（Cheap Diagnostics for Machine Unlearning）",
+  "date": "2026-03-19",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Easy Data Unlearning Bench",
+      "authors": ["Roy Rinberg", "Pol Puigdemont", "Martin Pawelczyk", "Volkan Cevher"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "KLoM (KL divergence of Margins) 指标 + 预计算模型集合的统一评测框架",
+      "key_result": "标准化评测套件，降低评测工程开销，但仍需预计算 oracle",
+      "relevance": "直接相关：低成本评测框架，但仍需预计算模型集合",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.16400",
+      "themes": ["评测基准与统一框架"]
+    },
+    {
+      "id": "P02",
+      "title": "Evaluating Machine Unlearning via Epistemic Uncertainty",
+      "authors": ["Alexander Becker", "Thomas Liebig"],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "method": "基于 epistemic uncertainty 的通用遗忘评测指标",
+      "key_result": "首个通用遗忘评测指标定义，不依赖重训练对比",
+      "relevance": "直接相关：早期低成本指标尝试",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2208.10836",
+      "themes": ["评估指标设计与可靠性分析"]
+    },
+    {
+      "id": "P03",
+      "title": "Towards Probabilistic Verification of Machine Unlearning",
+      "authors": ["David Marco Sommer", "Liwei Song", "Sameer Wagh", "Prateek Mittal"],
+      "year": 2020,
+      "venue": "arXiv preprint",
+      "method": "Backdoor-based 验证 + 假设检验框架",
+      "key_result": "5% 用户参与、30次查询即可验证，FPR/FNR < 10^-3",
+      "relevance": "直接相关：低成本验证协议的开创性工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2003.04247",
+      "themes": ["遗忘验证与审计"]
+    },
+    {
+      "id": "P04",
+      "title": "Verification of Machine Unlearning is Fragile",
+      "authors": ["Binchi Zhang", "Zihan Chen", "Cong Shen", "Jundong Li"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "对抗性遗忘流程绕过两类验证策略",
+      "key_result": "模型提供者可规避现有验证方法，同时保留未遗忘数据信息",
+      "relevance": "高度相关：暴露了低成本验证方法的脆弱性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.00929",
+      "themes": ["遗忘验证与审计"]
+    },
+    {
+      "id": "P05",
+      "title": "MUSE: Machine Unlearning Six-Way Evaluation for Language Models",
+      "authors": ["Weijia Shi et al."],
+      "year": 2024,
+      "venue": "ICLR 2025",
+      "method": "六维评估：verbatim/knowledge memorization, privacy, utility, scalability, sustainability",
+      "key_result": "大多数算法防不住隐私泄露；仅1个算法不导致严重泄露",
+      "relevance": "高度相关：最全面的多维LLM遗忘评估框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.06460",
+      "themes": ["评测基准与统一框架"]
+    },
+    {
+      "id": "P06",
+      "title": "Redefining Machine Unlearning: A Conformal Prediction-Motivated Approach",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "基于 conformal prediction 的遗忘可靠性指标 + C&W attack loss 整合",
+      "key_result": "揭示 fake unlearning 问题；UA 平均提升 6.6%",
+      "relevance": "直接相关：新型低成本可靠性诊断指标",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2501.19403",
+      "themes": ["评估指标设计与可靠性分析"]
+    },
+    {
+      "id": "P07",
+      "title": "On the Impossibility of Retrain Equivalence in Machine Unlearning",
+      "authors": ["Jiatong Yu", "Yinghui He", "Anirudh Goyal", "Sanjeev Arora"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "理论证明多阶段训练下 retrain equivalence 不可能 + LLM 实验验证",
+      "key_result": "不同训练路径导致遗忘行为差异 > 20%，retrain equivalence 是不适定目标",
+      "relevance": "高度相关：动摇了评测金标准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.16629",
+      "themes": ["基准缺陷与理论不可能性"]
+    },
+    {
+      "id": "P08",
+      "title": "Machine Unlearning Fails to Remove Data Poisoning Attacks",
+      "authors": ["Martin Pawelczyk et al."],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "评估8个SOTA遗忘算法对数据中毒的防御能力",
+      "key_result": "遗忘无法有效移除数据中毒影响",
+      "relevance": "相关：评测维度的扩展（安全性维度）",
+      "source": "web",
+      "url": "https://github.com/MartinPawelczyk/OpenUnlearn",
+      "themes": ["基准缺陷与理论不可能性"]
+    },
+    {
+      "id": "P09",
+      "title": "LLM Unlearning Benchmarks are Weak Measures of Progress",
+      "authors": ["CMU ML Blog"],
+      "year": 2025,
+      "venue": "Blog/Workshop",
+      "method": "系统性分析 TOFU/WMDP 基准缺陷",
+      "key_result": "基准高估遗忘效果，WMDP 简单修改导致 28% 准确率下降",
+      "relevance": "直接相关：现有评测不可靠的核心证据",
+      "source": "web",
+      "url": "https://blog.ml.cmu.edu/2025/04/18/llm-unlearning-benchmarks-are-weak-measures-of-progress/",
+      "themes": ["基准缺陷与理论不可能性"]
+    },
+    {
+      "id": "P10",
+      "title": "OpenUnlearning: Unified Benchmarking of Methods and Metrics",
+      "authors": ["Martin Pawelczyk et al."],
+      "year": 2025,
+      "venue": "NeurIPS D&B 2025",
+      "method": "13个方法+16个指标+3个基准的统一框架 + 指标元评估",
+      "key_result": "ES 和 EM 被元评估确认为最可靠指标；450+ checkpoints 公开",
+      "relevance": "直接相关：统一评测 + 首次指标可靠性元评估",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.12618",
+      "themes": ["评测基准与统一框架"]
+    },
+    {
+      "id": "P11",
+      "title": "TOFU: A Task of Fictitious Unlearning for LLMs",
+      "authors": ["Pratyush Maini et al."],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "method": "200个虚构作者的QA对 + KS检验评估遗忘质量",
+      "key_result": "即使1%遗忘集，也无法完美遗忘而不降低效用",
+      "relevance": "相关：LLM遗忘基准，但被批评存在根本性缺陷",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2401.06121",
+      "themes": ["评测基准与统一框架"]
+    },
+    {
+      "id": "P12",
+      "title": "Measuring Sample-level Unlearning Completeness (IAM)",
+      "authors": ["Cheng-Long Wang et al."],
+      "year": 2025,
+      "venue": "USENIX Security 2025",
+      "method": "Interpolated Approximate Measurement (IAM)：样本级遗忘完整性度量",
+      "key_result": "仅需1个预训练 shadow 模型，可扩展到 LLM；连续遗忘分数 s∈[0,1]",
+      "relevance": "直接相关：低成本样本级诊断方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.06112",
+      "themes": ["遗忘验证与审计"]
+    },
+    {
+      "id": "P13",
+      "title": "Toward Understanding Unlearning Difficulty: Circuit-Guided Difficulty Metric",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "基于模型电路的遗忘难度预测指标 CUD（Circuit-guided Unlearning Difficulty）",
+      "key_result": "易遗忘=短浅交互路径，难遗忘=深层路径；CUD 跨方法稳定",
+      "relevance": "直接相关：先验遗忘难度诊断，可作为低成本预筛工具",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.09624",
+      "themes": ["评估指标设计与可靠性分析"]
+    },
+    {
+      "id": "P14",
+      "title": "MIAU: Membership Inference Attack Unlearning Score",
+      "authors": [],
+      "year": 2024,
+      "venue": "OpenReview",
+      "method": "系统化 MIA 遗忘评分：比较三对数据的分离度",
+      "key_result": "量化遗忘模型与重训练模型的行为接近度",
+      "relevance": "相关：标准化 MIA 指标",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=zZ2RhS3nRI",
+      "themes": ["评估指标设计与可靠性分析"]
+    },
+    {
+      "id": "P15",
+      "title": "Rethinking Evaluation Metrics for Machine Unlearning",
+      "authors": [],
+      "year": 2024,
+      "venue": "OpenReview",
+      "method": "Conformal prediction 启发的遗忘可靠性新指标",
+      "key_result": "UA/MIA 不足以捕捉遗忘可靠性；提出互补指标",
+      "relevance": "直接相关：诊断指标不足的深入分析",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=wuGgok1Zyd",
+      "themes": ["评估指标设计与可靠性分析"]
+    },
+    {
+      "id": "P16",
+      "title": "Are we making progress in unlearning? NeurIPS Competition Findings",
+      "authors": ["Meghdad Kurmanji et al."],
+      "year": 2024,
+      "venue": "NeurIPS 2023 Competition",
+      "method": "大规模竞赛评测框架：遗忘质量 + 模型效用 + 效率",
+      "key_result": "近1200支队伍参与；top方案超越已有算法；评测设计本身也是研究问题",
+      "relevance": "相关：大规模评测实践经验和教训",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.09073",
+      "themes": ["评测基准与统一框架"]
+    },
+    {
+      "id": "P17",
+      "title": "An Information Theoretic Approach to Machine Unlearning",
+      "authors": ["Jack Foster", "Kyle Fogarty", "Stefan Schoepf", "Zack Dugue", "Cengiz Öztireli", "Alexandra Brintrup"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "信息论视角的零样本遗忘：最小化目标点邻域梯度",
+      "key_result": "零样本遗忘性能与SOTA竞争力",
+      "relevance": "间接相关：信息增益可作为诊断信号",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.01401",
+      "themes": ["轻量化遗忘方法中的评估启示"]
+    },
+    {
+      "id": "P18",
+      "title": "Silver Linings in the Shadows: Harnessing MIA for Machine Unlearning",
+      "authors": ["Nexhi Sula", "Abhinav Kumar", "Jie Hou", "Han Wang", "Reza Tourani"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "MIA loss 引导遗忘过程：分类损失 + MIA 损失联合优化",
+      "key_result": "遗忘效果和隐私保护同时改善",
+      "relevance": "间接相关：MIA 作为在线诊断信号的可行性验证",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.00866",
+      "themes": ["轻量化遗忘方法中的评估启示"]
+    },
+    {
+      "id": "P19",
+      "title": "Rethinking Machine Unlearning for LLMs",
+      "authors": ["Sijia Liu et al."],
+      "year": 2024,
+      "venue": "Nature Machine Intelligence 2025",
+      "method": "综合LLM遗忘框架：概念定义、方法论、指标、应用",
+      "key_result": "提出多维效用评估框架；连接遗忘与模型编辑/影响函数/对抗训练",
+      "relevance": "高度相关：LLM遗忘评估体系综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.08787",
+      "themes": ["LLM遗忘的特殊挑战"]
+    },
+    {
+      "id": "P20",
+      "title": "OPC: One-Point-Contraction Unlearning Toward Deep Feature Forgetting",
+      "authors": ["Jaeheun Jung", "Bosung Jung", "Suhyun Bae", "Donghun Lee"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "基于特征单点收缩的深度遗忘理论准则 + OPC算法",
+      "key_result": "抗 performance recovery attack 和 gradient inversion",
+      "relevance": "间接相关：定义了可验证的深度遗忘标准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.07754",
+      "themes": ["轻量化遗忘方法中的评估启示"]
+    },
+    {
+      "id": "P21",
+      "title": "Towards Reliable Forgetting: A Survey on Machine Unlearning Verification",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "首个遗忘验证系统性综述：行为验证 vs 参数验证分类体系",
+      "key_result": "验证方法高度碎片化；实际部署存在漏洞",
+      "relevance": "直接相关：验证方法全景图",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.15115",
+      "themes": ["遗忘验证与审计"]
+    },
+    {
+      "id": "P22",
+      "title": "Fast Machine Unlearning Without Retraining Through Selective Synaptic Dampening",
+      "authors": ["Jack Foster", "Stefan Schoepf", "Alexandra Brintrup"],
+      "year": 2023,
+      "venue": "AAAI 2024",
+      "method": "Fisher 信息矩阵识别关键参数 + 选择性参数衰减 (SSD)",
+      "key_result": "免重训练，性能接近重训练方法",
+      "relevance": "间接相关：Fisher 信息可作为低成本诊断信号",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2308.07707",
+      "themes": ["轻量化遗忘方法中的评估启示"]
+    },
+    {
+      "id": "P23",
+      "title": "Rectifying Privacy and Efficacy Measurements in Machine Unlearning (RULI)",
+      "authors": ["Naderloui et al."],
+      "year": 2025,
+      "venue": "USENIX Security 2025",
+      "method": "两个似然检验 Λ（隐私泄露）和 Ψ（遗忘效力）+ 平衡实验设计",
+      "key_result": "修正 MIA 在遗忘评估中的统计偏差",
+      "relevance": "直接相关：修正现有MIA评估的系统性缺陷",
+      "source": "web",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-naderloui.pdf",
+      "themes": ["评估指标设计与可靠性分析"]
+    },
+    {
+      "id": "P24",
+      "title": "Apollo: A Posteriori Label-Only MIA towards Machine Unlearning",
+      "authors": ["Liou Tang", "James Joshi", "Ashish Kundu"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "仅标签输出的事后 MIA：最弱威胁模型下的遗忘检测",
+      "key_result": "在仅标签访问下实现较高的遗忘检测精度",
+      "relevance": "间接相关：最小信息下的遗忘检测能力边界",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.09923",
+      "themes": ["遗忘验证与审计"]
+    },
+    {
+      "id": "P25",
+      "title": "Rethinking LLM Unlearning Objectives: A Gradient Perspective",
+      "authors": [],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "G-effect 指标：从梯度视角量化遗忘目标对模型性能的影响",
+      "key_result": "梯度视角揭示不同遗忘目标的本质差异",
+      "relevance": "直接相关：梯度作为低成本诊断信号",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=huo8MqVH6t",
+      "themes": ["评估指标设计与可靠性分析"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "评测基准与统一框架",
+      "papers": ["P01", "P05", "P10", "P11", "P16"],
+      "status": "active",
+      "dominant_approach": "标准化基准套件 + 预计算 oracle 对比",
+      "summary": "聚焦于为遗忘评估提供标准化基础设施。TOFU/MUSE/OpenUnlearning/KLoM 等框架逐步完善，但仍存在计算成本和基准可靠性问题。"
+    },
+    {
+      "name": "评估指标设计与可靠性分析",
+      "papers": ["P02", "P06", "P13", "P14", "P15", "P23", "P25"],
+      "status": "active",
+      "dominant_approach": "提出新指标替代不可靠的 UA/MIA",
+      "summary": "最活跃的前沿。从 epistemic uncertainty 到 conformal prediction，再到电路级 CUD 和梯度 G-effect，各种新指标被提出，但缺乏共识。"
+    },
+    {
+      "name": "遗忘验证与审计",
+      "papers": ["P03", "P04", "P12", "P21", "P24"],
+      "status": "active",
+      "dominant_approach": "假设检验 / MIA / 后门验证",
+      "summary": "关注第三方如何验证遗忘是否执行。早期后门方法被证明可被对抗性绕过。IAM 提供了更低成本的样本级度量。"
+    },
+    {
+      "name": "基准缺陷与理论不可能性",
+      "papers": ["P07", "P08", "P09"],
+      "status": "emerging",
+      "dominant_approach": "批判性分析现有评测范式",
+      "summary": "对评测根基的挑战：retrain equivalence 不可能、TOFU/WMDP 高估效果、遗忘无法防御中毒攻击。"
+    },
+    {
+      "name": "轻量化遗忘方法中的评估启示",
+      "papers": ["P17", "P18", "P20", "P22"],
+      "status": "active",
+      "dominant_approach": "利用 Fisher 信息/梯度/特征几何指导遗忘",
+      "summary": "这些方法虽主要贡献是遗忘算法，但揭示了可作为低成本诊断信号的模型内部量。"
+    },
+    {
+      "name": "LLM遗忘的特殊挑战",
+      "papers": ["P19"],
+      "status": "active",
+      "dominant_approach": "综合框架：方法、指标、应用的系统性梳理",
+      "summary": "LLM 遗忘面临独特挑战：知识纠缠、多阶段训练、生成式输出评估。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏统一的低成本遗忘质量诊断指标，能同时覆盖多维度（遗忘完整性、隐私泄露、模型效用保持）而无需预计算 oracle 或模型集合",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P05", "P10", "P12"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "现有代理指标（UA, MIA）已被多项工作证明不可靠，但学界尚无共识的可靠替代方案",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P06", "P09", "P15", "P23"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "基于机械可解释性（circuit-level）的遗忘诊断（如 CUD）才刚起步，尚未与主流评测框架（MUSE, OpenUnlearning）整合",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P13", "P10", "P05"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G4",
+      "description": "样本级遗忘完整性度量（如 IAM）仍需 shadow model，计算成本对大模型来说依然较高",
+      "type": "scaling frontier",
+      "evidence_papers": ["P12"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "Conformal prediction 启发的遗忘可靠性指标仅在图像分类上验证，未扩展到 LLM 和生成模型",
+      "type": "scaling frontier",
+      "evidence_papers": ["P06", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "现有验证方法被证明脆弱（可被对抗性绕过），缺乏在低计算成本下仍鲁棒的验证协议",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P04"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G7",
+      "description": "遗忘难度的先验预测（CUD）与遗忘质量的事后评估之间缺乏桥梁——能否用难度信号预测遗忘质量？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P13", "P06"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "多阶段训练（如 LLM SFT → RLHF）下的遗忘评估缺乏专门指标——retrain equivalence 已被证明不适用",
+      "type": "untested assumption",
+      "evidence_papers": ["P07"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "评测指标的元评估（meta-evaluation）刚起步（仅 OpenUnlearning 做了初步尝试），缺乏系统性的指标可靠性排名体系",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P10"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "不同模态（视觉/语言/图/推荐系统）的遗忘评估方法高度碎片化，缺乏跨模态统一诊断工具",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P05", "P02", "P01"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G11",
+      "description": "模型内部信号（Fisher 信息、梯度范数、特征几何）作为低成本遗忘诊断指标的潜力未被系统性探索和对比",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P22", "P17", "P25", "P20"],
+      "confidence": "HIGH"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

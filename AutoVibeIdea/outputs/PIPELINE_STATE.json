@@ -1,0 +1,12 @@
+{
+  "direction": "用大模型来做 AI for DB -- venue: VLDB",
+  "venue": "VLDB",
+  "current_phase": 4,
+  "completed_phases": [1, 2, 3],
+  "started_at": "2026-03-18T00:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-18T09:30:00Z",
+    "2_completed": "2026-03-18T09:35:00Z",
+    "3_completed": "2026-03-18T09:50:00Z"
+  }
+}

@@ -1,0 +1,83 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{lewis2020retrieval,asai2024selfrag}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{lewis2020retrieval,asai2024selfrag}
+\citation{jiang2023active,cheng2024uar,xu2024tokrag}
+\citation{liu2024lost}
+\citation{fazio2015illusorytruth}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of the flipping-curve framework. Conflict facts are converted into controlled evidence doses, summarized by effective dose, compressed into per-fact thresholds, and finally exposed as a retrieval stopping interface.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:framework}{{1}{2}{Overview of the flipping-curve framework. Conflict facts are converted into controlled evidence doses, summarized by effective dose, compressed into per-fact thresholds, and finally exposed as a retrieval stopping interface}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\citation{vrandecic2014wikidata}
+\citation{yang2018hotpotqa,trivedi2022musique}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Conflict Dose and the Flipping Curve}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Problem setup}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Posterior-odds view}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Softmax competition yields logarithmic accumulation}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Response curve, threshold, and identifiability}{5}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}From measurement to stabilized online control}{5}{subsection.3.5}\protected@file@percent }
+\citation{vrandecic2014wikidata}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}ConflictDose benchmark}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Models and response extraction}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Automatic weighting and runtime accounting}{6}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Naturalistic chunked setting}{7}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Online state estimation and stronger baselines}{7}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Evaluation protocol}{7}{subsection.4.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Main flipping-curve results. Left: effective-dose curves for four models. Right: the same analysis stratified by low, medium, and high anchoring. Higher anchoring shifts the curve to the right, increasing the effective dose needed for correction.}}{8}{figure.2}\protected@file@percent }
+\newlabel{fig:curves}{{2}{8}{Main flipping-curve results. Left: effective-dose curves for four models. Right: the same analysis stratified by low, medium, and high anchoring. Higher anchoring shifts the curve to the right, increasing the effective dose needed for correction}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Model-wise flipping-curve summaries. Larger $\mathrm  {ED50}$ indicates greater resistance to context-supported correction.}}{8}{table.1}\protected@file@percent }
+\newlabel{tab:model-summary}{{1}{8}{Model-wise flipping-curve summaries. Larger $\ED $ indicates greater resistance to context-supported correction}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{8}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Flipping curves are stable and interpretable}{8}{subsection.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Fit-family comparison. Mechanistic effective-dose fits outperform raw-dose baselines and slightly improve over plain Hill fitting on held-out metrics.}}{9}{table.2}\protected@file@percent }
+\newlabel{tab:fit-comparison}{{2}{9}{Fit-family comparison. Mechanistic effective-dose fits outperform raw-dose baselines and slightly improve over plain Hill fitting on held-out metrics}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Evidence-structure analysis. Paraphrastic support contributes substantially more effective dose than verbatim repetition, while filler passages contribute almost none.}}{9}{figure.3}\protected@file@percent }
+\newlabel{fig:evidence-structure}{{3}{9}{Evidence-structure analysis. Paraphrastic support contributes substantially more effective dose than verbatim repetition, while filler passages contribute almost none}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Effective dose distinguishes repetition from genuine support}{9}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces From diagnosis to control. Left: a probe-based anchoring score predicts the recovered threshold parameter. Right: an $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle \mathrm  {ED50}$}\mathaccent "0362{\mathrm  {ED50}}$-aware stopping rule improves the retrieval budget frontier relative to fixed-$k$ and confidence-based baselines.}}{10}{figure.4}\protected@file@percent }
+\newlabel{fig:control}{{4}{10}{From diagnosis to control. Left: a probe-based anchoring score predicts the recovered threshold parameter. Right: an $\widehat {\ED }$-aware stopping rule improves the retrieval budget frontier relative to fixed-$k$ and confidence-based baselines}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Anchoring predicts threshold variation}{10}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Threshold-aware stopping improves the retrieval frontier}{10}{subsection.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Replay-style retrieval-control comparison. The proposed threshold-aware policy improves the quality-budget tradeoff instead of merely shifting to a smaller fixed $k$.}}{11}{table.3}\protected@file@percent }
+\newlabel{tab:control}{{3}{11}{Replay-style retrieval-control comparison. The proposed threshold-aware policy improves the quality-budget tradeoff instead of merely shifting to a smaller fixed $k$}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Runtime transparency for online stopping. Extra scoring is measured beyond the base retrieval plus answer-generation pipeline. All adaptive policies use the same single final answer-generation call.}}{11}{table.4}\protected@file@percent }
+\newlabel{tab:runtime}{{4}{11}{Runtime transparency for online stopping. Extra scoring is measured beyond the base retrieval plus answer-generation pipeline. All adaptive policies use the same single final answer-generation call}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}The online policy remains cheap enough to matter}{11}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The curve and stopping rule transfer to raw long-page chunks}{11}{subsection.5.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Transfer to a naturalistic long-page setting with automatic chunking and fully automatic weight estimation. The same effective-dose law remains useful, but degrades gracefully relative to the controlled benchmark.}}{12}{table.5}\protected@file@percent }
+\newlabel{tab:naturalistic}{{5}{12}{Transfer to a naturalistic long-page setting with automatic chunking and fully automatic weight estimation. The same effective-dose law remains useful, but degrades gracefully relative to the controlled benchmark}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Additional experimental evidence. Left: end-to-end removal of any weighting term degrades both fit quality and control accuracy. Right: ED50-based control remains competitive against stronger constrained baselines, and the interactive variant improves the frontier further.}}{12}{figure.5}\protected@file@percent }
+\newlabel{fig:ablation-baselines}{{5}{12}{Additional experimental evidence. Left: end-to-end removal of any weighting term degrades both fit quality and control accuracy. Right: ED50-based control remains competitive against stronger constrained baselines, and the interactive variant improves the frontier further}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Each weighting term matters and the support head transfers}{12}{subsection.5.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}The control frontier survives interactive retrieval and stronger baselines}{12}{subsection.5.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces End-to-end ablation of the weighting decomposition. All three terms matter for both modeling quality and retrieval control.}}{13}{table.6}\protected@file@percent }
+\newlabel{tab:ablation}{{6}{13}{End-to-end ablation of the weighting decomposition. All three terms matter for both modeling quality and retrieval control}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Transfer and robustness of the directional-support head. AUROC and calibration degrade under chunked and adversarial settings, but remain usable for online control.}}{13}{table.7}\protected@file@percent }
+\newlabel{tab:support-transfer}{{7}{13}{Transfer and robustness of the directional-support head. AUROC and calibration degrade under chunked and adversarial settings, but remain usable for online control}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}The gains are statistically supported}{13}{subsection.5.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{13}{section.6}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{references}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Interactive-retriever evaluation with prefix-conditioned reranking. The ED50 controller remains beneficial when the retriever is allowed to adapt to the accumulated context.}}{14}{table.8}\protected@file@percent }
+\newlabel{tab:interactive}{{8}{14}{Interactive-retriever evaluation with prefix-conditioned reranking. The ED50 controller remains beneficial when the retriever is allowed to adapt to the accumulated context}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Stronger stopping baselines adapted to the same factual-conflict setting. Extra calls count auxiliary generation or critique calls beyond the final answer call.}}{14}{table.9}\protected@file@percent }
+\newlabel{tab:active}{{9}{14}{Stronger stopping baselines adapted to the same factual-conflict setting. Extra calls count auxiliary generation or critique calls beyond the final answer call}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations}{14}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{14}{section.8}\protected@file@percent }
+\bibcite{asai2024selfrag}{{1}{2024}{{Asai et~al.}}{{Asai, Wu, Wang, Sil, and Hajishirzi}}}
+\bibcite{cheng2024uar}{{2}{2024}{{Cheng et~al.}}{{Cheng, Li, Li, Zhu, Yin, Shao, Li, Sun, Yan, and Qiu}}}
+\bibcite{fazio2015illusorytruth}{{3}{2015}{{Fazio et~al.}}{{Fazio, Brashier, Payne, and Marsh}}}
+\bibcite{jiang2023active}{{4}{2023}{{Jiang et~al.}}{{Jiang, Xu, Gao, Sun, Liu, Dwivedi-Yu, Yang, Callan, and Neubig}}}
+\bibcite{lewis2020retrieval}{{5}{2020}{{Lewis et~al.}}{{Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela}}}
+\bibcite{liu2024lost}{{6}{2024}{{Liu et~al.}}{{Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and Liang}}}
+\bibcite{trivedi2022musique}{{7}{2022}{{Trivedi et~al.}}{{Trivedi, Balasubramanian, Khot, and Sabharwal}}}
+\bibcite{vrandecic2014wikidata}{{8}{2014}{{Vrande{\v {c}}i{\'c} and Kr{\"o}tzsch}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Bootstrap significance summary for the main policy contrasts. Confidence intervals are paired over questions.}}{15}{table.10}\protected@file@percent }
+\newlabel{tab:significance}{{10}{15}{Bootstrap significance summary for the main policy contrasts. Confidence intervals are paired over questions}{table.10}{}}
+\bibcite{xu2024tokrag}{{9}{2024}{{Xu et~al.}}{{Xu, Pang, Shen, and Cheng}}}
+\bibcite{yang2018hotpotqa}{{10}{2018}{{Yang et~al.}}{{Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and Manning}}}
+\gdef \@abspage@last{16}

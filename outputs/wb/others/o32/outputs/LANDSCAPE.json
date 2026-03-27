@@ -1,0 +1,454 @@
+{
+  "topic": "固定评测预算下非传递大语言模型评测器的极小极大赛制设计：面向系统偏差与循环不一致的排序恢复理论与方法",
+  "date": "2026-03-20",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Investigating Non-Transitivity in LLM-as-a-Judge",
+      "authors": ["(multiple)"],
+      "year": 2025,
+      "venue": "ICML 2025 (Spotlight)",
+      "method": "实证分析 AlpacaEval 中的非传递性 + round-robin + BT 聚合",
+      "key_result": "LLM judge 存在显著非传递偏好；round-robin+BT 将与 Chatbot Arena 的 Spearman 相关从 95.0% 提升至 96.4%",
+      "relevance": "核心论文 — 直接研究 LLM judge 非传递性并提出赛制改进",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.14074",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P02",
+      "title": "LLM-RankFusion: Mitigating Intrinsic Inconsistency in LLM-based Ranking",
+      "authors": ["(multiple)"],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "method": "ICL 去偏 + 概率校准 + 多排序器聚合",
+      "key_result": "识别并缓解 order inconsistency 和 transitive inconsistency 两类不一致性",
+      "relevance": "核心论文 — 非传递不一致性的系统缓解方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.00231",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P03",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "authors": ["(multiple)"],
+      "year": 2024,
+      "venue": "AACL-IJCNLP 2025",
+      "method": "15 个 LLM judge × 22 任务的系统性实验",
+      "key_result": "150K+ 评测实例揭示位置偏差的系统性模式",
+      "relevance": "位置偏差（系统偏差的核心类型之一）的系统实证证据",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.07791",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P04",
+      "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+      "authors": ["Chiang et al."],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "method": "Elo/BT 聚合人类成对偏好投票",
+      "key_result": "建立最大规模 LLM 评测平台和排行榜",
+      "relevance": "LLM 评测基础设施，BT 模型的标准应用场景",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2403.04132",
+      "themes": ["LLM 评测排名系统与聚合方法"]
+    },
+    {
+      "id": "P05",
+      "title": "A Statistical Framework for Ranking LLM-Based Chatbots",
+      "authors": ["Ameli", "Zhuang", "Stoica", "Mahoney"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "含平局的因子化 BT 模型 + 竞争者间协方差建模",
+      "key_result": "改进 BT 模型处理平局和模型间性能相关性",
+      "relevance": "直接改进 LLM 排名统计框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.18407",
+      "themes": ["LLM 评测排名系统与聚合方法"]
+    },
+    {
+      "id": "P06",
+      "title": "The Leaderboard Illusion",
+      "authors": ["Singh", "Nan", "Wang"],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "对 Chatbot Arena 的系统审计分析",
+      "key_result": "揭示私有测试偏差、数据不平衡、过拟合风险",
+      "relevance": "现有 LLM 评测系统的系统性缺陷证据",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.20879",
+      "themes": ["LLM 评测排名系统与聚合方法"]
+    },
+    {
+      "id": "P07",
+      "title": "Ranking Unraveled: Recipes for LLM Rankings in Head-to-Head AI Combat",
+      "authors": ["Daynauth", "Clarke", "Flautner", "Tang", "Mars"],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "系统比较 Elo/BT/Glicko/Markov Chain 排名算法",
+      "key_result": "不同排名算法在鲁棒性和准确性方面有显著差异",
+      "relevance": "核心论文 — 直接比较不同聚合器在 LLM 评测中的表现",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2411.14483",
+      "themes": ["LLM 评测排名系统与聚合方法"]
+    },
+    {
+      "id": "P08",
+      "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+      "authors": ["Dubois", "Galambosi", "Liang", "Hashimoto"],
+      "year": 2024,
+      "venue": "COLM 2024",
+      "method": "GLM 回归去偏，控制长度差异",
+      "key_result": "去偏后与 Chatbot Arena 的 Spearman 相关从 0.94 提升至 0.98",
+      "relevance": "单一系统偏差（长度）的有效去偏方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2404.04475",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P09",
+      "title": "A Survey on LLM-as-a-Judge",
+      "authors": ["(multiple)"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "综述",
+      "key_result": "系统梳理 LLM-as-Judge 的方法、偏差、应用场景",
+      "relevance": "领域全景综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2411.15594",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P10",
+      "title": "Minimax Rates and Efficient Algorithms for Noisy Sorting",
+      "authors": ["Mao", "Weed", "Rigollet"],
+      "year": 2018,
+      "venue": "ALT 2018",
+      "method": "多阶段排序算法",
+      "key_result": "建立 noisy sorting 模型的极小极大速率",
+      "relevance": "理论基础 — 极小极大排序理论",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1710.10388",
+      "themes": ["噪声成对比较的极小极大排序理论"]
+    },
+    {
+      "id": "P11",
+      "title": "Simple, Robust and Optimal Ranking from Pairwise Comparisons",
+      "authors": ["Shah", "Wainwright"],
+      "year": 2018,
+      "venue": "JMLR 2018",
+      "method": "Copeland counting 算法",
+      "key_result": "非参数极小极大最优 top-k 恢复，无需 BTL 假设",
+      "relevance": "理论基础 — 非参数鲁棒排名，仅需 WST",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1512.08949",
+      "themes": ["噪声成对比较的极小极大排序理论"]
+    },
+    {
+      "id": "P12",
+      "title": "Active Ranking from Pairwise Comparisons and when Parametric Assumptions Don't Help",
+      "authors": ["Heckel", "Shah", "Ramchandran", "Wainwright"],
+      "year": 2019,
+      "venue": "Annals of Statistics",
+      "method": "序贯 Copeland + 自适应置信区间",
+      "key_result": "主动排名最优至对数因子；参数假设（BTL）仅带来对数增益",
+      "relevance": "理论基础 — 主动排名与预算效率",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1606.08842",
+      "themes": ["噪声成对比较的极小极大排序理论"]
+    },
+    {
+      "id": "P13",
+      "title": "Rank Centrality: Ranking from Pairwise Comparisons",
+      "authors": ["Negahban", "Oh", "Shah"],
+      "year": 2017,
+      "venue": "Operations Research",
+      "method": "随机游走/谱方法（Rank Centrality）",
+      "key_result": "在 BTL 模型下近阶最优样本复杂度",
+      "relevance": "谱方法排名理论",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1209.1688",
+      "themes": ["谱方法与参数化排名恢复"]
+    },
+    {
+      "id": "P14",
+      "title": "Spectral MLE: Top-K Rank Aggregation from Pairwise Comparisons",
+      "authors": ["Chen", "Suh"],
+      "year": 2015,
+      "venue": "ICML 2015",
+      "method": "SpectralMLE 算法",
+      "key_result": "BTL 下 top-K 恢复的最优样本复杂度",
+      "relevance": "top-K 恢复理论基础",
+      "source": "web",
+      "url": "http://proceedings.mlr.press/v37/chena15.pdf",
+      "themes": ["谱方法与参数化排名恢复"]
+    },
+    {
+      "id": "P15",
+      "title": "Active Top-K Ranking from Noisy Comparisons",
+      "authors": ["Mohajer", "Suh"],
+      "year": 2017,
+      "venue": "ICML 2017",
+      "method": "主动 top-K 排名算法",
+      "key_result": "主动采样相比被动采样有乘法级增益",
+      "relevance": "主动采样排名，预算效率的理论支撑",
+      "source": "web",
+      "url": "http://csuh.kaist.ac.kr/Suh_active_topK.pdf",
+      "themes": ["谱方法与参数化排名恢复"]
+    },
+    {
+      "id": "P16",
+      "title": "The Efficacy of Tournament Designs",
+      "authors": ["Sziklai", "Biró", "Csató"],
+      "year": 2022,
+      "venue": "Computers & Operations Research",
+      "method": "大规模仿真比较多种赛制",
+      "key_result": "Swiss 赛制在恢复真实排名方面最优；重复比较同一对效率低",
+      "relevance": "核心论文 — 赛制效率的实证比较",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2103.06023",
+      "themes": ["赛制设计与效率"]
+    },
+    {
+      "id": "P17",
+      "title": "Improving Ranking Quality and Fairness in Swiss-System Chess Tournaments",
+      "authors": ["(multiple)"],
+      "year": 2022,
+      "venue": "EC 2022",
+      "method": "改进 Swiss 配对规则",
+      "key_result": "提升 Swiss 赛制的排名质量和公平性",
+      "relevance": "Swiss 赛制改进",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2112.10522",
+      "themes": ["赛制设计与效率"]
+    },
+    {
+      "id": "P18",
+      "title": "Fair Pairs: Fairness-Aware Ranking Recovery from Pairwise Comparisons",
+      "authors": ["Ahnert", "Ferrara", "Wagner"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "公平性感知 PageRank + GNNRank + FA*IR 后处理",
+      "key_result": "群体条件公平性度量 + 偏差缓解提升整体准确性",
+      "relevance": "偏差感知排名恢复的方法论",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.13034",
+      "themes": ["公平性与偏差感知排名恢复"]
+    },
+    {
+      "id": "P19",
+      "title": "Most Swiss-system tournaments are unfair: Evidence from chess",
+      "authors": ["Csató"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "国际象棋数据实证分析",
+      "key_result": "Swiss 赛制存在系统性不公平（先手/后手优势）",
+      "relevance": "Swiss 赛制的局限性，为新赛制设计提供动机",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.19333",
+      "themes": ["赛制设计与效率"]
+    },
+    {
+      "id": "P20",
+      "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
+      "authors": ["(multiple)"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "多维偏差量化实验",
+      "key_result": "GPT-4o 相关性波动可达 0.2；系统梳理多类偏差",
+      "relevance": "LLM judge 多类偏差的全面量化",
+      "source": "web",
+      "url": "https://llm-judge-bias.github.io/",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P21",
+      "title": "Measuring the Inconsistency of Large Language Models in Preferential Ranking",
+      "authors": ["(multiple)"],
+      "year": 2024,
+      "venue": "ACL 2024 Workshop",
+      "method": "序理论形式化 + 诊断实验",
+      "key_result": "LLMs 不满足传递性、反对称性等基本序性质",
+      "relevance": "不一致性的序理论形式化",
+      "source": "web",
+      "url": "https://aclanthology.org/2024.knowllm-1.14/",
+      "themes": ["LLM-as-Judge 偏差与不一致性"]
+    },
+    {
+      "id": "P22",
+      "title": "Adaptive Paired Comparison Design",
+      "authors": ["Jensen", "Upton"],
+      "year": 2003,
+      "venue": "J. of Statistical Planning and Inference",
+      "method": "Bayesian 最优设计，KL 散度最大化",
+      "key_result": "自适应配对策略最大化每轮信息增益",
+      "relevance": "自适应赛制/配对设计的理论基础",
+      "source": "web",
+      "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Shanejensen.tourney05.pdf",
+      "themes": ["赛制设计与效率"]
+    },
+    {
+      "id": "P23",
+      "title": "Optimal Full Ranking from Pairwise Comparisons",
+      "authors": ["Chen", "Zhang"],
+      "year": 2022,
+      "venue": "Annals of Statistics",
+      "method": "分治 + 局部 MLE",
+      "key_result": "BTL 下全排序极小极大速率（Kendall tau 距离）",
+      "relevance": "全排序极小极大理论",
+      "source": "web",
+      "url": "https://andersonyezhang.github.io/PDF/ranking_full.pdf",
+      "themes": ["噪声成对比较的极小极大排序理论"]
+    },
+    {
+      "id": "P24",
+      "title": "Sharp Minimax Bounds with Topology Dependence",
+      "authors": ["Gao", "Lu", "Ma", "Zhou"],
+      "year": 2017,
+      "venue": "JMLR",
+      "method": "理论分析比较图拓扑对极小极大速率的影响",
+      "key_result": "极小极大速率依赖于比较图的拓扑结构（谱间隙等）",
+      "relevance": "赛制拓扑与信息论下界的桥梁",
+      "source": "web",
+      "url": "https://jmlr.org/papers/volume17/15-189/15-189.pdf",
+      "themes": ["噪声成对比较的极小极大排序理论"]
+    },
+    {
+      "id": "P25",
+      "title": "Re-evaluating Automatic LLM System Ranking",
+      "authors": ["(multiple)"],
+      "year": 2025,
+      "venue": "NAACL 2025 Findings",
+      "method": "自动排名方法再评估",
+      "key_result": "自动 LLM 排名方法的可靠性存在显著问题",
+      "relevance": "LLM 评测可靠性的最新证据",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.findings-naacl.260.pdf",
+      "themes": ["LLM 评测排名系统与聚合方法"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "LLM-as-Judge 偏差与不一致性",
+      "papers": ["P01", "P02", "P03", "P08", "P09", "P20", "P21"],
+      "status": "active",
+      "dominant_approach": "实证发现偏差 → 提出去偏/缓解方法",
+      "summary": "2024-2025 年最活跃方向。揭示位置偏差、长度偏差、非传递性等系统性问题，但缺乏统一理论框架。"
+    },
+    {
+      "name": "LLM 评测排名系统与聚合方法",
+      "papers": ["P04", "P05", "P06", "P07", "P25"],
+      "status": "active",
+      "dominant_approach": "BT/Elo 模型 + 各种扩展",
+      "summary": "围绕 Chatbot Arena 建立的评测范式。BT 模型是主流，但其假设与 LLM judge 实际行为存在冲突。"
+    },
+    {
+      "name": "噪声成对比较的极小极大排序理论",
+      "papers": ["P10", "P11", "P12", "P23", "P24"],
+      "status": "mature",
+      "dominant_approach": "信息论下界 + 匹配算法",
+      "summary": "理论已成熟。极小极大速率已刻画，非参数方法（Copeland）几乎与参数方法一样好。但假设 WST 和无系统偏差。"
+    },
+    {
+      "name": "谱方法与参数化排名恢复",
+      "papers": ["P13", "P14", "P15"],
+      "status": "mature",
+      "dominant_approach": "谱方法 + MLE",
+      "summary": "BTL 参数模型下的排名恢复方法，理论优雅但依赖 BTL 假设。"
+    },
+    {
+      "name": "赛制设计与效率",
+      "papers": ["P16", "P17", "P19", "P22"],
+      "status": "active",
+      "dominant_approach": "仿真比较 + 运筹优化",
+      "summary": "Swiss 赛制经验最优但缺乏理论保障，且存在公平性问题。尚未与 LLM 评测场景结合。"
+    },
+    {
+      "name": "公平性与偏差感知排名恢复",
+      "papers": ["P18"],
+      "status": "emerging",
+      "dominant_approach": "公平性约束下的排名恢复",
+      "summary": "新兴方向，研究比较器存在群体偏差时的排名恢复。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "LLM judge 非传递性缺乏理论刻画：实证发现了非传递循环但无形式化模型描述其强度、频率和结构",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P02", "P21"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "固定预算下 LLM 评测的最优赛制设计完全空白：赛制设计文献和 LLM 评测文献互不交叉",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P16", "P04", "P07", "P12"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "带系统偏差的非参数排名恢复缺乏理论：现有非参数方法假设比较器无系统偏差",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P11", "P12", "P03", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "自适应配对选择未应用于 LLM 评测：主动排名理论（乘法级增益）未与 Chatbot Arena 等实际系统结合",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P12", "P15", "P22", "P04"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "非传递比较下的极小极大最优聚合器未知：现有极小极大理论假设 WST 或 BTL",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P10", "P11", "P23"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "Swiss 赛制缺乏极小极大理论分析：仿真最优但无理论证明",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P16", "P12", "P24"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "多偏差联合建模缺失：位置偏差、长度偏差、非传递性被独立研究，缺乏统一比较器模型",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P03", "P08", "P01", "P20"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "比较图拓扑与 LLM 评测效率的联系未建立：理论拓扑分析未映射到实际赛制选择",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P24", "P16", "P04"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "缺少针对 LLM judge 特性的标准诊断工具：无法在评测前快速估计非传递性程度和偏差结构",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P21"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "Chatbot Arena 预算分配可能远非最优：未量化当前策略与信息论最优之间的效率差距",
+      "type": "scaling frontier",
+      "evidence_papers": ["P06", "P12", "P04"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

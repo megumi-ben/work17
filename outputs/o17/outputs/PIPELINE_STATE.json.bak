@@ -1,0 +1,14 @@
+{
+  "direction": "通过中间层激活探针检测 Chain-of-Thought 推理的忠实性",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-18T14:30:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-18T14:35:00Z",
+    "2_completed": "2026-03-18T15:10:00Z",
+    "3_completed": "2026-03-18T15:50:00Z",
+    "4_completed": "2026-03-18T16:40:00Z",
+    "5_completed": "2026-03-18T16:55:00Z"
+  }
+}

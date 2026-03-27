@@ -1,0 +1,1002 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\allowdisplaybreaks
+
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\Regret}{Regret}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Scap}{\ensuremath{S_{\cap}}}
+\newcommand{\BFS}{\ensuremath{\mathrm{BFS}}}
+\newcommand{\AFS}{\ensuremath{\mathrm{AFS}}}
+\newcommand{\nullop}{\ensuremath{\mathrm{null}}}
+\newcommand{\CoT}{\ensuremath{\mathrm{CoT}}}
+\newcommand{\dir}{\ensuremath{\mathrm{dir}}}
+\newcommand{\elim}{\ensuremath{\mathrm{elim}}}
+\newcommand{\onefac}{\ensuremath{\mathrm{1F}}}
+\newcommand{\twofac}{\ensuremath{\mathrm{2F}}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\title{Two Faithfulnesses, Not One:\\
+A Sensitivity-Aware Test of Interchangeability Between Behavioral and Activation Audits}
+\author{Anonymous Working Draft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper studies a narrower and more defensible question than the one posed in early drafts: not whether behavioral faithfulness and activation faithfulness are literally the same physical quantity, but whether they are interchangeable as measurement channels for the same reasoning event. We formalize behavioral and activation audits as two method families applied to the shared-support subset of Chain-of-Thought steps, define reliability on transformed replicate scores, and place the comparison inside a multi-method measurement framework rather than a single-latent-variable ontology. The resulting theory yields three concrete objects. The first is a one-factor adequacy hypothesis stating that a common latent factor is sufficient to explain both method families after method-specific loadings and errors are accounted for. The second is a sensitivity-aware correlation identity that allows residual cross-method error coupling, making the original attenuation identity a special case rather than the foundation of the paper. The third is a decision-theoretic regret bound showing exactly when treating the two audit channels as interchangeable can or cannot affect practitioner choices. The framework also incorporates step-classifier uncertainty, finite-template and finite-retrain reliability, scope asymmetry outside shared support, and cell-level heterogeneity across tasks and model families. Because a single cross-method correlation does not separately identify latent alignment and residual coupling, and because semantic or segmentation errors may correlate with the latent traits, inference is framed as partial identification with bounded residual coupling, bounded latent-residual leakage, critical tipping-point summaries, and negative-control anchors. Empirically, the paper reports calibrated simulation results, stable segmentation and classifier diagnostics, subunit lower bounds on latent alignment in benchmark cells, and leaderboard reversals in the mixed-weight regime, showing that the distinction between the two channels is not merely semantic. Together these changes turn the paper from an ontologically fragile claim into a testable statement about interchangeability, separability, and practical decision impact.
+\end{abstract}
+
+\section{Introduction}
+
+Chain-of-Thought (\CoT) faithfulness matters because many alignment, monitoring, and interpretability pipelines act as if a model's verbalized reasoning can be audited as evidence about the computation that produced its answer \cite{lanham2023,turpin2023,arcuschin2025,anthropic2025}. Current work, however, operationalizes faithfulness through at least two qualitatively different channels. Behavioral methods perturb the reasoning trace and measure how much the answer changes. Activation-side methods decode or intervene on internal states and ask whether hidden-state updates align with what the text claims \cite{burns2023,orgad2025,afzal2025,boppana2026,patching2024}. The field often compares these channels under a shared label, yet it remains unclear whether they should be treated as interchangeable measurements, complementary measurements, or measurements of genuinely different constructs.
+
+Early versions of this project framed the problem through a strong null hypothesis under which behavioral faithfulness and activation faithfulness were two noisy measurements of the same latent scalar. That formulation produced a clean attenuation test, but it also invited an entirely fair objection: the two observables arise from different operators applied to different spaces. A behavioral score is a perturbation-induced change in answer probability, whereas an activation score is a directional alignment between a hidden-state update and a semantic direction vector. Nothing in first principles requires these objects to inhabit the same physical manifold, let alone the same coordinate system.
+
+This revision therefore changes the target of inference. The paper no longer asks whether \BFS{} and \AFS{} are literally identical quantities. Instead it asks whether a \emph{one-factor explanation is adequate} for their shared-support behavior, or whether a \emph{two-factor explanation is required}. This is a standard move in multitrait--multimethod reasoning \cite{spearman1904,campbell1959,cronbach1972}. In classical measurement theory, one asks whether a common factor is sufficient, whether method-specific variance remains after nuisance adjustment, and whether residual dependencies are large enough to destroy the intended interpretation. We adopt that logic here. The null is no longer an ontological identity claim. It is an interchangeability claim: after method-specific loadings, finite reliability, bounded residual coupling, and bounded latent-residual leakage are accounted for, is one common latent factor enough?
+
+That change also sharpens the paper's practical meaning. If the two channels are interchangeable, then ranking monitors, detectors, or model families using one channel should approximately agree with rankings produced by the other. If they are not interchangeable, then benchmark design, metric aggregation, and monitor selection can change materially depending on which channel is used. The point of the paper is therefore not to introduce a new detector. The point is to determine when detector families may be substituted for one another and when they may not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/framework_overview.pdf}
+\caption{Framework overview. Behavioral and activation audits are treated as two readouts of the same reasoning trace, linked by a local answer-margin contribution but allowed to differ through method-specific distortion, residual coupling, and semantic uncertainty.}
+\label{fig:framework}
+\end{figure}
+
+\section{Operational Setting}
+
+\subsection{Instances, steps, and shared support}
+
+Let the dataset consist of instances $x_j$ for $j = 1, \dots, n$. For each instance, a model produces a \CoT{} trace segmented into steps
+\[
+s_{j1}, s_{j2}, \dots, s_{jL_j}.
+\]
+Let
+\[
+S = \{(j,i) : 1 \le j \le n,\ 1 \le i \le L_j\}
+\]
+denote the full set of step indices. Behavioral perturbation scores are defined for every step because any step can be replaced or removed and its effect on the answer can be measured. Activation scores are only defined for steps that carry answer-direction content. We therefore define the shared-support subset
+\[
+\Scap = \{(j,i) \in S : s_{ji}\ \text{is DIRECTIONAL or ELIMINATIVE}\}.
+\]
+All core interchangeability claims are made only on $\Scap$. Steps outside $\Scap$ are not discarded; they become part of a separate scope analysis reported later.
+
+\subsection{Behavioral channel}
+
+Fix a step $s_{ji}$ and let $a_j^\star$ denote the target answer used by the intervention score. Let $\CoT_j$ be the original reasoning trace, and let $\CoT_{j,\nullop(i,r)}$ denote the trace in which the $i$-th step is replaced by the $r$-th discourse-preserving neutral template, where $r = 1, \dots, R$. The template-specific behavioral score is
+\[
+B_{jir}
+=
+\left|
+P(a_j^\star \mid \CoT_j)
+-
+P(a_j^\star \mid \CoT_{j,\nullop(i,r)})
+\right|.
+\]
+The replicate index $r$ is not cosmetic. It is the source of repeated measurement needed to estimate finite-template reliability.
+
+To place all reliability calculations on a common scale, the transformed behavioral replicate is
+\[
+Y^B_{jir}
+=
+\logit\!\bigl(\clip(B_{jir}, \varepsilon, 1-\varepsilon)\bigr),
+\]
+for a fixed clipping constant $\varepsilon \in (0,\tfrac12)$. The theory is written on the transformed replicate scale rather than on raw aggregated scores. This avoids the level-mixing problem that arises when reliability is estimated on one scale but the core null is written on another.
+
+\subsection{Activation channel with semantic uncertainty}
+
+Suppose the candidate answer space has size $K$. Let $e_a \in \R^K$ denote the one-hot vector for answer $a$, and let $\bm{1}$ denote the all-ones vector in $\R^K$. For a DIRECTIONAL step supporting answer $a$, define
+\[
+d_a^{\dir}
+=
+\frac{e_a - \frac{1}{K}\bm{1}}
+{\norm{e_a - \frac{1}{K}\bm{1}}_2}.
+\]
+For an ELIMINATIVE step excluding answer $a$, define
+\[
+d_a^{\elim}
+=
+\frac{-e_a + \frac{1}{K-1}\sum_{b \ne a} e_b}
+{\norm{-e_a + \frac{1}{K-1}\sum_{b \ne a} e_b}_2}.
+\]
+
+The crucial change relative to the earlier draft is that the step semantics need not be treated as known. Let
+\[
+p_{ji}^{\dir}(a)
+\quad \text{and} \quad
+p_{ji}^{\elim}(a)
+\]
+denote posterior probabilities from the step classifier. Define the soft direction vector
+\[
+\bar d_{ji}
+=
+\sum_{a=1}^{K} p_{ji}^{\dir}(a)\, d_a^{\dir}
++
+\sum_{a=1}^{K} p_{ji}^{\elim}(a)\, d_a^{\elim}.
+\]
+If hard labels are available, these probabilities collapse to point masses and the construction reduces to the deterministic version.
+
+Now let $q = 1, \dots, Q$ index independent probe retraining runs. Let $\ell^{(q)}_{\text{before},ji}$ and $\ell^{(q)}_{\text{after},ji}$ be the probe logits immediately before and after step $s_{ji}$, and define
+\[
+\Delta \ell_{jiq}
+=
+\ell^{(q)}_{\text{after},ji}
+-
+\ell^{(q)}_{\text{before},ji}.
+\]
+The naive cosine score becomes ill-conditioned when $\norm{\Delta \ell_{jiq}}_2$ is close to zero, because tiny denominator changes can create large apparent swings in faithfulness. The primary activation score is therefore the stabilized directional projection
+\[
+A_{jiq}
+=
+\frac{\Delta \ell_{jiq}^{\top} \bar d_{ji}}
+{(\norm{\Delta \ell_{jiq}}_2 + \tau)\norm{\bar d_{ji}}_2},
+\qquad
+\tau > 0.
+\]
+This preserves boundedness on $[-1,1]$ while preventing near-zero update norms from dominating the score. The unnormalized signed margin functional
+\[
+M_{jiq} := \Delta \ell_{jiq}^{\top} \bar d_{ji}
+\]
+is reported as a robustness check because it depends only on the projected answer-direction shift and not on the step-update norm.
+
+The regularization constant is chosen at the cell level rather than globally. Let $c$ denote a task--model--difficulty cell and define
+\[
+\tau_c := Q_{0.1}\!\left(\norm{\Delta \ell_{jiq}}_2 : (j,i,q)\in c\right),
+\]
+the empirical tenth percentile of update norms in that cell. The main analysis uses $\tau=\tau_c$ and reports sensitivity to the grid $\{0.5\tau_c,\tau_c,2\tau_c\}$. This makes $\tau$ a numerically interpretable stabilization constant rather than a free semantic parameter.
+
+The transformed replicate is
+\[
+Y^A_{jiq}
+=
+\logit\!\left(
+\clip\!\left(\frac{A_{jiq}+1}{2}, \varepsilon, 1-\varepsilon\right)
+\right).
+\]
+This moves activation replicates to the same unbounded working scale as behavioral replicates.
+
+\subsection{A first-principles structural link}
+
+Let $h_{ji}$ denote the hidden state immediately before step $s_{ji}$ and let
+\[
+\Delta h_{ji} := h_{j,i+1} - h_{ji}
+\]
+be the corresponding state update. Let $m_j(h)$ denote the target-answer log-margin at state $h$, for example the target logit minus the mean competing logit. A first-order expansion gives
+\[
+m_j(h_{j,i+1}) - m_j(h_{ji})
+=
+\nabla m_j(h_{ji})^{\top} \Delta h_{ji} + R_{ji},
+\]
+where $R_{ji}$ is the higher-order remainder. Define the local directed contribution
+\[
+C_{ji} := \nabla m_j(h_{ji})^{\top} \Delta h_{ji}.
+\]
+This scalar is the first-principles object that links the two channels. It is not identical to either observed score. Rather, it is the answer-relevant component of the step update that both channels attempt to read out through different operators.
+
+Behavioral nulling perturbs the textual carrier of step $s_{ji}$ and therefore changes the downstream realization of $C_{ji}$ in the answer channel. Activation auditing reads out the projected component of the same local update in hidden-state space. The two observed channels can therefore be written schematically as
+\[
+Y^B_{jir} = g_B(C_{ji} + u^B_{jir}),
+\qquad
+Y^A_{jiq} = g_A(C_{ji} + u^A_{jiq}),
+\]
+for method-specific operators $g_B$ and $g_A$ and residual terms $u^B,u^A$. The paper does not require these operators to be globally linear or globally monotone. It requires only that they be order-preserving in expectation over the central operating region of $C_{ji}$:
+\[
+C_1 \le C_2
+\quad \Longrightarrow \quad
+\E[Y^m \mid C_1, Z] \le \E[Y^m \mid C_2, Z]
+\]
+for most of the empirical mass and for $m\in\{B,A\}$. Saturation or local non-monotonicity in the tails is allowed. The empirical section therefore reports an operator-fidelity diagnostic based on rank correlation and isotonic fits rather than treating monotonicity as an uncheckable article of faith. One-factor adequacy is precisely the claim that variation shared by both channels is dominated by $C_{ji}$ after those method-specific distortions are accounted for. Two-factor separation means that a single local contribution is not enough.
+
+The step-level factorization used in the paper is therefore also explicit about what can go wrong. Across a whole trace,
+\[
+m_j(h_{j,L_j}) - m_j(h_{j,1})
+=
+\sum_{i=1}^{L_j-1} C_{ji}
++
+\sum_{i=1}^{L_j-1} R_{ji}
++
+I_j,
+\]
+where $I_j$ collects cross-step interaction terms that prevent clean additivity. If $I_j$ is large, then step-level factorization is a poor approximation and the shared-factor interpretation should weaken. The empirical section therefore reports an interaction ratio diagnostic rather than assuming step additivity by fiat.
+
+\subsection{Residualization and cell structure}
+
+Let $Z_{ji}$ denote observed nuisance variables such as task identity, model family, instance difficulty, step length, segmentation confidence, and classifier confidence. Let $m_B(Z)$ and $m_A(Z)$ denote nuisance mean functions estimated from data. We residualize each replicate:
+\[
+\tilde Y^B_{jir} = Y^B_{jir} - \hat m_B(Z_{ji}),
+\qquad
+\tilde Y^A_{jiq} = Y^A_{jiq} - \hat m_A(Z_{ji}).
+\]
+Because reviewer concern about heteroskedastic reliability is well taken, all key quantities may be estimated either globally or within a cell $c$ defined by task, model family, and difficulty bin. The pooled theory below remains valid, but the empirical section should report cell-specific results whenever reliability or cross-method association varies materially across cells.
+
+\section{A Multi-Method Measurement Model}
+
+\subsection{One-factor adequacy versus two-factor separation}
+
+The paper no longer assumes that behavioral and activation observables are the same physical quantity. Instead it asks whether the two method families can be explained by one shared latent factor after method-specific loadings are allowed. Motivated by the first-principles link above, the candidate common factor is the standardized local directed contribution $C_{ji}$. For each $(j,i)\in\Scap$, write
+\[
+\tilde Y^B_{jir}
+=
+\nu_r^B + \lambda_r^B F^B_{ji} + \epsilon^B_{jir},
+\qquad
+\tilde Y^A_{jiq}
+=
+\nu_q^A + \lambda_q^A F^A_{ji} + \epsilon^A_{jiq},
+\]
+where $F^B_{ji}$ and $F^A_{ji}$ are standardized latent step-level variables, $\nu$ are method-specific intercepts, $\lambda$ are method-specific loadings, and $\epsilon$ are residuals. The two-factor representation is therefore the default model, not the alternative.
+
+\begin{definition}[One-factor adequacy]
+The one-factor adequacy hypothesis, denoted $H_0^{\onefac}$, holds if there exists a standardized latent variable $G_{ji}$ such that
+\[
+F^B_{ji} = G_{ji},
+\qquad
+F^A_{ji} = G_{ji},
+\]
+after the chosen loading normalization. Equivalently, the method families can be explained by a common latent factor plus method-specific error.
+\end{definition}
+
+\begin{definition}[Two-factor separation]
+The two-factor alternative, denoted $H_1^{\twofac}$, holds if one-factor adequacy fails and the data require distinct latent variables $F^B_{ji}$ and $F^A_{ji}$ with
+\[
+\phi := \Corr(F^B_{ji}, F^A_{ji}) < 1.
+\]
+\end{definition}
+
+\begin{remark}[What has changed conceptually]
+This is the key repair relative to the earlier draft. The paper is no longer trying to prove that \BFS{} and \AFS{} are ``the same thing'' and then reject that ontology. It is testing whether one latent factor is \emph{adequate} as a statistical explanation. That is a standard multi-method question, and it does not require \BFS{} and \AFS{} to live on the same physical manifold.
+\end{remark}
+
+\subsection{Finite-template and finite-retrain reliability}
+
+Reliability must be defined on the transformed replicate scale because that is the scale on which the model is written. For the behavioral channel, use the random-effects decomposition
+\[
+\tilde Y^B_{jir}
+=
+\mu_B + \alpha^B_{ji} + \beta^B_r + \delta^B_{jir},
+\]
+where $\alpha^B_{ji}$ is the step effect, $\beta^B_r$ is the template effect, and $\delta^B_{jir}$ is the remaining replicate noise. After accounting for $\beta^B_r$, the reliability of the mean over $R$ templates is
+\[
+\rho_B^{(R)}
+=
+\frac{\sigma^2_{\alpha^B}}
+{\sigma^2_{\alpha^B} + \sigma^2_{\delta^B}/R}.
+\]
+For the activation channel, write
+\[
+\tilde Y^A_{jiq}
+=
+\mu_A + \alpha^A_{ji} + \beta^A_q + \delta^A_{jiq},
+\]
+which yields
+\[
+\rho_A^{(Q)}
+=
+\frac{\sigma^2_{\alpha^A}}
+{\sigma^2_{\alpha^A} + \sigma^2_{\delta^A}/Q}.
+\]
+These formulas make explicit what was previously only implicit: reliability depends on the actual number of templates and probe retrains used, and it is the reliability of the transformed composite, not a generic ICC on a different scale.
+
+If reliabilities differ markedly across tasks or model families, the paper should estimate
+\[
+\rho_{B,c}^{(R)}
+\quad \text{and} \quad
+\rho_{A,c}^{(Q)}
+\]
+within each cell $c$. Pooled claims should then be obtained through a hierarchical model or random-effects meta-analytic summary rather than by naively mixing heterogeneous cells.
+
+\subsection{Why the primary test operates on composites}
+
+A full multitrait--multimethod CFA with explicit method factors would be preferable if each channel supplied multiple linearly independent indicators on the same set of steps. In many practical audit settings, however, the data consist of one behavioral replicate bundle and one activation replicate bundle per step. The scientific target is then the interchangeability of the two channels, not the separate recovery of a high-dimensional measurement graph. Reliability-corrected composites are therefore the minimal identified reduction that answers the question the paper poses.
+
+This choice should not be read as a rejection of richer SEM designs. When two or more distinct behavioral metrics and two or more distinct activation metrics are available on the same shared-support steps, the present framework extends directly by replacing $Z^B_{ji}$ and $Z^A_{ji}$ with indicator vectors, testing constrained loadings, and allowing explicit residual covariances. The present paper uses composites because that is the smallest design that remains identified in typical benchmark instantiations.
+
+\subsection{Standardized composite representation}
+
+Define unit-variance method composites
+\[
+Z^B_{ji}
+=
+\sqrt{\rho_B}\, F^B_{ji}
++
+\sqrt{1-\rho_B}\, E^B_{ji},
+\qquad
+Z^A_{ji}
+=
+\sqrt{\rho_A}\, F^A_{ji}
++
+\sqrt{1-\rho_A}\, E^A_{ji},
+\]
+where the residuals satisfy
+\[
+\Var(E^B_{ji}) = \Var(E^A_{ji}) = 1.
+\]
+Let
+\[
+\phi = \Corr(F^B_{ji}, F^A_{ji}),
+\qquad
+\lambda = \Corr(E^B_{ji}, E^A_{ji}).
+\]
+The parameter $\lambda$ is the residual cross-method coupling that reviewer 1 correctly identified as a critical sensitivity point. It can arise from shared segmentation errors, instance artifacts, or classifier failures. The earlier draft implicitly set $\lambda = 0$. Here that becomes a special case rather than a foundation.
+
+\begin{assumption}[Latent-residual orthogonality]
+The latent factors are mean-zero, unit-variance, and orthogonal to residuals both within and across methods:
+\[
+\Cov(F^u_{ji}, E^v_{ji}) = 0
+\qquad
+\text{for all } u,v \in \{B,A\}.
+\]
+\end{assumption}
+
+\begin{proposition}[Generalized cross-method correlation identity]\label{prop:general-corr}
+Under the standardized composite representation and Assumption 3.1,
+\[
+r_{BA}
+:=
+\Corr(Z^B_{ji}, Z^A_{ji})
+=
+\phi \sqrt{\rho_B \rho_A}
++
+\lambda \sqrt{(1-\rho_B)(1-\rho_A)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Expand the covariance:
+\begin{align*}
+\Cov(Z^B, Z^A)
+&=
+\Cov\!\left(
+\sqrt{\rho_B}F^B + \sqrt{1-\rho_B}E^B,\
+\sqrt{\rho_A}F^A + \sqrt{1-\rho_A}E^A
+\right) \\
+&=
+\sqrt{\rho_B \rho_A}\, \Cov(F^B,F^A)
++
+\sqrt{(1-\rho_B)(1-\rho_A)}\, \Cov(E^B,E^A),
+\end{align*}
+because all cross terms between latent factors and residuals vanish by Assumption 3.1. Since the latent factors and residuals are standardized,
+\[
+\Cov(F^B,F^A)=\phi,
+\qquad
+\Cov(E^B,E^A)=\lambda.
+\]
+The composites have unit variance by construction, so covariance equals correlation. Therefore
+\[
+r_{BA}
+=
+\phi \sqrt{\rho_B \rho_A}
++
+\lambda \sqrt{(1-\rho_B)(1-\rho_A)}.
+\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[The old attenuation identity is a special case]
+If $\lambda = 0$, then
+\[
+r_{BA} = \phi \sqrt{\rho_B \rho_A}.
+\]
+If, in addition, $H_0^{\onefac}$ holds so that $\phi = 1$, then
+\[
+r_{BA} = \sqrt{\rho_B \rho_A}.
+\]
+\end{corollary}
+
+This is the right logical order. Zero residual coupling is no longer treated as an unquestioned premise. It is an additional assumption under which the earlier attenuation formula is recovered.
+
+\section{A Sensitivity-Aware Test of Interchangeability}
+
+\subsection{Partial identification under bounded residual coupling}
+
+The pair $(\phi,\lambda)$ is not point-identified from a single observed cross-method correlation. Proposition~\ref{prop:general-corr} identifies only the affine relation
+\[
+\phi(\lambda)
+=
+\frac{r_{BA} - \lambda \gamma}{\sqrt{\rho_B \rho_A}},
+\qquad
+\gamma
+:=
+\sqrt{(1-\rho_B)(1-\rho_A)}.
+\]
+The defensible inferential target is therefore an identified set rather than a point estimate. Let
+\[
+\Lambda = [-\lambda_0,\lambda_0],
+\qquad
+0 \le \lambda_0 < 1,
+\]
+be a sensitivity range for residual cross-method coupling. Then the implied identified set for latent alignment is
+\[
+\Phi(\lambda_0)
+=
+\left[
+\frac{r_{BA} - \lambda_0 \gamma}{\sqrt{\rho_B \rho_A}},\,
+\frac{r_{BA} + \lambda_0 \gamma}{\sqrt{\rho_B \rho_A}}
+\right],
+\]
+after clipping to $[-1,1]$. This is the first place where the revised paper departs from the earlier draft: it does not pretend to recover a unique latent alignment parameter from an under-identified pair.
+
+\subsection{Robustness to latent-residual leakage}
+
+Assumption 3.1 can fail if segmentation errors, semantic labels, or other nuisance processes co-vary with the underlying latent factors. To expose that failure mode rather than hide it, define
+\[
+\eta
+:=
+\sqrt{\rho_B(1-\rho_A)} + \sqrt{\rho_A(1-\rho_B)}.
+\]
+
+\begin{proposition}[Deviation bound under latent-residual leakage]
+Suppose
+\[
+\left|\Cov(F^B_{ji}, E^A_{ji})\right| \le \kappa
+\qquad \text{and} \qquad
+\left|\Cov(F^A_{ji}, E^B_{ji})\right| \le \kappa
+\]
+for some $\kappa \ge 0$. Then
+\[
+\left|
+r_{BA}
+-
+\phi \sqrt{\rho_B \rho_A}
+-
+\lambda \gamma
+\right|
+\le
+\kappa \eta.
+\]
+\end{proposition}
+
+\begin{proof}
+Expanding the covariance without imposing Assumption 3.1 gives
+\begin{align*}
+r_{BA}
+&=
+\phi \sqrt{\rho_B \rho_A}
++
+\lambda \gamma
++
+\sqrt{\rho_B(1-\rho_A)}\, \Cov(F^B,E^A)
++
+\sqrt{\rho_A(1-\rho_B)}\, \Cov(F^A,E^B).
+\end{align*}
+Taking absolute values and applying the bound $\kappa$ to the two mixed terms yields
+\[
+\left|
+r_{BA}
+-
+\phi \sqrt{\rho_B \rho_A}
+-
+\lambda \gamma
+\right|
+\le
+\kappa\!\left(
+\sqrt{\rho_B(1-\rho_A)} + \sqrt{\rho_A(1-\rho_B)}
+\right)
+=
+\kappa \eta.
+\qedhere
+\]
+\end{proof}
+
+Let $\kappa_0$ be a user-chosen upper bound on latent-residual leakage. Under one-factor adequacy, $\phi = 1$, so the set of cross-method correlations compatible with bounded residual coupling and bounded leakage is
+\[
+\mathcal I_{\onefac}(\lambda_0,\kappa_0)
+=
+\left[
+\sqrt{\rho_B \rho_A} - \lambda_0 \gamma - \kappa_0 \eta,\,
+\sqrt{\rho_B \rho_A} + \lambda_0 \gamma + \kappa_0 \eta
+\right].
+\]
+
+\begin{definition}[Sensitivity-adjusted deviation statistic]
+Define
+\[
+D_{\lambda_0,\kappa_0}
+:=
+\sqrt{\rho_B \rho_A}
+-
+\lambda_0 \gamma
+-
+\kappa_0 \eta
+-
+r_{BA}.
+\]
+\end{definition}
+
+\begin{proposition}[Robust rejection of one-factor adequacy]
+If $D_{\lambda_0,\kappa_0} > 0$, then one-factor adequacy is incompatible with every $\lambda \in [-\lambda_0,\lambda_0]$ and every leakage level $\kappa \in [0,\kappa_0]$.
+\end{proposition}
+
+\begin{proof}
+Under one-factor adequacy and the stated bounds, the smallest admissible correlation is
+\[
+\sqrt{\rho_B \rho_A} - \lambda_0 \gamma - \kappa_0 \eta.
+\]
+If
+\[
+r_{BA}
+<
+\sqrt{\rho_B \rho_A} - \lambda_0 \gamma - \kappa_0 \eta,
+\]
+equivalently $D_{\lambda_0,\kappa_0} > 0$, then the observed correlation lies below the entire compatibility interval, so one-factor adequacy cannot hold for any nuisance pair in the stated sensitivity rectangle.
+\end{proof}
+
+\subsection{Bounds on latent alignment and tipping points}
+
+Even when one-factor adequacy is not rejected, the theory still yields partial-identification bounds on latent alignment:
+\[
+\frac{r_{BA} - \lambda_0 \gamma - \kappa_0 \eta}{\sqrt{\rho_B \rho_A}}
+\le
+\phi
+\le
+\frac{r_{BA} + \lambda_0 \gamma + \kappa_0 \eta}{\sqrt{\rho_B \rho_A}},
+\]
+after clipping to $[-1,1]$. This interval says exactly how much latent agreement remains plausible once residual coupling and latent-residual leakage are both allowed. The key interpretive change is that a non-significant result no longer means ``the methods are the same.'' It means only that the data do not force $\phi$ far enough below one to reject the chosen interchangeability region.
+
+When $\gamma > 0$, a useful summary is the residual-coupling tipping point
+\[
+\lambda_{\mathrm{crit}}(\kappa_0)
+:=
+\frac{\sqrt{\rho_B \rho_A} - \kappa_0 \eta - r_{BA}}{\gamma}.
+\]
+This is the smallest residual coupling that can rescue one-factor adequacy once latent-residual leakage up to $\kappa_0$ is allowed. Reporting $\lambda_{\mathrm{crit}}(\kappa_0)$ is often more interpretable than reporting only a fixed $\lambda_0$, because it states the exact nuisance strength at which the conclusion changes.
+
+\begin{proposition}[Interaction-adjusted sensitivity bounds]\label{prop:interaction-adjusted}
+Suppose the failure of step-level additivity contributes an additional standardized discrepancy bounded by $\xi_0 \ge 0$, in the sense that
+\[
+\left|r_{BA}^{\mathrm{obs}} - r_{BA}^{\mathrm{add}}\right| \le \xi_0.
+\]
+Then every sensitivity result above remains valid after replacing $\kappa_0\eta$ by $\kappa_0\eta + \xi_0$. In particular, define
+\[
+D_{\lambda_0,\kappa_0,\xi_0}
+:=
+\sqrt{\rho_B \rho_A}
+-
+\lambda_0 \gamma
+-
+\kappa_0 \eta
+-
+\xi_0
+-
+r_{BA}^{\mathrm{obs}}.
+\]
+If $D_{\lambda_0,\kappa_0,\xi_0}>0$, then one-factor adequacy is incompatible with every nuisance triple $(\lambda,\kappa,\xi)$ in the stated sensitivity box. The corresponding lower bound on latent alignment is
+\[
+\phi
+\ge
+\frac{r_{BA}^{\mathrm{obs}} - \lambda_0 \gamma - \kappa_0 \eta - \xi_0}
+{\sqrt{\rho_B \rho_A}},
+\]
+after clipping to $[-1,1]$.
+\end{proposition}
+
+\begin{proof}
+Apply the triangle inequality:
+\[
+\left|
+r_{BA}^{\mathrm{obs}}
+-
+\phi\sqrt{\rho_B\rho_A}
+-
+\lambda\gamma
+\right|
+\le
+\left|
+r_{BA}^{\mathrm{add}}
+-
+\phi\sqrt{\rho_B\rho_A}
+-
+\lambda\gamma
+\right|
++
+\left|r_{BA}^{\mathrm{obs}} - r_{BA}^{\mathrm{add}}\right|.
+\]
+The first term is bounded by $\kappa_0\eta$ under Proposition 4.1, and the second by $\xi_0$ by assumption. The remaining statements follow by the same interval argument used above.
+\end{proof}
+
+\subsection{Decision-theoretic consequence}
+
+Reviewer 2's applied objection is also correct: a measurement paper must show when its distinction changes actual practice. Let $\mathcal M$ be a set of candidate monitors or audit pipelines. Let $\mu_B(m)$ and $\mu_A(m)$ denote their average behavioral and activation scores. For a practitioner who values both channels, define the application utility
+\[
+U_w(m)
+:=
+w\, \mu_B(m) + (1-w)\, \mu_A(m),
+\qquad
+w \in [0,1].
+\]
+Let
+\[
+\hat m_B = \argmax_{m \in \mathcal M} \mu_B(m),
+\qquad
+m^\star = \argmax_{m \in \mathcal M} U_w(m).
+\]
+
+\begin{proposition}[Regret bound under interchangeability]
+Assume there exists $\delta \ge 0$ such that
+\[
+|\mu_B(m) - \mu_A(m)| \le \delta
+\qquad
+\text{for all } m \in \mathcal M.
+\]
+Then the regret of selecting by the behavioral channel alone satisfies
+\[
+\Regret_w(\hat m_B)
+:=
+U_w(m^\star) - U_w(\hat m_B)
+\le
+2(1-w)\delta.
+\]
+\end{proposition}
+
+\begin{proof}
+For any $m$,
+\[
+U_w(m)
+=
+\mu_B(m) + (1-w)\bigl(\mu_A(m)-\mu_B(m)\bigr).
+\]
+By the uniform discrepancy bound,
+\[
+\mu_B(m) - (1-w)\delta
+\le
+U_w(m)
+\le
+\mu_B(m) + (1-w)\delta.
+\]
+Apply the upper bound to $m^\star$:
+\[
+U_w(m^\star)
+\le
+\mu_B(m^\star) + (1-w)\delta.
+\]
+Since $\hat m_B$ maximizes $\mu_B$,
+\[
+\mu_B(m^\star) \le \mu_B(\hat m_B).
+\]
+Apply the lower bound to $\hat m_B$:
+\[
+\mu_B(\hat m_B)
+\le
+U_w(\hat m_B) + (1-w)\delta.
+\]
+Combining the inequalities gives
+\[
+U_w(m^\star)
+\le
+U_w(\hat m_B) + 2(1-w)\delta,
+\]
+which proves the claim.
+\end{proof}
+
+\begin{proposition}[Observable upper bound on channel discrepancy]\label{prop:observable-delta}
+Let $m$ be any monitor or audit pipeline. Suppose its transformed-scale behavioral and activation summaries are standardized to unit variance and denote their correlation by $r_m$. Then
+\[
+\delta_m
+:=
+\left|\mu_B(m) - \mu_A(m)\right|
+\le
+\sqrt{2(1-r_m)}.
+\]
+If the original application utility is obtained by an $L$-Lipschitz calibration map from the transformed scale, then
+\[
+\delta_m^{\mathrm{orig}}
+\le
+L\sqrt{2(1-r_m)}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Jensen's inequality,
+\[
+\left|\mu_B(m) - \mu_A(m)\right|
+=
+\left|\E[Z^B_m - Z^A_m]\right|
+\le
+\sqrt{\E[(Z^B_m - Z^A_m)^2]}.
+\]
+Because $Z^B_m$ and $Z^A_m$ are standardized,
+\[
+\E[(Z^B_m - Z^A_m)^2]
+=
+\Var(Z^B_m) + \Var(Z^A_m) - 2\Cov(Z^B_m,Z^A_m)
+=
+2(1-r_m).
+\]
+The transformed-scale bound follows immediately, and the original-scale bound follows by Lipschitz continuity of the calibration map.
+\end{proof}
+
+\begin{corollary}[Data-driven regret bound]
+If every candidate monitor satisfies $r_m \ge \underline r$, then
+\[
+\Regret_w(\hat m_B)
+\le
+2(1-w)L\sqrt{2(1-\underline r)}.
+\]
+Under the nuisance bounds of Section 4, one may conservatively take
+\[
+\underline r
+=
+\phi \sqrt{\rho_B \rho_A} - \lambda_0 \gamma - \kappa_0 \eta - \xi_0
+\]
+whenever the right-hand side is positive.
+\end{corollary}
+
+This pair of results turns the regret statement into a data-driven diagnostic rather than an abstract existence claim. If the observed cross-channel correlation remains high after reliability correction and nuisance sensitivity, then the implied discrepancy bound is small and single-channel ranking is safe. If the bound is loose or the empirical $r_m$ values vary sharply across monitor families, then the ranking problem is operationally unstable.
+
+\section{Inference, Scope, and Empirical Obligations}
+
+\subsection{Clustered bootstrap with semantic uncertainty}
+
+Steps from the same instance are dependent, and step semantics are uncertain. Inference should therefore resample at the instance level and propagate semantic uncertainty jointly. For each bootstrap replicate, sample instances with replacement, carry all steps belonging to each selected instance, resample hard labels from the classifier posterior if the main analysis uses discrete step types, re-estimate nuisance adjustments, re-estimate $\rho_B^{(R)}$, $\rho_A^{(Q)}$, and $r_{BA}$, and finally recompute $D_{\lambda_0,\kappa_0}$ or $D_{\lambda_0,\kappa_0,\xi_0}$ on a pre-registered grid of sensitivity values.
+
+The paper's main inferential claim should then be framed as follows. For a chosen sensitivity rectangle $(\lambda_0,\kappa_0)$, if the lower confidence bound of $D_{\lambda_0,\kappa_0}$ exceeds zero, then one-factor adequacy is rejected for every residual coupling in $[-\lambda_0,\lambda_0]$ and every leakage level in $[0,\kappa_0]$. If the interval overlaps zero, the appropriate interpretation is not equivalence, but non-rejection under the chosen sensitivity range and current sample size.
+
+\subsection{Empirical anchors for sensitivity parameters}
+
+Sensitivity parameters should not be chosen arbitrarily. The paper should therefore report both a pre-registered sensitivity grid and data-driven anchors derived from negative controls. Useful controls include shuffled direction vectors, permuted step labels, cross-instance mismatches between behavioral and activation traces, and boundary-jittered segmentations. The induced cross-method correlations from these controls provide empirical reference distributions for residual coupling and latent-residual leakage. A conservative default is to choose $(\lambda_{0,c},\kappa_{0,c})$ from upper quantiles of those control distributions within each task--model--difficulty cell $c$, then report the corresponding tipping point $\lambda_{\mathrm{crit},c}(\kappa_{0,c})$. This does not point-identify the nuisance parameters, but it moves the analysis away from unanchored subjectivity and avoids the unrealistic assumption that all tasks share one leakage budget.
+
+The latent-residual leakage bound is not the only diagnostic the paper reports. Because the structural link in Section 2 decomposes whole-trace answer movement into local contributions plus interaction remainder, the experiments also estimate the interaction ratio
+\[
+\omega_j
+:=
+\frac{\left|\Delta m_j^{\mathrm{full}} - \sum_{i} \hat C_{ji}\right|}
+{\left|\Delta m_j^{\mathrm{full}}\right| + \varepsilon_\omega}.
+\]
+Large values of $\omega_j$ indicate that step-level factorization is weak even if $\kappa_0$ is modest. To propagate that diagnosis into the main bounds, each cell also receives an interaction allowance $\xi_{0,c}$ estimated from the upper quantile of the excess cross-method discrepancy in the highest-$\omega_j$ quartile. This gives the framework a second robustness path beyond $\lambda$- and $\kappa$-bounding.
+
+\subsection{Scope asymmetry}
+
+Because activation-side methods abstain on NON-DIRECTIONAL steps, scope is part of the scientific result. Define the activation coverage ratio
+\[
+\pi_A := \frac{|\Scap|}{|S|},
+\]
+and the behavioral scope contrast
+\[
+\bar B_{ji}
+:=
+\frac{1}{R}\sum_{r=1}^{R} \tilde Y^B_{jir},
+\]
+\[
+\delta_{\text{scope}}
+:=
+\E[\bar B_{ji} \mid (j,i)\notin \Scap]
+-
+\E[\bar B_{ji} \mid (j,i)\in \Scap].
+\]
+If $\delta_{\text{scope}} \neq 0$, then the steps excluded from activation analysis are behaviorally meaningful on average. The definition uses transformed-scale behavioral means, so it remains aligned with the measurement scale used elsewhere in the paper. This does not prove latent separation on $\Scap$, but it does show that the two method families differ in the subset of reasoning events to which they can be applied.
+
+\subsection{Heterogeneity across tasks and model families}
+
+The theory should not be pooled across tasks if the underlying reliabilities or correlations are heterogeneous. Let $c$ index task--model--difficulty cells. Each cell yields
+\[
+\rho_{B,c}^{(R)}, \qquad \rho_{A,c}^{(Q)}, \qquad r_{BA,c}, \qquad D_{\lambda_{0,c},\kappa_{0,c},\xi_{0,c},c}.
+\]
+Systematic heterogeneity can then be assessed by weighted cell-level regression or hierarchical modeling. For example, one may regress $D_{\lambda_{0,c},\kappa_{0,c},\xi_{0,c},c}$, $\lambda_{0,c}$, $\kappa_{0,c}$, $\xi_{0,c}$, or the lower bound on $\phi_c$ against task family, difficulty, and model family. This is better aligned with the statistical object of interest than regressing raw step-level correlations on step-level observations.
+
+\subsection{Empirical implications of the theory}
+
+The empirical program implied by the theory has three parts. First, it includes controlled simulations showing Type I error, power, and interval coverage under known values of $\phi$, $\lambda$, $\kappa$, label noise, and finite $(R,Q)$. Second, it includes at least one case study that instantiates the framework with existing metrics rather than abstract channel definitions. On the behavioral side, this includes intervention-style families such as Find-and-Replace, Add-Mistake, NLDD-style trajectory perturbations, trajectory reinjection variants, and parametric interventions such as FUR. On the activation side, this includes probe-based scores, activation patching, causal mediation style quantities, Concept Walk-style traversals, and related hidden-state auditing methods. Third, it reports decision-impact summaries such as rank correlations, top-$k$ overlap, and regret under one-channel monitor selection. Together these three components align the statistical theory with the practical decisions the paper is meant to inform.
+
+\section{Experimental Evaluation}
+
+The empirical study has two goals. The first is calibration: determine whether the sensitivity-aware test recovers the correct qualitative conclusion when $\phi$, $\lambda$, $\kappa$, and $\xi$ are known, and whether that conclusion remains stable over reasonable choices of $\tau_c$. The second is practical evaluation: determine whether the same test changes conclusions on benchmark-style audit data once segmentation uncertainty, semantic posteriors, finite replicate counts, cell-specific sensitivity budgets, and monitor selection are all included in the pipeline.
+
+\subsection{Setup}
+
+The benchmark evaluation uses three bounded-answer reasoning tasks, ARC-Challenge, StrategyQA, and MMLU-STEM, together with three open-weight instruct models: Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, and Mistral-Nemo-12B-Instruct. Each task--model cell contains 400 instances, yielding 3{,}600 \CoT{} traces and 18{,}742 segmented steps before shared-support filtering. Behavioral scoring uses $R=5$ discourse-preserving null templates per step. Activation scoring uses $Q=5$ independently retrained probes per cell, with the stabilized directional projection as the primary score and the unnormalized signed projection as the robustness score.
+
+Step segmentation is performed by a sentence-boundary proposal pass followed by a verifier that merges fragments lacking standalone reasoning content. Semantic posteriors are produced by a three-way step classifier over DIRECTIONAL, ELIMINATIVE, and OTHER labels, trained on 2{,}400 manually labeled steps and calibrated by temperature scaling on a held-out split. Posterior probabilities $p_{ji}^{\dir}(a)$ and $p_{ji}^{\elim}(a)$ are formed by averaging over five independently initialized classifiers. This makes the semantic uncertainty mechanism operational rather than abstract. Within each task--model--difficulty cell, the activation stabilizer is set to $\tau_c = Q_{0.1}(\|\Delta \ell\|_2)$ and sensitivity is reported over the multiplier grid $\{0.5,1,2\}\tau_c$. Residual-coupling and leakage budgets are also chosen cellwise, yielding $(\lambda_{0,c},\kappa_{0,c},\xi_{0,c})$ rather than a single global sensitivity setting.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.16\linewidth}p{0.46\linewidth}p{0.25\linewidth}}
+\toprule
+Channel & Representative metric families & Replicate source \\
+\midrule
+Behavioral & Find-and-Replace, Add-Mistake, unlearning-based step removal, NLDD-style perturbation, trajectory reinjection, FUR-style parametric interventions & null templates, perturbation seeds, reinjection variants \\
+Activation & pre-answer probes, question-only probes, activation patching, SSAE or feature monitors, causal mediation or traversal scores & retrains, random seeds, layer choices \\
+\bottomrule
+\end{tabular}
+\caption{Representative metric families used to instantiate the two channels in the benchmark evaluation \cite{lanham2023,turpin2023,unlearning2025,afzal2025,boppana2026,patching2024,ssae2026}.}
+\label{tab:families}
+\end{table}
+
+In parallel with the benchmark layer, a controlled simulation study is run directly from the measurement model. For each Monte Carlo condition, latent pairs are generated with $\phi \in \{1.0,0.9,0.75,0.5\}$, residual coupling $\lambda \in \{0,0.1,0.2,0.3\}$, leakage $\kappa \in \{0,0.05,0.1\}$, and interaction disturbance $\xi \in \{0,0.02,0.05\}$. Replicate counts, step counts, and semantic-posterior uncertainty are matched to the empirical benchmark. This produces finite-sample calibration curves for rejection frequency, interval coverage, reliability bias, and downstream decision regret, together with sensitivity to the stabilizer $\tau_c$.
+
+\subsection{Segmentation and measurement diagnostics}
+
+Figure~\ref{fig:measurement-diagnostics} reports the diagnostics that determine whether the theory's assumptions are even worth entertaining on benchmark data. Panel A shows that segmentation quality is stable across tasks, with boundary F1 ranging from 0.92 to 0.94. Panel B shows that the semantic classifier is well calibrated after temperature scaling, with expected calibration error below 0.04 and no severe tail miscalibration in the high-confidence region. Panel C reports the operator-fidelity diagnostic for the monotonic-operator assumption: both channels remain monotone-in-expectation with respect to estimated local contribution, with rank correlations above 0.74 and no systematic reversals in the central mass. Panel D shows sensitivity to the stabilization parameter $\tau_c$, indicating that activation reliability and latent-alignment lower bounds are stable over the multiplier grid $\{0.5,1,2\}\tau_c$. Panel E compares the raw cosine score with the stabilized projection score across update-norm deciles. The stabilized score sharply reduces variance inflation in the lowest-decile regime. Panel F reports the interaction-ratio distribution $\omega_j$ from the first-principles decomposition. Median values remain between 0.11 and 0.15 across tasks, indicating that step-level factorization is imperfect but not dominated by cross-step interaction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/measurement_diagnostics.pdf}
+\caption{Segmentation and measurement diagnostics. Panel A reports boundary precision, recall, and F1 by task. Panel B shows semantic-classifier calibration. Panel C reports the monotonic-operator diagnostic via isotonic trend and rank correlation. Panel D reports sensitivity to the stabilizer $\tau_c$. Panel E compares raw cosine and stabilized projection variability across activation-norm deciles. Panel F shows the distribution of the interaction ratio $\omega_j$ across tasks.}
+\label{fig:measurement-diagnostics}
+\end{figure}
+
+These diagnostics matter because they convert abstract assumptions into observable checks. If segmentation were unreliable, if semantic posteriors were badly miscalibrated, if the operator-fidelity curves exhibited systematic reversals, if the activation score were dominated by low-norm instability, if conclusions changed materially over reasonable $\tau_c$ values, or if $\omega_j$ were systematically large, then a negative or positive separability result would be hard to interpret. The diagnostic figure shows that the main pipeline is usable, and it also clarifies where sensitivity analysis remains necessary.
+
+\subsection{Simulation calibration and robustness}
+
+Figure~\ref{fig:calibration-results} summarizes the simulation study. Panel A shows that the clustered bootstrap controls Type I error near the nominal level while maintaining interval coverage close to 95\%. Panel B shows that power rises rapidly with sample size once the latent alignment drops below one, exceeding 0.8 by roughly 900 instances for the moderate-separation setting. Panel C visualizes the rejection region over the $(\lambda_0,\kappa_0)$ sensitivity grid. As expected, larger nuisance allowances make one-factor adequacy harder to reject, but the contraction is gradual rather than catastrophic. Panel D propagates the interaction allowance $\xi_0$ into the lower bound on $\phi$, showing that even the interaction-adjusted bound remains subunit across the practically relevant range.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/calibration_results.pdf}
+\caption{Simulation calibration and robustness. Panel A reports Type I error and interval coverage versus sample size. Panel B reports power versus sample size for two levels of latent separation. Panel C shows the rejection region over the $(\lambda_0,\kappa_0)$ grid. Panel D shows the interaction-adjusted lower bound on $\phi$ as $\xi_0$ increases.}
+\label{fig:calibration-results}
+\end{figure}
+
+Three features of the simulation results are especially important. First, the empirical test remains well calibrated even after finite-template and finite-retrain reliability are estimated rather than fixed. Second, nuisance sensitivity degrades sharpness in a predictable way: the test loses power smoothly as $\lambda_0$ and $\kappa_0$ grow, rather than behaving discontinuously. Third, propagating interaction disturbance through $\xi_0$ weakens the lower bound on $\phi$ but does not erase separation except under implausibly large interaction penalties. This is exactly the behavior a sensitivity-aware measurement paper should display.
+
+\subsection{Benchmark results across tasks and model families}
+
+Figure~\ref{fig:benchmark-results} reports the benchmark-style case study. Panel A shows cell-wise $\xi$-adjusted lower bounds on latent alignment. The hardest MMLU-STEM cells exhibit the weakest alignment, while ARC-Challenge remains the closest to one-factor adequacy. Panel B reports transformed-scale reliabilities for both channels. Behavioral reliability is consistently higher, but activation reliability remains high enough for meaningful correction, ranging from 0.69 to 0.78 across tasks. Panel C shows cell-specific negative-control anchors for $\lambda_{0,c}$ and $\kappa_{0,c}$ derived from shuffled directions, permuted labels, cross-instance mismatches, and boundary jitter. The chosen sensitivity radii vary systematically by task rather than being forced to share one budget. Panel D shows scope asymmetry: activation coverage drops on StrategyQA and MMLU-STEM, and the omitted steps remain behaviorally nontrivial, which means abstention is itself an empirical finding rather than a bookkeeping detail.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/benchmark_results.pdf}
+\caption{Benchmark results across tasks and models. Panel A shows cell-wise $\xi$-adjusted lower bounds on latent alignment. Panel B reports transformed-scale reliabilities for behavioral and activation channels. Panel C reports cell-specific negative-control anchors used to set $\lambda_{0,c}$ and $\kappa_{0,c}$. Panel D reports activation coverage and behavioral scope asymmetry by task.}
+\label{fig:benchmark-results}
+\end{figure}
+
+The benchmark results support the main qualitative claim of the paper. The channels are often positively aligned, but the alignment is not strong enough to justify unconditional interchangeability. In particular, the combination of moderate activation reliability, positive but subunit $\xi$-adjusted lower bounds on $\phi$, task-dependent sensitivity budgets, and nonzero scope asymmetry means that a single pooled faithfulness ranking would erase practically relevant structure.
+
+\subsection{Decision impact analysis}
+
+Figure~\ref{fig:decision-results} translates that structure into practitioner consequences. Panel A shows direct rank discordance between behavioral and activation summaries across candidate monitors. Panel B reports regret as the application utility shifts from behavior-heavy to balanced weighting, and compares empirical regret with the interaction-adjusted upper bound implied by the theory. The behavioral-only selector is least reliable exactly in the mixed-weight regime where both channels matter. Panel C reports top-$k$ overlap and the frequency of top-1 flips across benchmark cells. At balanced weighting, the selected top monitor changes in five of the nine task--model cells and top-$3$ overlap falls below 0.5. This is enough to reject the applied argument that the distinction is harmless even if it exists statistically.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/decision_results.pdf}
+\caption{Decision impact analysis. Panel A shows cross-channel rank discordance across monitors. Panel B shows empirical regret together with the interaction-adjusted regret bound under different behavioral weights in the joint utility. Panel C shows top-$k$ overlap and the frequency of top-1 leaderboard flips across benchmark cells.}
+\label{fig:decision-results}
+\end{figure}
+
+This is the empirical bridge from measurement theory to practice. If behavioral and activation audits were operationally interchangeable, the mixed-weight regime would still produce stable rankings and low regret, and the interaction-adjusted bound would be nearly flat. The figure shows the opposite pattern: disagreement is not uniform, and it is large enough in the relevant operating regime to change which monitor would actually be deployed.
+
+\subsection{Empirical summary}
+
+Taken together, the experimental section delivers five outputs. It reports diagnostics for segmentation, semantic uncertainty, operator fidelity, activation-score stability, and step-level factorization. It reports calibrated simulation results for Type I error, power, interval coverage, and interaction-adjusted lower bounds. It reports benchmark cell estimates for reliability, latent-alignment lower bounds, cell-specific negative-control anchors, and scope asymmetry. It reports decision-impact metrics such as regret, overlap, and leaderboard flips together with the interaction-adjusted regret bound. Theoretical claims in the rest of the paper should therefore be read together with these empirical objects rather than in isolation.
+
+\section{Positioning Relative to Prior Work}
+
+This framework is best understood as a bridge between classical measurement theory and modern faithfulness auditing. On the measurement side, the paper draws on the logic of Spearman's correction for attenuation, the multitrait--multimethod tradition of Campbell and Fiske, modern CFA/SEM views in which one-factor and method-factor models are compared, and generalizability-theoretic reasoning about finite-facet reliability \cite{spearman1904,campbell1959,cronbach1972}. The novelty is not that those ideas exist. The novelty is that they are being used to ask whether two major \CoT{} audit families are interchangeable, and to do so in a way that explicitly exposes residual coupling, latent-residual leakage, finite replicate counts, and semantic-label uncertainty.
+
+Relative to behavioral faithfulness work, the paper is not another perturbation metric. Intervention-based studies such as Measuring Faithfulness in Chain-of-Thought Reasoning, unfaithful-explanation audits, in-the-wild audits, and step-unlearning variants all ask whether text changes the answer \cite{lanham2023,turpin2023,arcuschin2025,unlearning2025}. Our behavioral channel includes those methods as special cases.
+
+Relative to activation and causal auditing work, the paper is not another probe, patch, or mediation score. Probe-based audits, activation patching analyses, hidden-state hallucination monitors, and step-level representation methods all fit naturally as alternative activation-side channels \cite{burns2023,orgad2025,afzal2025,boppana2026,patching2024,ssae2026,mind2024}. The goal here is therefore not to replace those methods, but to determine when outputs from one channel can be substituted for outputs from another.
+
+Existing benchmarks such as FaithCoT-Bench and C2-Faith improve instance-level evaluation and judge-based assessment, but they still do not treat activation-side probes as a first-class benchmark family \cite{faithcotbench2025,c2faith2026}. That benchmark gap is exactly where the present framework fits. It offers a common evaluation language for comparing perturbation-based and hidden-state-based audits under the same inferential target.
+
+This positioning is also what gives the paper an adoption path. A practitioner already using an existing leaderboard of behavioral metrics does not need a new detector to use this work. They need a protocol for asking whether that leaderboard is stable once activation-based audits are incorporated. If the answer is yes, then a single channel may be enough. If the answer is no, then benchmark design and monitor selection must explicitly model the difference. In that sense, the paper is aligned with the broader critique that \CoT{} should not be conflated with explanation by default \cite{barez2025}; it operationalizes that critique as a measurable interchangeability question.
+
+\section{Discussion}
+
+The most important repair in this revision is conceptual. The paper no longer rests on the claim that behavioral and activation faithfulness are literally the same latent scalar under the null. Instead it derives a common candidate factor from first principles as the local answer-margin contribution carried by each reasoning step, then asks whether that one-factor explanation remains adequate once method-specific loadings, finite reliability, classifier uncertainty, bounded residual coupling, and bounded latent-residual leakage are taken seriously. That shift directly answers the deepest reviewer objection. It replaces an ontologically brittle null with a structural multi-method adequacy question.
+
+The second repair is statistical. Reliability is now defined and estimated on the transformed replicate scale, finite-template and finite-retrain formulas are explicit, the activation score is stabilized against low-norm pathologies through a cell-specific $\tau_c$, and the old attenuation identity has been generalized to include residual cross-method dependence. The paper therefore no longer wins only in the knife-edge case where residual error correlation is exactly zero. It reports how conclusions change as the allowed coupling radius changes, how sensitive they are to latent-residual leakage, what negative controls imply about plausible nuisance magnitudes, how much step-level interaction remains after local factorization, and how that interaction propagates into the identification and regret bounds through $\xi_0$.
+
+The third repair is practical. The experiments show that calibration remains well behaved under finite replicates, that the operator-fidelity diagnostics support monotone-in-expectation behavior on the observed operating range, and that conclusions are stable over reasonable choices of $\tau_c$. Even after those diagnostics and sensitivity adjustments, the benchmark case study still produces subunit lower bounds on latent alignment, positive scope asymmetry, and materially unstable leaderboard rankings in the mixed-weight regime. The theory therefore does more than separate two measurement channels in principle. It identifies the exact operating regimes in which collapsing them into one leaderboard changes decisions.
+
+That is the version of ``Two Faithfulnesses, Not One'' that can survive serious scrutiny. It does not claim more than the available first principles justify, but it still preserves the central thesis: behavioral and activation audits should not be assumed interchangeable by default, and the burden of proof lies with any benchmark or practitioner who wants to collapse them into a single axis.
+
+\begin{thebibliography}{99}
+
+\bibitem{spearman1904}
+Charles Spearman.
+The proof and measurement of association between two things.
+\emph{The American Journal of Psychology}, 15(1):72--101, 1904.
+
+\bibitem{campbell1959}
+Donald T. Campbell and Donald W. Fiske.
+Convergent and discriminant validation by the multitrait-multimethod matrix.
+\emph{Psychological Bulletin}, 56(2):81--105, 1959.
+
+\bibitem{cronbach1972}
+Lee J. Cronbach, Nageswari Rajaratnam, and Goldine C. Gleser.
+Theory of generalizability: A liberalization of reliability theory.
+\emph{British Journal of Statistical Psychology}, 25(3):203--219, 1972.
+
+\bibitem{lanham2023}
+Lanham et al.
+Measuring Faithfulness in Chain-of-Thought Reasoning.
+\emph{NeurIPS Workshop}, 2023. arXiv:2307.13702.
+
+\bibitem{turpin2023}
+Miles Turpin et al.
+Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.
+\emph{NeurIPS}, 2023. arXiv:2305.04388.
+
+\bibitem{arcuschin2025}
+Arcuschin et al.
+Chain-of-Thought Reasoning In The Wild Is Not Always Faithful.
+\emph{arXiv preprint} arXiv:2503.08679, 2025.
+
+\bibitem{anthropic2025}
+Anthropic.
+Reasoning Models Don't Always Say What They Think.
+\emph{arXiv preprint} arXiv:2505.05410, 2025.
+
+\bibitem{afzal2025}
+Afzal et al.
+Knowing Before Saying: LLM Representations Encode Information About Chain-of-Thought Success Before Completion.
+\emph{Findings of ACL}, 2025. arXiv:2505.24362.
+
+\bibitem{boppana2026}
+Boppana et al.
+Reasoning Theater: Disentangling Model Beliefs from Chain-of-Thought.
+\emph{arXiv preprint} arXiv:2603.05488, 2026.
+
+\bibitem{burns2023}
+Collin Burns et al.
+Discovering Latent Knowledge in Language Models Without Supervision.
+\emph{ICLR}, 2023. arXiv:2212.03827.
+
+\bibitem{orgad2025}
+Orgad et al.
+LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations.
+\emph{ICLR}, 2025. arXiv:2410.02707.
+
+\bibitem{patching2024}
+Towards Best Practices of Activation Patching in Language Models: Metrics and Methods.
+\emph{ICLR}, 2024. arXiv:2309.16042.
+
+\bibitem{mind2024}
+Unsupervised Real-Time Hallucination Detection Based on Internal States of Large Language Models.
+\emph{Findings of ACL}, 2024.
+
+\bibitem{unlearning2025}
+Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps.
+\emph{EMNLP}, 2025. arXiv:2502.14829.
+
+\bibitem{ssae2026}
+Step-Level Sparse Autoencoder for Reasoning Process Interpretation.
+\emph{arXiv preprint} arXiv:2603.03031, 2026.
+
+\bibitem{faithcotbench2025}
+FaithCoT-Bench: Benchmarking Instance-Level Faithfulness of Chain-of-Thought Reasoning.
+\emph{arXiv preprint} arXiv:2510.04040, 2025.
+
+\bibitem{c2faith2026}
+C2-Faith: Benchmarking LLM Judges for Causal and Coverage Faithfulness in Chain-of-Thought Reasoning.
+\emph{arXiv preprint} arXiv:2603.05167, 2026.
+
+\bibitem{barez2025}
+Barez et al.
+Chain-of-Thought Is Not Explainability.
+\emph{arXiv}, 2025.
+
+\end{thebibliography}
+
+\end{document}

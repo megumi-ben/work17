@@ -1,0 +1,506 @@
+{
+  "topic": "长上下文与 RAG 的认知重叠区：参数化先验对检索证据的动态排斥机制，证据冲突感知的 RAG 推理（Conflict-Aware Retrieval-Augmented Reasoning）",
+  "date": "2026-03-18",
+  "paper_count": 29,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Knowledge Conflicts for LLMs: A Survey",
+      "authors": ["Rongwu Xu", "Zehan Qi", "Zhijiang Guo", "Cunxiang Wang", "Hongru Wang", "Yue Zhang", "Wei Xu"],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "提出 context-memory / inter-context / intra-memory 三类知识冲突分类学",
+      "key_result": "系统分类知识冲突类型，分析 LLM 冲突行为，综述现有解决方案",
+      "relevance": "核心——奠定了知识冲突研究的分类基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2403.08319",
+      "themes": ["知识冲突检测与诊断"]
+    },
+    {
+      "id": "P02",
+      "title": "Probing Latent Knowledge Conflict for Faithful RAG (CLEAR)",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2026",
+      "method": "句子级隐状态探测 + 冲突感知微调",
+      "key_result": "冲突以句子级潜在信号编码；无关上下文在与参数知识对齐时被放大",
+      "relevance": "核心——首次在隐状态层面定位知识冲突",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.12460",
+      "themes": ["知识冲突检测与诊断", "冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P03",
+      "title": "Astute RAG: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts",
+      "authors": ["Fei Wang", "Xingchen Wan", "Ruoxi Sun", "Jiefeng Chen", "Sercan Ö. Arık"],
+      "year": 2024,
+      "venue": "ICLR 2025",
+      "method": "内外知识迭代整合 + 源感知可靠性估计",
+      "key_result": "唯一在最差检索情况下不逊于无 RAG 的方法；TriviaQA +6.85%",
+      "relevance": "核心——提出了知识冲突下的动态平衡策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.07176",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P04",
+      "title": "FaithfulRAG: Fact-Level Conflict Modeling for Context-Faithful RAG",
+      "authors": ["Qinggang Zhang", "Zhishang Xiang", "Yilin Xiao", "Le Wang", "Junhui Li", "Xinrun Wang", "Jinsong Su"],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "自事实挖掘 + fact 级冲突对齐 + 自思考模块",
+      "key_result": "fact 级冲突建模优于句子/文档级",
+      "relevance": "核心——将冲突检测推进到最细粒度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.08938",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P05",
+      "title": "Seeing through the Conflict: Transparent Knowledge Conflict Handling in RAG (TCR)",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "双对比编码器 + 自可答性估计 + SNR 加权软提示",
+      "key_result": "语义匹配与事实一致性可通过线性投影分离；+5-18 F1 冲突检测；仅 +0.3% 参数",
+      "relevance": "核心——轻量级且可解释的冲突处理方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.06842",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P06",
+      "title": "Retrieval-Augmented Generation with Conflicting Evidence",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "多证据冲突分析",
+      "key_result": "合成冲突数据集高估了冲突影响；真实检索中冲突较少见",
+      "relevance": "高——提醒注意 benchmark 生态效度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.13079",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P07",
+      "title": "Parameters vs. Context: Fine-Grained Control of Knowledge Reliance (CK-PLUG)",
+      "authors": ["Baolong Bi", "Shenghua Liu", "Yiwei Wang", "Yilong Xu", "Junfeng Fang", "Lingrui Mei", "Xueqi Cheng"],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "Confidence Gain 熵变检测 + 概率分布调控",
+      "key_result": "通过单一调参可将记忆召回率在 9.9%-71.9% 间调控",
+      "relevance": "核心——首次量化参数/上下文知识偏好的连续控制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.15888",
+      "themes": ["知识冲突检测与诊断", "冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P08",
+      "title": "Swin-VIB: Accommodate Knowledge Conflicts in Retrieval-augmented LLMs",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "滑动窗口变分信息瓶颈",
+      "key_result": "冲突/补充信息差异大时 LLM 自信解决；差异模糊时不确定性显著增加",
+      "relevance": "高——信息论视角的冲突建模",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.12982",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P09",
+      "title": "Deciphering the Interplay of Parametric and Non-parametric Memory in RAG",
+      "authors": ["Mehrdad Farahani", "Richard Johansson"],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "因果中介分析 + 受控实验",
+      "key_result": "模型可同时使用两类信息时更依赖上下文；内部存在相关性判断和复制支持双机制",
+      "relevance": "核心——揭示了参数/非参数记忆交互的因果机制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.05162",
+      "themes": ["知识冲突检测与诊断"]
+    },
+    {
+      "id": "P10",
+      "title": "Rethinking All Evidence: Enhancing Trustworthy RAG via Conflict-Driven Summarization",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "冲突驱动的证据摘要",
+      "key_result": "细粒度精炼可去除无关噪声、减少幻觉、节省 token",
+      "relevance": "中——冲突感知的预处理方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.01281",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P11",
+      "title": "RAG or Long-Context LLMs? A Comprehensive Study and Hybrid Approach (Self-Route)",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "自反思路由",
+      "key_result": "60%+ 查询 LC 和 RAG 答案一致；Self-Route 显著降低计算成本",
+      "relevance": "核心——揭示了长上下文与 RAG 的巨大功能重叠",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.16833",
+      "themes": ["长上下文 LLM vs RAG 的范式比较"]
+    },
+    {
+      "id": "P12",
+      "title": "Long Context vs. RAG for LLMs: An Evaluation and Revisits",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "基准评测",
+      "key_result": "LC 在资源充足时平均优于 RAG；RAG 在对话和长尾查询上有优势",
+      "relevance": "高——系统性性能比较",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2501.01880",
+      "themes": ["长上下文 LLM vs RAG 的范式比较"]
+    },
+    {
+      "id": "P13",
+      "title": "Long-Context LLMs Meet RAG",
+      "authors": ["Jin", "Yoon"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "检索重排序 + RAG 专用微调",
+      "key_result": "检索硬负样本是长上下文 RAG 质量下降的关键因素",
+      "relevance": "高——发现了长上下文 RAG 的关键失败模式",
+      "source": "web",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/5df5b1f121c915d8bdd00db6aac20827-Paper-Conference.pdf",
+      "themes": ["长上下文 LLM vs RAG 的范式比较"]
+    },
+    {
+      "id": "P14",
+      "title": "LaRA: Benchmarking RAG and Long-Context LLMs – No Silver Bullet",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "路由基准",
+      "key_result": "没有银弹：LC/RAG 路由取决于多维度因素",
+      "relevance": "高——ICML 2025 论文，最新的 LC vs RAG 基准",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=CLF25dahgA",
+      "themes": ["长上下文 LLM vs RAG 的范式比较"]
+    },
+    {
+      "id": "P15",
+      "title": "Adaptive Retrieval without Self-Knowledge? Bringing Uncertainty Back Home",
+      "authors": ["Moskvoretskii et al."],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "不确定性估计 vs 自知方法系统分析",
+      "key_result": "简单不确定性估计技术在效率和自知方面往往优于复杂 pipeline",
+      "relevance": "中——挑战了复杂自适应检索的必要性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2501.12835",
+      "themes": ["自适应检索与自我认知"]
+    },
+    {
+      "id": "P16",
+      "title": "SeaKR: Self-aware Knowledge Retrieval for Adaptive RAG",
+      "authors": [],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "自感知不确定性 + 片段重排序",
+      "key_result": "按不确定性降低程度重排检索片段",
+      "relevance": "中——自适应检索的代表性方法",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=NhIaRz9Qf5",
+      "themes": ["自适应检索与自我认知"]
+    },
+    {
+      "id": "P17",
+      "title": "When Retrieval Succeeds and Fails: Rethinking RAG for LLMs",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "检索成功/失败模式分析",
+      "key_result": "系统分析 RAG 的成功与失败模式",
+      "relevance": "中——RAG 失败模式分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.09106",
+      "themes": ["自适应检索与自我认知"]
+    },
+    {
+      "id": "P18",
+      "title": "Rethinking LLM Parametric Knowledge as Confidence for Effective and Efficient RAG",
+      "authors": [],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "参数知识作为置信度",
+      "key_result": "将 LLM 参数知识量化为置信度来指导 RAG 决策",
+      "relevance": "高——参数知识的置信度视角",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=anLMfUzl0C",
+      "themes": ["自适应检索与自我认知"]
+    },
+    {
+      "id": "P19",
+      "title": "Understanding the Interplay between LLMs' Utilisation of Parametric and Contextual Knowledge",
+      "authors": [],
+      "year": 2026,
+      "venue": "ECIR 2025 keynote",
+      "method": "综述性 keynote 演讲",
+      "key_result": "梳理参数知识与上下文知识交互的全景图",
+      "relevance": "中——权威综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.09654",
+      "themes": ["知识冲突检测与诊断"]
+    },
+    {
+      "id": "P20",
+      "title": "Memory in Large Language Models: Mechanisms, Evaluation and Evolution",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "LLM 记忆四类分类学",
+      "key_result": "参数/上下文/外部/程序四类记忆；现有 benchmark 混淆检索质量与忠实度",
+      "relevance": "中——记忆机制的系统性框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.18868",
+      "themes": ["LLM 记忆机制与跨域冲突"]
+    },
+    {
+      "id": "P21",
+      "title": "Resisting Contextual Interference in RAG via Parametric-Knowledge Reinforcement",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "参数知识强化以抵抗上下文干扰",
+      "key_result": "增强 LLM 抵抗检索上下文干扰的能力",
+      "relevance": "高——参数优先的冲突解决策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.05154",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P22",
+      "title": "Task Matters: Knowledge Requirements Shape LLM Responses to Context-Memory Conflict",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "任务依赖的冲突分析",
+      "key_result": "上下文依赖性本质上是任务相关的；不同任务需要不同的冲突解决策略",
+      "relevance": "高——揭示了冲突解决的任务依赖性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.06485",
+      "themes": ["知识冲突检测与诊断"]
+    },
+    {
+      "id": "P23",
+      "title": "WikiContradict: A Benchmark for Evaluating LLMs on Contradictory Passages",
+      "authors": [],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "method": "矛盾评测基准",
+      "key_result": "评估 LLM 在单通道和双矛盾通道 RAG 中的综合能力",
+      "relevance": "中——重要的冲突评测基准",
+      "source": "web",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c63819755591ea972f8570beffca6b1b-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "themes": ["知识冲突基准与评估"]
+    },
+    {
+      "id": "P24",
+      "title": "ConflictBank: A Benchmark for Evaluating Knowledge Conflicts in LLMs",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "三类冲突基准",
+      "key_result": "系统评估三类知识冲突对 LLM 的影响",
+      "relevance": "中——系统性冲突基准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.12076",
+      "themes": ["知识冲突基准与评估"]
+    },
+    {
+      "id": "P25",
+      "title": "Can LLMs Reconcile Knowledge Conflicts in Counterfactual Reasoning?",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "反事实推理中的冲突分析",
+      "key_result": "现有 RAG 方法未设计用于反事实推理的独特挑战",
+      "relevance": "高——冲突与推理的交叉",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.15732",
+      "themes": ["知识冲突基准与评估"]
+    },
+    {
+      "id": "P26",
+      "title": "From Conflict to Consensus: Multi-Round Agentic RAG (Madam-RAG)",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "多智能体辩论 + 聚合去噪",
+      "key_result": "在 FaithEval 上误信息抑制提升 15.80%",
+      "relevance": "中——多智能体方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.03292",
+      "themes": ["冲突感知的 RAG 生成策略"]
+    },
+    {
+      "id": "P27",
+      "title": "Investigating Tool-Memory Conflicts in Tool-Augmented LLMs",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "工具-记忆冲突分析",
+      "key_result": "大模型对工具输出的信任度也受参数记忆影响",
+      "relevance": "中——冲突的跨域扩展",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.09760",
+      "themes": ["LLM 记忆机制与跨域冲突"]
+    },
+    {
+      "id": "P28",
+      "title": "Diagnosing Retrieval Bias Under Multiple In-Context Knowledge Updates",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "多次上下文更新下的偏差诊断",
+      "key_result": "多次上下文知识更新下的检索偏差分析",
+      "relevance": "中——动态知识更新场景",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.12271",
+      "themes": ["知识冲突检测与诊断"]
+    },
+    {
+      "id": "P29",
+      "title": "Contradiction Detection in RAG Systems",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "LLM 作为上下文验证器的矛盾检测",
+      "key_result": "评估 LLM 矛盾检测能力",
+      "relevance": "中——矛盾检测评估",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.00180",
+      "themes": ["知识冲突基准与评估"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "知识冲突检测与诊断",
+      "papers": ["P01", "P02", "P07", "P09", "P19", "P22", "P28"],
+      "status": "active",
+      "dominant_approach": "隐状态探测、熵度量、因果中介分析",
+      "summary": "从分类学奠基到隐状态级冲突定位，发展出探测和量化两条技术路线"
+    },
+    {
+      "name": "冲突感知的 RAG 生成策略",
+      "papers": ["P03", "P04", "P05", "P06", "P08", "P10", "P21", "P26"],
+      "status": "active",
+      "dominant_approach": "冲突定位 + 选择性整合/加权生成",
+      "summary": "两种哲学路线：增强上下文忠实度 vs 动态平衡参数/检索知识"
+    },
+    {
+      "name": "长上下文 LLM vs RAG 的范式比较",
+      "papers": ["P11", "P12", "P13", "P14"],
+      "status": "active",
+      "dominant_approach": "基准对比 + 混合路由",
+      "summary": "60%+ 查询两范式一致；混合路由是主流方案；但缺乏机制解释"
+    },
+    {
+      "name": "自适应检索与自我认知",
+      "papers": ["P15", "P16", "P17", "P18"],
+      "status": "active",
+      "dominant_approach": "不确定性估计驱动的检索决策",
+      "summary": "简单不确定性方法可媲美复杂 pipeline；参数知识可量化为置信度"
+    },
+    {
+      "name": "知识冲突基准与评估",
+      "papers": ["P23", "P24", "P25", "P29"],
+      "status": "active",
+      "dominant_approach": "反事实注入、多源矛盾、矛盾检测",
+      "summary": "基准碎片化严重，各评估不同维度，缺乏统一框架"
+    },
+    {
+      "name": "LLM 记忆机制与跨域冲突",
+      "papers": ["P20", "P27"],
+      "status": "emerging",
+      "dominant_approach": "记忆分类学、工具-记忆冲突",
+      "summary": "记忆四类分类学+工具场景的冲突扩展"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "长上下文 LLM 的隐式检索效应：60%+ 查询 LC 与 RAG 答案一致，但缺乏机制解释——参数化先验是否在隐式模拟检索过程？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P11", "P12", "P14"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "从二元冲突检测到连续排斥力场建模：现有方法将冲突处理为 binary（有/无），缺乏对排斥强度的连续量化和动态建模",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P02", "P07", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "多证据间冲突的级联传播机制：当检索到多个互相矛盾的文档时，LLM 内部如何逐层处理这些冲突缺乏机制分析",
+      "type": "untested assumption",
+      "evidence_papers": ["P06", "P10", "P26"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G4",
+      "description": "冲突感知在推理链（CoT）中的传播：当推理的中间步骤依赖冲突证据时，错误如何放大？无现有工作研究 CoT + conflict 的交互",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P25", "P04"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "长上下文窗口中证据位置效应与参数化偏好的交互：lost-in-the-middle 现象在冲突场景下如何表现？",
+      "type": "untested assumption",
+      "evidence_papers": ["P13", "P22"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "预训练数据中矛盾信息的参数化编码机制：intra-memory conflict 如何在训练阶段形成？",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P20", "P01"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "冲突检测与解决的实时性系统评估：缺乏现有方法推理延迟的系统性对比和轻量级冲突检测方案",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P05", "P07", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G8",
+      "description": "跨模态冲突解决方法向文本 RAG 的迁移：对比解码等视觉-语言冲突方法未在纯文本 RAG 中验证",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P27"],
+      "confidence": "LOW"
+    },
+    {
+      "id": "G9",
+      "description": "任务感知的动态冲突解决策略：P22 证明冲突处理应是任务相关的，但现有方法均使用统一策略",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P22", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "统一的多维冲突评估框架：现有 benchmark 各评估不同维度（反事实、自然矛盾、多源冲突），缺乏统一框架",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P23", "P24", "P25", "P29", "P01"],
+      "confidence": "HIGH"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

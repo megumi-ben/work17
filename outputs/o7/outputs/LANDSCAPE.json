@@ -1,0 +1,454 @@
+{
+  "topic": "小模型偏好学习中的主动数据选择：主动偏好学习与奖励建模的数据效率（Active Preference Learning for Small-scale Alignment）",
+  "date": "2026-03-18",
+  "paper_count": 25,
+  "sources_used": ["web", "arXiv"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Active Preference Optimization for Sample Efficient RLHF",
+      "authors": ["Nirjhar Das", "Souradip Chakraborty", "Aldo Pacchiano", "Sayak Ray Chowdhury"],
+      "year": 2024,
+      "venue": "ECAI 2024",
+      "method": "基于不确定性的主动上下文选择，Bradley-Terry 模型下理论分析",
+      "key_result": "达到 Ω(d/√T) 信息论下界，实验验证样本效率",
+      "relevance": "主动偏好学习的理论基础，直接相关",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.10500",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P02",
+      "title": "Reinforcement Learning from Human Feedback with Active Queries",
+      "authors": ["Kaixuan Ji", "Jiafan He"],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "method": "ADPO：上下文 dueling bandit 建模，主动查询版 DPO",
+      "key_result": "仅需一半查询即达 SOTA DPO 性能",
+      "relevance": "核心相关：主动查询减少偏好标注",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.09401",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P03",
+      "title": "Active Preference Learning for Large Language Models",
+      "authors": [],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "基于预测熵的获取函数 + 隐式偏好模型确定性度量",
+      "key_result": "DPO 的主动学习策略，提高标注效率",
+      "relevance": "核心相关：DPO 专用的主动学习",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.08114",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P04",
+      "title": "Active Reward Modeling: Adaptive Preference Labeling for LLM Alignment",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "Fisher 信息选择策略，经典实验设计理论应用于 RM 最后线性层",
+      "key_result": "跨 prompt 比较显著提升标注效率",
+      "relevance": "核心相关：奖励模型训练的主动采样",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=GSyX4amBFR",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P05",
+      "title": "PILAF: Optimal Human Preference Sampling for Reward Modeling",
+      "authors": ["Feng et al."],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "策略插值采样（当前策略与参考策略），平衡探索与利用",
+      "key_result": "减少 40%+ 标注和计算成本，理论最优性保证",
+      "relevance": "核心相关：最优偏好采样的理论与实践",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.04270",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P06",
+      "title": "Less is More: Improving LLM Alignment via Preference Data Selection",
+      "authors": [],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "Margin-maximization 原则，贝叶斯聚合多源 margin",
+      "key_result": "10% UltraFeedback 数据提升 3-8% (AlpacaEval2)",
+      "relevance": "核心相关：偏好数据选择的理论与实践",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.14560",
+      "themes": ["偏好数据选择与过滤"]
+    },
+    {
+      "id": "P07",
+      "title": "Principled Data Selection for Alignment: The Hidden Risks of Difficult Examples (SelectiveDPO)",
+      "authors": ["Chengqian Gao et al."],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "模型容量与样本难度匹配，验证损失作为难度代理",
+      "key_result": "过难样本显著降低性能；过滤后 win rate 提升 9-16%",
+      "relevance": "核心相关：模型容量决定数据选择阈值，对小模型研究有直接启示",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.09650",
+      "themes": ["偏好数据选择与过滤"]
+    },
+    {
+      "id": "P08",
+      "title": "Difficulty-Based Preference Data Selection by DPO Implicit Reward Gap",
+      "authors": ["Xuan Qi", "Rongwu Xu", "Zhijing Jin"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "基于 DPO 隐式奖励差的难度选择",
+      "key_result": "10% 数据超越全量训练和 5 个基线",
+      "relevance": "高度相关：隐式奖励差作为难度/信息量指标",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2508.04149",
+      "themes": ["偏好数据选择与过滤"]
+    },
+    {
+      "id": "P09",
+      "title": "MAPLE: A Framework for Active Preference Learning Guided by LLMs",
+      "authors": ["Saaduddin Mahmud", "Mason Nakamura", "Shlomo Zilberstein"],
+      "year": 2025,
+      "venue": "AAAI 2025",
+      "method": "LLM 引导的贝叶斯主动偏好学习，语言条件化查询选择",
+      "key_result": "加速学习过程，改善人类回答查询的能力",
+      "relevance": "高度相关：结合 LLM 与主动学习",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.07207",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P10",
+      "title": "Batch Active Learning of Reward Functions from Human Preferences",
+      "authors": ["Erdem Bıyık", "Nima Anari", "Dorsa Sadigh"],
+      "year": 2024,
+      "venue": "ACM THRI",
+      "method": "DPP-based 批量主动选择",
+      "key_result": "高效批量查询生成，适用于奖励函数学习",
+      "relevance": "高度相关：批量主动偏好学习方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.15757",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P11",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "authors": ["Rafael Rafailov", "Archit Sharma", "Eric Mitchell", "Stefano Ermon", "Christopher D. Manning", "Chelsea Finn"],
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "method": "将 RM+PPO 简化为偏好对上的分类损失",
+      "key_result": "计算效率高，性能匹配或超越 PPO-based RLHF",
+      "relevance": "基础方法，所有偏好优化研究的基线",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "themes": ["基础方法"]
+    },
+    {
+      "id": "P12",
+      "title": "Online Iterative RLHF with General Preference Model",
+      "authors": ["Chenlu Ye", "Wei Xiong", "Yuheng Zhang", "Hanze Dong", "Nan Jiang", "Tong Zhang"],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "不假设 Bradley-Terry，reverse-KL 正则化极小极大博弈",
+      "key_result": "在线+离线算法，样本高效",
+      "relevance": "高度相关：在线偏好学习的理论框架",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2402.07314",
+      "themes": ["在线/迭代偏好学习"]
+    },
+    {
+      "id": "P13",
+      "title": "Iterative Preference Learning from Human Feedback: Bridging Theory and Practice",
+      "authors": ["Wei Xiong", "Hanze Dong", "Chenlu Ye", "Ziqi Wang", "Han Zhong", "Heng Ji", "Nan Jiang", "Tong Zhang"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "KL 正则化 contextual bandit，迭代 DPO 和多步拒绝采样",
+      "key_result": "理论保证 + 实践中显著超越 DPO 和 RSO",
+      "relevance": "高度相关：在线迭代偏好学习的理论-实践桥梁",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2312.11456",
+      "themes": ["在线/迭代偏好学习"]
+    },
+    {
+      "id": "P14",
+      "title": "Online Preference Alignment via Count-based Exploration (COPO)",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "计数模块估计 pseudo-count，平衡探索与偏好优化",
+      "key_result": "扩大探索空间，提升迭代 LLM 策略的数据覆盖",
+      "relevance": "中度相关：在线探索策略",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=cfKZ5VrhXt",
+      "themes": ["在线/迭代偏好学习"]
+    },
+    {
+      "id": "P15",
+      "title": "Exploratory Preference Optimization (XPO)",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "DPO + 原则性探索奖励，一行代码修改",
+      "key_result": "战略性探索超越初始模型和反馈数据的支持集",
+      "relevance": "中度相关：探索驱动的偏好优化",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=QYigQ6gXNw",
+      "themes": ["在线/迭代偏好学习"]
+    },
+    {
+      "id": "P16",
+      "title": "Data-Centric Human Preference with Rationales for Direct Preference Alignment",
+      "authors": ["Hoang Anh Just", "Ming Jin", "Anit Sahu", "Huy Phan", "Ruoxi Jia"],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "用机器生成的理由（rationale）增强偏好对",
+      "key_result": "加速收敛，提升最终性能，兼容多种 DPO 变体",
+      "relevance": "中度相关：数据增强提升偏好学习效率",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2407.14477",
+      "themes": ["数据增强与标注效率"]
+    },
+    {
+      "id": "P17",
+      "title": "TIS-DPO: Token-level Importance Sampling for DPO",
+      "authors": ["Aiwei Liu et al."],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "Token 级重要性权重，对比 LLM 估计 token 奖励",
+      "key_result": "在有害性、有用性和摘要任务上显著优于基线",
+      "relevance": "中度相关：细粒度偏好信号可指导主动采样",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2410.04350",
+      "themes": ["细粒度偏好优化"]
+    },
+    {
+      "id": "P18",
+      "title": "Towards Understanding Valuable Preference Data for LLM Alignment",
+      "authors": ["Zizhuo Zhang et al."],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "截断影响函数(TIF)评估数据质量，多评分函数组合",
+      "key_result": "更少数据实现更好对齐；数据质量是模型特异属性",
+      "relevance": "高度相关：数据质量的模型特异性对小模型研究有直接启示",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.13212",
+      "themes": ["偏好数据选择与过滤"]
+    },
+    {
+      "id": "P19",
+      "title": "SALMON: Self-Alignment with Instructable Reward Models",
+      "authors": ["Zhiqing Sun et al."],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "可指令奖励模型 + 原则驱动的 RL 训练",
+      "key_result": "LLaMA-2-70b 仅用 6 示例和 31 原则超越 SOTA",
+      "relevance": "中度相关：极低标注需求的对齐",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2310.05910",
+      "themes": ["数据增强与标注效率"]
+    },
+    {
+      "id": "P20",
+      "title": "Active Preference-based Gaussian Process Regression for Reward Learning",
+      "authors": ["Erdem Bıyık", "Nicolas Huynh", "Mykel J. Kochenderfer", "Dorsa Sadigh"],
+      "year": 2024,
+      "venue": "IJRR",
+      "method": "GP 回归 + 互信息最大化的主动查询",
+      "key_result": "高效学习连续奖励函数",
+      "relevance": "中度相关：经典主动偏好学习方法",
+      "source": "web",
+      "url": "https://journals.sagepub.com/doi/10.1177/02783649231208729",
+      "themes": ["主动偏好查询策略"]
+    },
+    {
+      "id": "P21",
+      "title": "What Matters in Data for DPO?",
+      "authors": [],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "系统研究 chosen/rejected 质量对 DPO 的影响",
+      "key_result": "chosen 响应质量是 DPO 性能的主要驱动力",
+      "relevance": "高度相关：理解偏好数据质量的关键维度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.18312",
+      "themes": ["偏好数据选择与过滤"]
+    },
+    {
+      "id": "P22",
+      "title": "Pre-DPO: Improving Data Utilization in Direct Preference Optimization",
+      "authors": [],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "增强 DPO 中的数据利用率",
+      "key_result": "提升数据效率的预处理方法",
+      "relevance": "中度相关",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.15843",
+      "themes": ["数据增强与标注效率"]
+    },
+    {
+      "id": "P23",
+      "title": "Cal-DPO: Calibrated Direct Preference Optimization",
+      "authors": ["Teng Xiao et al."],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "校准隐式奖励使其与真实奖励量级匹配",
+      "key_result": "理论优势 + 多基准改进",
+      "relevance": "低度相关",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2412.14516",
+      "themes": ["细粒度偏好优化"]
+    },
+    {
+      "id": "P24",
+      "title": "Group Preference Optimization: Few-Shot Alignment of LLMs",
+      "authors": ["Siyan Zhao", "John Dang", "Aditya Grover"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "元学习 + in-context transformer 预测群组偏好",
+      "key_result": "更少群组偏好数据，更好的个性化对齐",
+      "relevance": "低度相关：少样本对齐的思路",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2310.11523",
+      "themes": ["细粒度偏好优化"]
+    },
+    {
+      "id": "P25",
+      "title": "A Survey of Direct Preference Optimization",
+      "authors": [],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "DPO 及其变体的全面综述",
+      "key_result": "系统梳理 DPO 发展脉络",
+      "relevance": "参考",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.11701",
+      "themes": ["基础方法"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "主动偏好查询策略",
+      "papers": ["P01", "P02", "P03", "P04", "P05", "P09", "P10", "P20"],
+      "status": "active",
+      "dominant_approach": "基于不确定性/信息量最大化的查询选择",
+      "summary": "通过主动选择最具信息量的 prompt-response 对进行标注，减少 40-50% 标注成本。APO 提供理论下界，PILAF 和 Active Reward Modeling 分别从策略插值和 Fisher 信息角度优化。"
+    },
+    {
+      "name": "偏好数据选择与过滤",
+      "papers": ["P06", "P07", "P08", "P18", "P21"],
+      "status": "active",
+      "dominant_approach": "难度感知/margin-based 数据筛选",
+      "summary": "从已有偏好数据集中筛选高质量子集。核心发现：10% 精选数据可超越全量训练；模型容量决定数据难度阈值；数据质量是模型特异属性。"
+    },
+    {
+      "name": "在线/迭代偏好学习",
+      "papers": ["P12", "P13", "P14", "P15"],
+      "status": "active",
+      "dominant_approach": "在线生成 + 迭代 DPO/PPO 训练",
+      "summary": "在偏好学习过程中动态生成新数据并迭代优化。在线方法显著优于纯离线方法。是主动偏好学习的天然载体。"
+    },
+    {
+      "name": "数据增强与标注效率",
+      "papers": ["P16", "P19", "P22"],
+      "status": "emerging",
+      "dominant_approach": "AI 反馈替代/增强人类标注",
+      "summary": "通过添加理由、可指令奖励模型、数据预处理等方式提升标注效率和数据利用率。"
+    },
+    {
+      "name": "细粒度偏好优化",
+      "papers": ["P17", "P23", "P24"],
+      "status": "emerging",
+      "dominant_approach": "Token 级或多目标偏好建模",
+      "summary": "将偏好从 response 级推进到 token 级，或支持多目标/个性化偏好。细粒度信号可指导更精细的主动采样。"
+    },
+    {
+      "name": "基础方法",
+      "papers": ["P11", "P25"],
+      "status": "mature",
+      "dominant_approach": "DPO 及其变体",
+      "summary": "DPO 是当前偏好优化的基础方法和标准基线。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "小模型（1-3B）偏好学习的系统性研究缺失：所有主动偏好学习工作均在 7B+ 模型验证，缺乏对小模型容量限制下主动采样策略的针对性研究",
+      "type": "scaling frontier",
+      "evidence_papers": ["P01", "P02", "P05", "P07"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "主动查询与数据选择的统一框架缺失：主动查询（选什么标注）和数据选择（从已有数据筛选）是独立研究线，缺乏端到端统一框架",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P06", "P07"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "容量感知的主动偏好采样：SelectiveDPO 发现模型容量决定数据难度阈值，但现有主动采样策略未考虑模型容量约束",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P07", "P01", "P05"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "奖励模型与策略学习的联合主动优化：RM 训练的采样与下游策略学习脱节",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P04", "P05", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "预算约束下的最优标注分配策略：固定预算下如何在 prompt 选择、response 生成、pair 构造三个环节最优分配",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P04", "P21"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "课程式主动偏好学习：难度感知选择与课程学习（先易后难）和主动采样的结合尚未探索",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P07", "P08"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "小模型偏好学习的 sample complexity 理论下界：小模型有限容量是否改变信息论下界，理论完全开放",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P07"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "主动偏好学习中的分布偏移问题：主动采样改变训练分布，可能导致偏好模型在非采样区域性能下降",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P14", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "多源偏好信号的主动融合：AI 反馈、人类标注、奖励模型信号如何在主动学习框架下最优融合",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P19", "P16", "P18"],
+      "confidence": "LOW"
+    },
+    {
+      "id": "G10",
+      "description": "Token 级信息指导的主动采样：TIS-DPO 的 token 级重要性分析可反过来指导样本选择",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P17", "P08"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

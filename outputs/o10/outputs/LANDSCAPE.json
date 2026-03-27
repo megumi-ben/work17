@@ -1,0 +1,453 @@
+{
+  "topic": "基于知识影响边界的局部模型编辑（Influence-Boundary Model Editing）",
+  "date": "2026-03-18",
+  "paper_count": 26,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Locating and Editing Factual Associations in GPT (ROME)",
+      "authors": ["Kevin Meng", "David Bau", "Alex Andonian", "Yonatan Belinkov"],
+      "year": 2022,
+      "venue": "NeurIPS",
+      "method": "Causal tracing定位 + 秩一MLP权重更新",
+      "key_result": "首次实现精确定位并编辑GPT中的事实关联，同时保持特异性和泛化性",
+      "relevance": "核心基础方法：建立了定位-编辑范式，是影响边界研究的起点",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2202.05262",
+      "themes": ["定位-编辑范式"]
+    },
+    {
+      "id": "P02",
+      "title": "Mass-Editing Memory in a Transformer (MEMIT)",
+      "authors": ["Kevin Meng", "Arnab Sen Sharma", "Alex Andonian", "Yonatan Belinkov", "David Bau"],
+      "year": 2023,
+      "venue": "ICLR",
+      "method": "跨多层MLP的分布式编辑，将更新分散到多个中介层",
+      "key_result": "扩展到数千条事实的批量编辑，通过分层分散最小化干扰",
+      "relevance": "核心方法：展示了编辑分布策略对局部性的影响",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2210.07229",
+      "themes": ["定位-编辑范式"]
+    },
+    {
+      "id": "P03",
+      "title": "Fast Model Editing at Scale (MEND)",
+      "authors": ["Eric Mitchell", "Charles Lin", "Antoine Bosselut", "Chelsea Finn", "Christopher D. Manning"],
+      "year": 2022,
+      "venue": "ICML",
+      "method": "元学习辅助网络 + 低秩梯度分解",
+      "key_result": "首次支持10B+参数模型的快速编辑",
+      "relevance": "基础方法：元学习路线的代表",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2110.11309",
+      "themes": ["定位-编辑范式"]
+    },
+    {
+      "id": "P04",
+      "title": "Memory-Based Model Editing at Scale (SERAC)",
+      "authors": ["Eric Mitchell", "Charles Lin", "Antoine Bosselut", "Christopher D. Manning", "Chelsea Finn"],
+      "year": 2022,
+      "venue": "NeurIPS",
+      "method": "显式记忆存储 + 检索增强反事实模型",
+      "key_result": "在QA、事实验证、对话三个任务上均优于其他方法",
+      "relevance": "外部记忆方法参照：不修改参数的编辑策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2206.06520",
+      "themes": ["定位-编辑范式"]
+    },
+    {
+      "id": "P05",
+      "title": "Knowledge Editing for Large Language Models: A Survey",
+      "authors": ["Song Wang", "Yaochen Zhu", "et al."],
+      "year": 2024,
+      "venue": "ACM Computing Surveys",
+      "method": "综述：外部记忆、全局优化、局部修改三类方法的系统分类",
+      "key_result": "建立了准确性、局部性、泛化性的评估框架",
+      "relevance": "综述参照：定义了领域核心概念和评估维度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2310.16218",
+      "themes": ["评估与基准"]
+    },
+    {
+      "id": "P06",
+      "title": "A Survey on Knowledge Editing of Neural Networks",
+      "authors": ["Vittorio Mazzia", "et al."],
+      "year": 2024,
+      "venue": "arXiv (Amazon Science)",
+      "method": "综述：覆盖多种神经网络架构的编辑方法",
+      "key_result": "全面覆盖编辑方法分类，包括非LLM架构",
+      "relevance": "综述参照：提供广泛视角",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2310.19704",
+      "themes": ["评估与基准"]
+    },
+    {
+      "id": "P07",
+      "title": "Evaluating the Ripple Effects of Knowledge Editing in Language Models (RippleEdits)",
+      "authors": ["Roi Cohen", "Eden Biran", "Ori Yoran", "Amir Globerson", "Mor Geva"],
+      "year": 2024,
+      "venue": "TACL",
+      "method": "6种涟漪效应评估准则 + 5K编辑诊断基准",
+      "key_result": "现有编辑方法在涟漪效应上准确率仅38-66%",
+      "relevance": "核心问题定义：首次系统化涟漪效应，直接关联影响边界概念",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2307.12976",
+      "themes": ["涟漪效应与编辑局部性"]
+    },
+    {
+      "id": "P08",
+      "title": "RippleCOT: Amplifying Ripple Effect via Chain-of-Thought In-Context Learning",
+      "authors": ["Zihao Zhao", "Yuchen Yang", "Yijiang Li", "Yinzhi Cao"],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "ICL编辑 + Chain-of-Thought分解多跳逻辑",
+      "key_result": "在MQuAKE-cf上准确率提升7.8%-87.1%",
+      "relevance": "涟漪传播方法：通过思维链引导涟漪效应的正确传播",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.03122",
+      "themes": ["涟漪效应与编辑局部性"]
+    },
+    {
+      "id": "P09",
+      "title": "Knowledge Neurons in Pretrained Transformers",
+      "authors": ["Damai Dai", "Li Dong", "et al."],
+      "year": 2022,
+      "venue": "ACL",
+      "method": "梯度归因识别FFN中的知识神经元",
+      "key_result": "发现FFN中存在表达事实知识的特定神经元，激活与事实表达正相关",
+      "relevance": "定位基础：知识神经元概念的奠基工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2104.08696",
+      "themes": ["定位-编辑范式", "知识电路与机理可解释性"]
+    },
+    {
+      "id": "P10",
+      "title": "Knowledge Circuits in Pretrained Transformers",
+      "authors": ["Yunzhi Yao", "Ningyu Zhang", "et al."],
+      "year": 2024,
+      "venue": "NeurIPS",
+      "method": "构建知识表达的完整计算电路（信息头+关系头+MLP）",
+      "key_result": "揭示attention heads与MLP协作编码知识的机制；独立运行知识电路即可召回大部分相关知识",
+      "relevance": "电路级定位：为定义影响边界提供结构化基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2405.17969",
+      "themes": ["知识电路与机理可解释性"]
+    },
+    {
+      "id": "P11",
+      "title": "Neuron-Level Knowledge Attribution in Large Language Models",
+      "authors": ["Zeping Yu", "Sophia Ananiadou"],
+      "year": 2023,
+      "venue": "arXiv",
+      "method": "静态神经元归因 + query/value神经元区分",
+      "key_result": "在三种指标上优于七种其他归因方法",
+      "relevance": "细粒度定位：区分query神经元和value神经元对理解编辑传播至关重要",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2312.12141",
+      "themes": ["知识电路与机理可解释性"]
+    },
+    {
+      "id": "P12",
+      "title": "Mechanistic Unlearning: Robust Knowledge Unlearning and Editing via Mechanistic Localization",
+      "authors": ["Phillip Li", "et al."],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "机理定位（logistic regression probes / path patching）+ 局部微调",
+      "key_result": "比基线方法更彻底地破坏潜在知识表示，抵抗重新学习攻击",
+      "relevance": "定位-编辑鲁棒性：证明机理级定位带来更鲁棒的编辑效果",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.12949",
+      "themes": ["知识电路与机理可解释性"]
+    },
+    {
+      "id": "P13",
+      "title": "The Mirage of Model Editing: Revisiting Evaluation in the Wild",
+      "authors": ["Wanli Yang", "Fei Sun", "Rui Tang", "et al."],
+      "year": 2025,
+      "venue": "ACL",
+      "method": "QAEdit基准 + WILD任务无关评估框架",
+      "key_result": "实际编辑性能(38.5%)远低于论文报告值(96.8%)；1000次顺序编辑即导致彻底失败",
+      "relevance": "评估革新：揭示了当前编辑方法在真实场景下的严重不足",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.11177",
+      "themes": ["涟漪效应与编辑局部性", "评估与基准"]
+    },
+    {
+      "id": "P14",
+      "title": "Are We Evaluating the Edit Locality of LLM Model Editing Properly?",
+      "authors": ["Anonymous"],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "无ground-truth的特异性度量",
+      "key_result": "发现现有局部性评估指标灵敏度不足，无法真正反映编辑的副作用",
+      "relevance": "局部性评估：直接质疑现有方法衡量影响边界的能力",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.17343",
+      "themes": ["涟漪效应与编辑局部性", "评估与基准"]
+    },
+    {
+      "id": "P15",
+      "title": "Model Editing at Scale leads to Gradual and Catastrophic Forgetting",
+      "authors": ["Akshat Gupta", "et al."],
+      "year": 2024,
+      "venue": "ACL Findings",
+      "method": "大规模顺序编辑分析",
+      "key_result": "揭示渐进遗忘→灾难性遗忘的两阶段模式；ROME/MEMIT的编辑非如先前认为的那样局部化",
+      "relevance": "可扩展性瓶颈：证明编辑的不当局部性控制导致累积退化",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2401.07453",
+      "themes": ["可扩展顺序编辑"]
+    },
+    {
+      "id": "P16",
+      "title": "Beyond the Covariance Trap: Unlocking Generalization in Same-Subject Knowledge Editing (RoSE)",
+      "authors": ["Qizhou Chen", "et al."],
+      "year": 2026,
+      "venue": "arXiv",
+      "method": "各向同性几何对齐(Isotropic Geometric Alignment)替代协方差矩阵",
+      "key_result": "解决同主语编辑的泛化崩溃问题；增强Paraphrase准确率同时保持Locality",
+      "relevance": "编辑几何分析：揭示ROME中协方差矩阵是泛化崩溃的根源",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.15518",
+      "themes": ["可扩展顺序编辑"]
+    },
+    {
+      "id": "P17",
+      "title": "MEMOIR: Lifelong Model Editing with Minimal Overwrite and Informed Retention",
+      "authors": ["EPFL researchers"],
+      "year": 2025,
+      "venue": "NeurIPS",
+      "method": "残差记忆模块 + 样本依赖稀疏掩码",
+      "key_result": "在LLaMA-3/Mistral/GPT-J上优于ROME/WISE/GRACE，最小化编辑间干扰",
+      "relevance": "终身编辑：通过稀疏激活实现编辑间的隔离，隐含了影响边界的思想",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.07899",
+      "themes": ["可扩展顺序编辑"]
+    },
+    {
+      "id": "P18",
+      "title": "Energy-Regularized Sequential Model Editing on Hyperspheres (SPHERE)",
+      "authors": ["Qingyuan Liu", "et al."],
+      "year": 2026,
+      "venue": "ICLR",
+      "method": "超球面能量(HE)正则化 + 稀疏投影(SPHERE)",
+      "key_result": "编辑能力平均提升16.41%；HE波动与编辑失败高度相关",
+      "relevance": "几何稳定性：揭示参数空间几何结构与编辑质量的关系",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.01172",
+      "themes": ["可扩展顺序编辑"]
+    },
+    {
+      "id": "P19",
+      "title": "Fine-tuning Done Right in Model Editing (LocFT-BF)",
+      "authors": ["Wanli Yang", "et al."],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "广度优先流水线 + 小批量梯度聚合 + 调参位置选择",
+      "key_result": "首次支持100K编辑和72B参数模型",
+      "relevance": "可扩展编辑：回归微调范式的成功表明专用编辑算法可能过度设计",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.22072",
+      "themes": ["可扩展顺序编辑"]
+    },
+    {
+      "id": "P20",
+      "title": "Knowledge Editing for LLM with Knowledge Neuronal Ensemble (KNE)",
+      "authors": ["Shuai Li", "et al."],
+      "year": 2024,
+      "venue": "AAAI",
+      "method": "神经元集合 + 梯度归因评分的精确定位",
+      "key_result": "通过神经元集合缓解参数修改耦合",
+      "relevance": "精确定位：从单一知识神经元扩展到神经元集合，更符合分布式表示",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.20637",
+      "themes": ["定位-编辑范式", "知识电路与机理可解释性"]
+    },
+    {
+      "id": "P21",
+      "title": "Correcting LLM Behavior via Influence Function (LANCET)",
+      "authors": ["Anonymous"],
+      "year": 2025,
+      "venue": "AAAI",
+      "method": "LinFAC影响函数加速 + 影响驱动Bregman优化(IBO)",
+      "key_result": "有效矫正LLM不当行为且保持模型效用；优于所有基线的OOD泛化",
+      "relevance": "影响函数应用：首次将影响函数用于LLM行为矫正，是影响边界编辑的潜在技术基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.16451",
+      "themes": ["影响函数与数据归因"]
+    },
+    {
+      "id": "P22",
+      "title": "ACE: Attribution-Controlled Knowledge Editing for Multi-hop Factual Recall",
+      "authors": ["Jiahao Yang", "et al."],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "神经元归因 + query-value通路编辑",
+      "key_result": "解决多跳推理中编辑失败问题；发现隐式主语的query-value链式激活机制",
+      "relevance": "多跳编辑传播：揭示编辑沿推理链传播的机制，直接关联影响边界",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.07896",
+      "themes": ["知识电路与机理可解释性", "涟漪效应与编辑局部性"]
+    },
+    {
+      "id": "P23",
+      "title": "NeuralDB: Scaling Knowledge Editing to 100K Facts with Neural KV Database",
+      "authors": ["Weizhi Fei", "et al."],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "非线性门控KV数据库 + 条件激活",
+      "key_result": "扩展到100K事实编辑（比先前工作多50倍）",
+      "relevance": "大规模编辑：门控机制仅在涉及编辑事实时激活，隐含了影响边界的思想",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.18028",
+      "themes": ["可扩展顺序编辑"]
+    },
+    {
+      "id": "P24",
+      "title": "UnKE: Unstructured Knowledge Editing in Large Language Models",
+      "authors": ["Anonymous"],
+      "year": 2025,
+      "venue": "ICLR",
+      "method": "非结构化文本编辑方法",
+      "key_result": "超越三元组的复杂知识编辑",
+      "relevance": "编辑场景扩展：非结构化知识的影响边界更加模糊和复杂",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2405.15349",
+      "themes": ["评估与基准"]
+    },
+    {
+      "id": "P25",
+      "title": "UniEdit: A Unified Knowledge Editing Benchmark",
+      "authors": ["Qizhou Chen", "et al."],
+      "year": 2025,
+      "venue": "arXiv",
+      "method": "25领域开放域知识 + 邻域多跳链采样(NMCS)",
+      "key_result": "基于知识图谱的全面涟漪效应评估",
+      "relevance": "评估基准：NMCS采样方法本质上在构建编辑的影响邻域",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.12345",
+      "themes": ["评估与基准"]
+    },
+    {
+      "id": "P26",
+      "title": "Efficiently Quantifying and Mitigating Ripple Effects in Model Editing",
+      "authors": ["Anonymous"],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "涟漪效应的高效量化与缓解",
+      "key_result": "提出高效的涟漪效应度量方法",
+      "relevance": "涟漪效应量化：量化方法可作为影响边界估计的基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2403.07825",
+      "themes": ["涟漪效应与编辑局部性"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "定位-编辑范式（Locate-and-Edit Paradigm）",
+      "papers": ["P01", "P02", "P03", "P04", "P09", "P20"],
+      "status": "active",
+      "dominant_approach": "因果追踪定位关键FFN层 + 参数直接修改",
+      "summary": "该领域的基础范式。ROME通过因果追踪发现中间层FFN承载事实关联并通过秩一更新编辑。MEMIT扩展到跨层分布式编辑。知识神经元假说（P09）虽受质疑但仍是主流。KNE（P20）扩展到神经元集合以缓解定位过度简化。"
+    },
+    {
+      "name": "知识电路与机理可解释性（Knowledge Circuits & Mechanistic Interpretability）",
+      "papers": ["P10", "P11", "P12", "P22", "P20"],
+      "status": "active",
+      "dominant_approach": "电路发现 + 归因分析 + 因果干预",
+      "summary": "将机理可解释性工具引入知识编辑。Knowledge Circuits（P10）构建完整计算图，ACE（P22）发现多跳推理中query-value神经元的链式激活机制。Mechanistic Unlearning（P12）证明机理级定位带来更鲁棒编辑。趋势从单神经元向电路级定位演进。"
+    },
+    {
+      "name": "涟漪效应与编辑局部性（Ripple Effects & Edit Locality）",
+      "papers": ["P07", "P08", "P13", "P14", "P22", "P25", "P26"],
+      "status": "active",
+      "dominant_approach": "事后评估 + 基准构建",
+      "summary": "核心挑战：编辑的局部性与充分传播之间的根本张力。RippleEdits（P07）首次系统化涟漪效应。The Mirage（P13）揭示真实场景下性能严重下降。涟漪效应目前仅能事后度量，缺乏事前预测机制。"
+    },
+    {
+      "name": "可扩展顺序编辑（Scalable Sequential Editing）",
+      "papers": ["P15", "P16", "P17", "P18", "P19", "P23"],
+      "status": "active",
+      "dominant_approach": "正则化策略 + 记忆增强 + 几何约束",
+      "summary": "面向持续知识更新的挑战。MEMOIR（P17）通过稀疏激活隔离编辑。SPHERE（P18）发现超球面能量与编辑稳定性的关系。LocFT-BF（P19）回归微调范式支持100K编辑。RoSE（P16）诊断协方差矩阵为泛化崩溃根源。趋势向参数空间几何分析和改进微调方向发展。"
+    },
+    {
+      "name": "影响函数与数据归因（Influence Functions & Data Attribution）",
+      "papers": ["P21"],
+      "status": "active",
+      "dominant_approach": "影响函数近似 + 梯度投影",
+      "summary": "LANCET（P21）首次将影响函数用于LLM行为矫正。但影响函数在LLM上表现不稳定。该领域与知识编辑几乎独立发展，交叉融合是核心机会。"
+    },
+    {
+      "name": "评估与基准（Evaluation & Benchmarks）",
+      "papers": ["P05", "P06", "P13", "P14", "P24", "P25"],
+      "status": "active",
+      "dominant_approach": "新基准 + 新指标 + 无ground-truth评估",
+      "summary": "评估范式正在变革。UniEdit（P25）构建开放域基准，UnKE（P24）扩展到非结构化文本。P13和P14对现有评估的根本性质疑推动了从简单指标向多维度真实场景评估的转变。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "影响函数未被用于预测编辑影响边界：影响函数已用于训练数据归因，但尚未用于预测'编辑事实X后，哪些知识Y会受影响'。这是连接影响函数和知识编辑两个领域的关键空白。",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P21", "P07", "P05"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "知识电路级别的编辑方法缺失：Knowledge Circuits已能构建知识表达的完整计算图，但现有编辑方法仍在单层/单神经元级别操作。基于电路的编辑可以精确定义影响边界。",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P10", "P01", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "缺乏编辑影响传播的理论预测框架：涟漪效应只能事后度量，没有方法能在编辑前预测哪些相关事实会被影响、以何种程度被影响。",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P07", "P08", "P26"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "定位粒度与编辑粒度的不匹配：机理可解释性已能识别电路级别的知识组件，但ROME/MEMIT仍在FFN层级操作，未利用更细粒度的定位信息。",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P10", "P12", "P01", "P02"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "顺序编辑中缺乏自适应局部性控制：不同类型的编辑具有不同的涟漪严重性，但现有方法使用统一的局部性约束，不根据编辑类型自适应调整影响边界。",
+      "type": "untested assumption",
+      "evidence_papers": ["P07", "P15", "P18"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "参数空间几何与知识拓扑的关系未明：SPHERE发现超球面能量与编辑稳定性相关，RoSE发现协方差矩阵导致几何扭曲，但参数空间的几何结构如何映射到知识空间的拓扑结构尚不清楚。",
+      "type": "untested assumption",
+      "evidence_papers": ["P18", "P16", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "多跳推理链中编辑传播的自动化控制缺失：ACE发现query-value神经元的链式激活机制，但如何自动确定编辑应沿推理链传播到哪个深度仍未解决。",
+      "type": "scaling frontier",
+      "evidence_papers": ["P22", "P08", "P07"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "影响函数在参数编辑（而非数据归因）场景下的有效性未验证：影响函数在LLM数据归因上表现不稳定，将其推广到参数编辑场景需要新的理论和实验验证。",
+      "type": "untested assumption",
+      "evidence_papers": ["P21"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

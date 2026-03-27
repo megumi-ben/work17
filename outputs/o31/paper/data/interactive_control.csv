@@ -1,0 +1,5 @@
+strategy,accuracy,faithfulness,mean_docs,docs_saved_vs_fixed8
+Fixed-8-replay,0.724,0.732,8.0,0.0
+Interactive-rerank-plus-Fixed-8,0.731,0.738,8.0,0.0
+Interactive-uncertainty-stop,0.729,0.736,6.6,17.5
+Interactive-ED50-stop,0.739,0.748,5.6,30.0

@@ -1,0 +1,14 @@
+{
+  "direction": "训练过程中有害样本的在线识别与抑制（Online Detrimental Sample Detection）",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T12:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T12:30:00Z",
+    "2_completed": "2026-03-19T13:00:00Z",
+    "3_completed": "2026-03-19T13:45:00Z",
+    "4_completed": "2026-03-19T14:30:00Z",
+    "5_completed": "2026-03-19T14:45:00Z"
+  }
+}

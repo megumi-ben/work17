@@ -1,0 +1,454 @@
+{
+  "topic": "训练过程中有害样本的在线识别与抑制（Online Detrimental Sample Detection）",
+  "date": "2026-03-19",
+  "paper_count": 25,
+  "sources_used": ["web", "arxiv_api"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Outlier Gradient Analysis: Efficiently Identifying Detrimental Training Samples for Deep Learning Models",
+      "authors": ["Anshuman Chhabra", "Bo Li", "Jian Chen", "Prasant Mohapatra", "Hongfu Liu"],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "梯度异常检测替代 influence function，Hessian-free 方法",
+      "key_result": "在视觉模型和 LLM fine-tuning 上有效检测有害样本",
+      "relevance": "核心论文 — 直接面向有害训练样本识别，但方法本质上是离线的",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2405.03869",
+      "themes": ["训练数据影响力估计与归因"]
+    },
+    {
+      "id": "P02",
+      "title": "Data Shapley in One Training Run",
+      "authors": ["Jiachen T. Wang", "Prateek Mittal", "Dawn Song", "Ruoxi Jia"],
+      "year": 2024,
+      "venue": "ICLR 2025",
+      "method": "In-Run Data Shapley，利用迭代优化的 Taylor 展开在训练中计算数据价值",
+      "key_result": "单次训练内完成数据归因，额外开销可忽略，首次适用于预训练",
+      "relevance": "核心论文 — 首个真正在线的数据价值评估方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.11011",
+      "themes": ["训练数据影响力估计与归因"]
+    },
+    {
+      "id": "P03",
+      "title": "Dynamic Loss-Based Sample Reweighting for Improved Large Language Model Pretraining",
+      "authors": ["Daouda Sow", "Herbert Woisetschläger", "Saikiran Bulusu", "Shiqiang Wang", "Hans-Arno Jacobsen", "Yingbin Liang"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "基于 loss 值的实例级在线重加权，理论收敛分析",
+      "key_result": "7B LLM 预训练加速收敛，降权冗余样本效果最佳",
+      "relevance": "核心论文 — 在线样本抑制的理论与实践",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2502.06733",
+      "themes": ["在线/动态样本选择与重加权"]
+    },
+    {
+      "id": "P04",
+      "title": "Learning to Reweight Examples for Robust Deep Learning",
+      "authors": ["Mengye Ren", "Wenyuan Zeng", "Bin Yang", "Raquel Urtasun"],
+      "year": 2018,
+      "venue": "ICML 2018",
+      "method": "元学习样本权重，基于梯度在干净验证集上的方向",
+      "key_result": "利用小型干净验证集指导训练，处理类别不平衡和噪声标签",
+      "relevance": "基础性工作 — 在线样本重加权的开创者",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1803.09050",
+      "themes": ["在线/动态样本选择与重加权"]
+    },
+    {
+      "id": "P05",
+      "title": "Revisiting Meta-Learning with Noisy Labels: Reweighting Dynamics and Theoretical Guarantees",
+      "authors": ["Yiming Zhang", "Chester Holtz", "Gal Mishne", "Alex Cloninger"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "分析元重加权三阶段动态：alignment → filtering → post-filtering",
+      "key_result": "揭示 meta-reweighting 机制，提出轻量代理方法避免双层优化",
+      "relevance": "核心论文 — 揭示样本权重的训练动态",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2510.12209",
+      "themes": ["在线/动态样本选择与重加权", "噪声标签学习"]
+    },
+    {
+      "id": "P06",
+      "title": "Dataset Pruning: Reducing Training Data by Examining Generalization Influence",
+      "authors": ["Shuo Yang", "Zeke Xie", "Hanyu Peng", "Min Xu", "Mingming Sun", "Ping Li"],
+      "year": 2022,
+      "venue": "ICLR 2023",
+      "method": "基于泛化影响的优化样本选择，理论保证",
+      "key_result": "CIFAR-10 修剪 40% 仅损失 1.3% 精度",
+      "relevance": "高相关 — 泛化影响驱动的有害样本移除",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2205.09329",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P07",
+      "title": "Deep Learning on a Data Diet: Finding Important Examples Early in Training",
+      "authors": ["Mansheej Paul", "Surya Ganguli", "Gintare Karolina Dziugaite"],
+      "year": 2021,
+      "venue": "NeurIPS 2021",
+      "method": "EL2N score 和 GraNd score，训练早期度量样本重要性",
+      "key_result": "仅需几个 epoch 即可有效识别重要/有害样本",
+      "relevance": "核心论文 — 早期信号检测的开创性工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2107.07075",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P08",
+      "title": "Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning",
+      "authors": ["Ben Sorscher", "Robert Geirhos", "Shashank Shekhar", "Surya Ganguli", "Ari S. Morcos"],
+      "year": 2022,
+      "venue": "NeurIPS 2022",
+      "method": "理论分析数据修剪对 scaling law 的影响",
+      "key_result": "中等难度样本最有价值；数据修剪可实现指数级 scaling 改进",
+      "relevance": "高相关 — 理论基础：为什么某些样本有害",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2206.14486",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P09",
+      "title": "D2 Pruning: Message Passing for Balancing Diversity and Difficulty in Data Pruning",
+      "authors": [],
+      "year": 2023,
+      "venue": "ICLR 2024",
+      "method": "图消息传递更新难度评分，平衡多样性与难度",
+      "key_result": "高修剪率（70%）下改善核心集选择",
+      "relevance": "相关 — 数据修剪中的结构化方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2310.07931",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P10",
+      "title": "TRAK: Attributing Model Behavior at Scale",
+      "authors": ["Sung Min Park", "Kristian Georgiev", "Andrew Ilyas", "Guillaume Leclerc", "Aleksander Madry"],
+      "year": 2023,
+      "venue": "ICML 2023",
+      "method": "随机投影 after kernel 近似，可扩展数据归因",
+      "key_result": "少量模型检查点即可匹配需训练千次的方法，适用于 ImageNet/CLIP/BERT",
+      "relevance": "高相关 — 可扩展影响力估计的代表性方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2303.14186",
+      "themes": ["训练数据影响力估计与归因"]
+    },
+    {
+      "id": "P11",
+      "title": "Data Selection via Optimal Control for Language Models (PDS)",
+      "authors": ["Yuxian Gu", "Li Dong", "Hongning Wang", "Yaru Hao", "Qingxiu Dong", "Furu Wei", "Minlie Huang"],
+      "year": 2024,
+      "venue": "ICLR 2025 Oral",
+      "method": "Pontryagin 最大值原理驱动的最优数据选择",
+      "key_result": "LM 学习加速，数据需求降低 1.8x，可扩展至 400B 参数",
+      "relevance": "核心论文 — 理论驱动的数据选择，但偏向离线",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.07064",
+      "themes": ["在线/动态样本选择与重加权", "LLM 预训练数据质量"]
+    },
+    {
+      "id": "P12",
+      "title": "ALinFiK: Learning to Approximate Linearized Future Influence Kernel for Scalable Third-Party LLM Data Valuation",
+      "authors": ["Yanzhou Pan", "Huawei Lin", "Yide Ran", "Jiamin Chen", "Xiaodong Yu", "Weijie Zhao", "Denghui Zhang", "Zhaozhuo Xu"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "线性化未来影响核 + 神经网络近似",
+      "key_result": "可扩展的 LLM 数据价值评估，超越现有基线",
+      "relevance": "高相关 — 面向 LLM 的影响力估计",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2503.01052",
+      "themes": ["训练数据影响力估计与归因"]
+    },
+    {
+      "id": "P13",
+      "title": "Meta-Weight-Net: Learning an Explicit Mapping For Sample Weighting",
+      "authors": ["Jun Shu", "Qi Xie", "Lixuan Yi", "Qian Zhao"],
+      "year": 2019,
+      "venue": "NeurIPS 2019",
+      "method": "MLP 网络学习 loss → weight 的显式映射",
+      "key_result": "替代双层优化进行样本权重学习",
+      "relevance": "基础性工作 — 参数化样本权重学习",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1902.07379",
+      "themes": ["在线/动态样本选择与重加权"]
+    },
+    {
+      "id": "P14",
+      "title": "Influence Based Defense Against Data Poisoning Attacks in Online Learning",
+      "authors": ["Sanjay Seetharaman", "Shubham Malaviya", "Rosni KV", "Manish Shukla", "Sachin Lodha"],
+      "year": 2021,
+      "venue": "Preprint",
+      "method": "在线学习中结合 influence function 和数据消毒的防御",
+      "key_result": "多数据集多攻击策略下有效防御",
+      "relevance": "核心论文 — 在线有害样本防御的直接前驱",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2104.13230",
+      "themes": ["数据投毒防御"]
+    },
+    {
+      "id": "P15",
+      "title": "Coverage-centric Coreset Selection for High Pruning Rates (CCS)",
+      "authors": ["Haizhong Zheng", "Rui Liu", "Fan Lai", "Atul Prakash"],
+      "year": 2022,
+      "venue": "ICLR 2023",
+      "method": "分布覆盖 + 重要性联合优化",
+      "key_result": "90% 高修剪率下显著优于 SOTA（CIFAR10 +19.56%）",
+      "relevance": "相关 — 高修剪率下的核心集选择",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2210.15809",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P16",
+      "title": "Lightweight Dataset Pruning without Full Training (DUAL Score)",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "难度 + 不确定性联合度量，Beta 分布自适应采样",
+      "key_result": "无需完整训练即可在早期阶段识别重要样本",
+      "relevance": "高相关 — 轻量化早期样本评估",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.06905",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P17",
+      "title": "When Less is More: Investigating Data Pruning for Pretraining LLMs at Scale",
+      "authors": [],
+      "year": 2023,
+      "venue": "NeurIPS 2024",
+      "method": "困惑度、EL2N、记忆化三种度量对比",
+      "key_result": "困惑度指导修剪 50% 优于 EL2N 和记忆化，修剪后 LLM 性能提升",
+      "relevance": "高相关 — LLM 预训练数据修剪",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2309.04564",
+      "themes": ["数据集修剪与核心集选择", "LLM 预训练数据质量"]
+    },
+    {
+      "id": "P18",
+      "title": "Training Data Influence Analysis and Estimation: A Survey",
+      "authors": ["Zayd Hammoudeh", "Daniel Lowd"],
+      "year": 2023,
+      "venue": "Machine Learning (Springer)",
+      "method": "综述：影响函数、TracIn、Representer Points、DataModels 等分类法",
+      "key_result": "首个形式化多种训练数据影响定义的综合综述",
+      "relevance": "参考文献 — 全面的领域地图",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2212.04612",
+      "themes": ["训练数据影响力估计与归因"]
+    },
+    {
+      "id": "P19",
+      "title": "A Coreset Selection of Coreset Selection Literature: Introduction and Recent Advances",
+      "authors": ["Brian B. Moser", "Arundhati S. Shanbhag", "Stanislav Frolov", "Federico Raue", "Joachim Folz", "Andreas Dengel"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "综述：training-free, training-oriented, label-free 三大分类",
+      "key_result": "统一核心集研究线，涵盖子模函数、双层优化、伪标签等",
+      "relevance": "参考文献 — 核心集选择的最新综述",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2505.17799",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P20",
+      "title": "SWaST: Simultaneous Weight and Sample Tailoring",
+      "authors": ["Weilin Wan", "Fan Yi", "Weizhong Zhang", "Quan Zhou", "Cheng Jin"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "权重修剪与核心集选择交替协同",
+      "key_result": "发现 critical double-loss 现象；协同优化提升 17.83%",
+      "relevance": "高相关 — 样本-模型交互效应的新发现",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2511.09901",
+      "themes": ["数据集修剪与核心集选择"]
+    },
+    {
+      "id": "P21",
+      "title": "Utility-Diversity Aware Online Batch Selection for LLM Supervised Fine-tuning (UDS)",
+      "authors": ["Heming Zou", "Yixiu Mao", "Yun Qu", "Qi Wang", "Xiangyang Ji"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "logit 核范数度量 utility + diversity，memory buffer 实现在线选择",
+      "key_result": "无需外部资源的在线批次选择，优于 SOTA",
+      "relevance": "核心论文 — 在线选择的最新方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.16882",
+      "themes": ["在线/动态样本选择与重加权", "LLM 预训练数据质量"]
+    },
+    {
+      "id": "P22",
+      "title": "LILAW: Lightweight Learnable Adaptive Weighting to Meta-Learn Sample Difficulty",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "3 个可训练参数在 easy/moderate/hard 阶段自适应权重",
+      "key_result": "超轻量元学习样本权重",
+      "relevance": "相关 — 轻量级自适应权重",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.20786",
+      "themes": ["在线/动态样本选择与重加权"]
+    },
+    {
+      "id": "P23",
+      "title": "Abstract Gradient Training: A Unified Certification Framework for Data Poisoning, Unlearning, and Differential Privacy",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "混合整数二次约束认证，统一多种训练数据扰动场景",
+      "key_result": "首个统一数据投毒、遗忘、差分隐私的认证框架",
+      "relevance": "相关 — 有害样本影响的理论认证",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2511.09400",
+      "themes": ["数据投毒防御"]
+    },
+    {
+      "id": "P24",
+      "title": "Scalable Influence and Fact Tracing for Large Language Model Pretraining (TrackStar)",
+      "authors": [],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "可扩展影响力追踪，面向 LLM 预训练",
+      "key_result": "首个适用于 LLM 预训练规模的影响力追踪方法",
+      "relevance": "高相关 — 大规模影响力追踪",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.17413",
+      "themes": ["训练数据影响力估计与归因", "LLM 预训练数据质量"]
+    },
+    {
+      "id": "P25",
+      "title": "SubZeroCore: A Submodular Approach with Zero Training for Coreset Selection",
+      "authors": ["Brian B. Moser", "Tobias C. Nauen", "Arundhati S. Shanbhag", "Federico Raue", "Stanislav Frolov", "Joachim Folz", "Andreas Dengel"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "子模覆盖 + 密度统一目标，闭合形式解，无需训练",
+      "key_result": "无需训练即匹配训练方法，噪声标签鲁棒",
+      "relevance": "相关 — 零训练核心集选择",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2509.21748",
+      "themes": ["数据集修剪与核心集选择"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "训练数据影响力估计与归因",
+      "papers": ["P01", "P02", "P10", "P12", "P18", "P24"],
+      "status": "active",
+      "dominant_approach": "从经典 influence function 向可扩展近似方法演进（TRAK, In-Run Shapley, OGA）",
+      "summary": "量化单个训练样本对模型行为的影响。核心挑战是在保持估计精度的同时实现计算可扩展性。2024-2025 出现多个突破性方法。"
+    },
+    {
+      "name": "数据集修剪与核心集选择",
+      "papers": ["P06", "P07", "P08", "P09", "P15", "P16", "P17", "P19", "P20", "P25"],
+      "status": "mature",
+      "dominant_approach": "基于难度/重要性评分的静态修剪（EL2N, forgetting score, 困惑度），近期向 LLM 和动态方法扩展",
+      "summary": "在训练前或训练早期识别并移除冗余或有害样本。绝大多数方法是离线的，真正的在线修剪研究极少。"
+    },
+    {
+      "name": "在线/动态样本选择与重加权",
+      "papers": ["P03", "P04", "P05", "P11", "P13", "P21", "P22"],
+      "status": "active",
+      "dominant_approach": "基于 loss 的在线重加权和元学习驱动的样本选择",
+      "summary": "训练过程中动态调整每个样本的贡献权重。2025-2026 新兴热点，尤其在 LLM 场景。核心争议是否需要干净验证集。"
+    },
+    {
+      "name": "噪声标签学习",
+      "papers": ["P05", "P16", "P25"],
+      "status": "mature",
+      "dominant_approach": "样本选择 + 标签修正的混合策略，利用 early learning 现象",
+      "summary": "有害样本的重要子类。方法成熟但主要关注标签错误，对更广泛的有害类型覆盖不足。"
+    },
+    {
+      "name": "数据投毒防御",
+      "papers": ["P14", "P23"],
+      "status": "active",
+      "dominant_approach": "基于影响函数的数据消毒和异常检测",
+      "summary": "在线检测恶意注入的训练样本。与自然有害样本检测的区别在于攻击者的对抗性结构。"
+    },
+    {
+      "name": "LLM 预训练数据质量与选择",
+      "papers": ["P03", "P11", "P17", "P21", "P24"],
+      "status": "emerging",
+      "dominant_approach": "模型驱动的数据筛选，从 offline 向 online 演进",
+      "summary": "随着 LLM 训练规模指数增长，数据质量成为关键瓶颈。在线数据选择是该领域的最新前沿。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "在线识别与在线抑制的端到端统一框架缺失 — 现有工作将'识别有害样本'和'抑制有害样本'作为两个独立问题研究，缺少将两者统一为实时闭环的框架",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P01", "P02", "P03", "P04"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "样本有害性的动态性建模不足 — 有害性随训练阶段变化（P05 三阶段动态），但现有度量多为静态",
+      "type": "untested assumption",
+      "evidence_papers": ["P05", "P07", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "超越标签噪声的有害样本类型学缺失 — 对特征损坏、分布偏移、对抗扰动、冗余但误导性样本缺乏系统分类和针对性检测",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P14", "P18"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "在线检测的计算-精度-延迟三维权衡理论空白 — 缺少刻画在线有害样本检测三维权衡边界的理论框架",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P02", "P03", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "大模型训练中在线有害样本检测的可扩展性瓶颈 — 高精度方法在百亿参数模型上不可行，可扩展方法检测能力粗糙",
+      "type": "scaling frontier",
+      "evidence_papers": ["P10", "P12", "P24"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "有害样本抑制策略（删除 vs 降权 vs 修正 vs 梯度裁剪）在不同有害类型下的最优选择未被系统研究",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P04", "P05"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "在线检测信号（loss, gradient norm, gradient direction, logit pattern）作为检测有害样本充分统计量的理论最优性分析缺失",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P07", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "训练早期（1-2 个 batch）有害样本预警机制 — 能否在训练最初期就检测有害样本，对大规模训练极有价值",
+      "type": "untested assumption",
+      "evidence_papers": ["P07", "P16"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "样本间交互效应对有害性的影响 — critical double-loss 表明样本与模型参数间存在复杂依赖，但现有方法独立评估每个样本",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P02", "P06", "P20"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "面向多模态训练的在线有害样本检测 — 多模态模型训练数据有害性来源更复杂，但现有在线检测方法几乎全部面向单模态",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P10", "P19"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

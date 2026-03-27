@@ -1,0 +1,14 @@
+{
+  "direction": "检索-推理干扰效应：RAG 在多跳推理中何时帮助、何时伤害 -- venue: ICML",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-18T19:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-18T19:25:00Z",
+    "2_completed": "2026-03-18T19:50:00Z",
+    "3_completed": "2026-03-18T20:30:00Z",
+    "4_completed": "2026-03-18T21:15:00Z",
+    "5_completed": "2026-03-18T21:30:00Z"
+  }
+}

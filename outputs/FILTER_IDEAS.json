@@ -1,0 +1,125 @@
+{
+  "constraints": {
+    "resource": "CPU-only 优先；允许短时间小显存 GPU；避免大规模 API 调用",
+    "forbidden": "不训练或微调大模型；不做长推理；不做重工程系统",
+    "style": "AI 大方向，理论密集，容易堆公式，可做轻模块/A+B/概念迁移",
+    "timeline": "几小时出首版结果；一天内完成实验；三天内完成实验与论文初稿",
+    "venue": "NeurIPS",
+    "mode_note": "按用户要求未调用 MCP；方向发现和 crystallization 由单模型完成，并用网页核验活跃度"
+  },
+  "venue": "NeurIPS",
+  "date": "2026-03-20",
+  "crystallized_ideas": [
+    {
+      "rank": 1,
+      "title": "Provable De-Splitting of Sparse Autoencoder Features under Heteroskedastic Magnitudes",
+      "direction": "稀疏特征几何 / SAE 可识别性 / feature splitting 理论",
+      "thesis": "将 feature splitting/absorption 形式化为异方差幅值与层级共现结构下的可识别性问题，引入轻量幅值校准 penalty 或 bias adaptation 模块，证明何时可恢复 monosemantic features，何时标准 SAE 必然 merge/split。",
+      "main_theorem_shape": "在 mutual incoherence、稀疏度、最小幅值、幅值比和样本数满足条件时，幅值校准 SAE 以高概率恢复全部 monosemantic 原子；当幅值比超过阈值且使用统一惩罚时，标准 SAE 必然偏向 absorption/splitting；存在 split rate 的 phase transition。",
+      "math_tools": [
+        "sparse coding",
+        "dictionary learning",
+        "identifiability",
+        "mutual coherence",
+        "KKT analysis",
+        "support recovery",
+        "phase transition analysis"
+      ],
+      "min_experiments": [
+        "synthetic sparse generative model 上的 split/absorb 相图",
+        "tiny transformer 激活上的 feature recovery 对比",
+        "L1 SAE / TopK SAE / orthogonal penalty 与新方法的 ablation"
+      ],
+      "timeline_weeks": 1,
+      "timeline_days": 3,
+      "risk_profile": {
+        "technical": "完全一般非线性 SAE 难直接证明，需要先在线性化或近似激活模型下完成",
+        "novelty": "与 provable feature recovery、hierarchical SAE 相邻，需要把差异钉死在异方差幅值和层级共现上",
+        "reviewer": "如果只有 synthetic 会被质疑不够 AI，需要补 tiny transformer 激活验证"
+      },
+      "scores": {
+        "constraint_fit": 9,
+        "theory_density": 10,
+        "closure_speed": 9,
+        "novelty": 8,
+        "venue_fit": 8,
+        "composite": 8.8
+      },
+      "pipeline_prompt": "研究主题：Provable De-Splitting of Sparse Autoencoder Features under Heteroskedastic Magnitudes。围绕 SAE 的 feature splitting/absorption、异方差幅值、层级共现结构、轻量幅值校准 penalty 或 bias-adaptation 模块完成 novelty gate、变体生成、筛选与 refine；重点区分 reconstruction/scaling 工作与 recoverability/identifiability 工作；优先考虑线性化 SAE vs TopK/ReLU、penalty 校准 vs bias adaptation、exact vs approximate recovery、standard SAE lower bound、pure synthetic vs tiny transformer activation；要求理论密、CPU-only 或短时间小 GPU、三天内闭环。",
+      "reading_list": [
+        "Towards Principled Evaluations of Sparse Autoencoders for Interpretability and Control",
+        "Scaling Sparse Feature Circuits For Studying In-Context Learning",
+        "Taming Polysemanticity in LLMs: Provable Feature Recovery via Sparse Autoencoders",
+        "OrtSAE: Orthogonal Sparse Autoencoders Uncover Atomic Features",
+        "From Atoms to Trees: Building a Structured Feature Forest with Hierarchical Sparse Autoencoders"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Conformal Early Exit under Distribution Shift for Frozen Transformers",
+      "direction": "风险可控的自适应深度 / early exit for frozen transformers",
+      "thesis": "在冻结 transformer 上加若干轻量 exit heads 或 confidence probes，用在线 conformal/selective calibration 学到最浅安全退出层，在分布偏移下控制早退风险并最小化平均推理深度。",
+      "main_theorem_shape": "对每个 exit 层进行 split conformal 或 online conformal 校准后，选择性错误率在有限样本下不超过 alpha_l+epsilon；在嵌套退出条件下最早满足阈值的层达到最小期望深度；固定阈值策略在子群偏移下存在失控下界。",
+      "math_tools": [
+        "selective prediction",
+        "conformal risk control",
+        "dynamic conformal",
+        "martingale calibration",
+        "optimal stopping",
+        "nested decision rules"
+      ],
+      "min_experiments": [
+        "冻结小 transformer 上的 early exit 分类实验",
+        "toy sequence/formal language 任务上的深度分配实验",
+        "轻度 distribution shift 下的静态阈值与在线校准对比"
+      ],
+      "timeline_weeks": 1,
+      "timeline_days": 3,
+      "risk_profile": {
+        "technical": "多 exit 层理论若写太满会超时，适合先做 2-exit 或 3-exit 版本",
+        "novelty": "已有 early exit 和 risk control 邻近工作，需要强调 frozen transformer、shift-aware calibration 与 shortest-safe-exit 定理",
+        "reviewer": "若只做 vision backbone 会削弱 AI 主线叙事，至少应补一个 transformer 序列任务"
+      },
+      "scores": {
+        "constraint_fit": 9,
+        "theory_density": 9,
+        "closure_speed": 8,
+        "novelty": 8,
+        "venue_fit": 9,
+        "composite": 8.6
+      },
+      "pipeline_prompt": "研究主题：Conformal Early Exit under Distribution Shift for Frozen Transformers。围绕 冻结 transformer + 轻量 exit heads / confidence probes + conformal/selective calibration + distribution shift 下的 earliest safe exit 完成 novelty gate、变体生成、筛选与 refine；重点区分经验阈值 early exit 与有风险控制的版本；优先考虑 2-exit/3-exit/L-exit、静态阈值 vs online calibration、IID vs subpopulation shift、classification backbone vs tiny transformer sequence task、shortest-safe-exit optimality 与 lower bound；要求偏理论、实验极轻量、CPU 或短时间小 GPU、三天内闭环。",
+      "reading_list": [
+        "Do Language Models Use Their Depth Efficiently?",
+        "A Little Depth Goes a Long Way: the Expressive Power of Log-Depth Transformers",
+        "ADEPT: Adaptive Dynamic Early-Exit Process for Transformers",
+        "LYNX: Learning Dynamic Exits for Confidence-Controlled Reasoning",
+        "CAP: A General Algorithm for Online Selective Conformal Prediction with FCR Control"
+      ]
+    }
+  ],
+  "eliminated_directions": [
+    {
+      "name": "纯 conformal / calibration / abstention 理论",
+      "reason": "极省资源但单独拿出来时 AI 主线味道不够强，更适合作为 hot direction 的理论引擎。"
+    },
+    {
+      "name": "递归/循环深度扩展或 retrofitted recurrence",
+      "reason": "热点很强，但通常需要更多训练或更重实验，不符合三天闭环与不做长推理的限制。"
+    }
+  ],
+  "eliminated_topics": [
+    {
+      "title": "Hierarchical Sparse Dictionaries for Circuit Faithfulness in Tiny Transformers",
+      "reason": "与 hierarchical SAE 邻近工作太近，差异化成本高。"
+    },
+    {
+      "title": "Budgeted One-Step TTT for Tabular Foundation Models under Label Shift",
+      "reason": "与 2025 的 TTT/TabPFN 邻域较近，容易被理解为小修小补。"
+    },
+    {
+      "title": "Token-Level Early Exit for Long-Generation LLMs with Risk Control",
+      "reason": "与用户明确排除的长推理冲突。"
+    }
+  ]
+}

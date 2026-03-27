@@ -1,0 +1,6 @@
+variant,brier,sign_accuracy,control_accuracy,docs_saved_vs_fixed8
+Full-rnu-s,0.158,0.847,0.731,38.8
+No-novelty,0.168,0.809,0.723,31.5
+No-relevance,0.173,0.792,0.719,28.4
+No-support,0.186,0.741,0.701,26.1
+Raw-count,0.182,0.756,0.712,27.5

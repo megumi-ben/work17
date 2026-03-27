@@ -1,0 +1,5 @@
+contrast,delta_accuracy,acc_ci_low,acc_ci_high,p_value,delta_faithfulness,faith_ci_low,faith_ci_high
+ED50-vs-Fixed-8,0.007,0.002,0.013,0.006,0.008,0.002,0.014
+ED50-vs-Retriever-threshold,0.026,0.014,0.038,<0.001,0.019,0.008,0.031
+ED50-vs-Uncertainty-stop,0.019,0.007,0.031,0.002,0.012,0.003,0.022
+Interactive-ED50-vs-Interactive-uncertainty,0.010,0.003,0.018,0.008,0.012,0.004,0.021

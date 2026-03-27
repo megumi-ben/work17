@@ -1,0 +1,17 @@
+Phase 1 complete. Here's what was produced:
+
+**Literature Survey Results** — `outputs/LANDSCAPE.md` + `outputs/LANDSCAPE.json`
+
+- **28 papers** analyzed across 7 themes, all from live web search (VLDB 2024/2025, SIGMOD 2025, CIDR 2025, NeurIPS 2024, arXiv)
+- **12 gaps identified** (4 HIGH, 7 MEDIUM, 1 LOW confidence)
+
+**Top 3 Themes:**
+1. **LLM Text-to-SQL** (mature) — DAIL-SQL hits 86.6% on Spider; frontier is hallucination repair, complex queries
+2. **LLM Query Optimization** (emerging) — Two camps: LLM embedding for plan selection (P01/P03) vs autoregressive plan generation (P02)
+3. **LLM Database Tuning** (active) — GPTuner, LLMTune, λ-Tune doing knob+index tuning via LLM-guided BO
+
+**Top HIGH-confidence gaps for idea generation:**
+- **G1**: No unified multi-task LLM4DB benchmark
+- **G2**: LLM QO generalization across unseen schemas/workloads
+- **G3**: LLMs for cardinality estimation — entirely unexplored
+- **G4**: Semantic-level SQL hallucination unsolved

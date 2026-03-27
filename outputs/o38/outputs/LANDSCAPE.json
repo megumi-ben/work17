@@ -1,0 +1,434 @@
+{
+  "topic": "Final-Layer-Only Test-Time Calibration",
+  "date": "2026-03-20",
+  "paper_count": 24,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": ["Chuan Guo", "Geoff Pleiss", "Yu Sun", "Kilian Q. Weinberger"],
+      "year": 2017,
+      "venue": "ICML",
+      "method": "Temperature Scaling：单参数 z/T 后验校准",
+      "key_result": "单参数 TS 即可显著降低现代神经网络的 ECE",
+      "relevance": "奠基性工作，TS 是所有后续方法的基线",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1706.04599",
+      "themes": ["Temperature Scaling 方法族"]
+    },
+    {
+      "id": "P02",
+      "title": "Robust Calibration with Multi-domain Temperature Scaling",
+      "authors": ["Yaodong Yu", "Stephen Bates", "Yi Ma", "Michael I. Jordan"],
+      "year": 2022,
+      "venue": "NeurIPS",
+      "method": "多域温度标度，利用域异质性学习鲁棒温度",
+      "key_result": "理论证明多域校准可降低 OOD 域风险上界",
+      "relevance": "直接相关：多域 TS 理论框架，有 OOD bound",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2206.02757",
+      "themes": ["Temperature Scaling 方法族", "域偏移下的 Post-hoc 校准"]
+    },
+    {
+      "id": "P03",
+      "title": "Parameterized Temperature Scaling (PTS)",
+      "authors": ["Christian Tomani", "Daniel Cremers", "Florian Buettner"],
+      "year": 2021,
+      "venue": "preprint",
+      "method": "用神经网络参数化预测级温度 T(x)",
+      "key_result": "在保持精度前提下一致性优于标准 TS",
+      "relevance": "高度相关：实例级温度预测的先驱",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2102.12182",
+      "themes": ["Temperature Scaling 方法族"]
+    },
+    {
+      "id": "P04",
+      "title": "Post-hoc Uncertainty Calibration for Domain Drift Scenarios",
+      "authors": ["Christian Tomani", "Sebastian Gruber", "Muhammed Ebrar Erdem", "Daniel Cremers", "Florian Buettner"],
+      "year": 2021,
+      "venue": "preprint",
+      "method": "验证集扰动注入 + post-hoc 校准",
+      "key_result": "标准 post-hoc 方法在域偏移下严重过自信",
+      "relevance": "直接相关：揭示域偏移下校准退化问题",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2012.10988",
+      "themes": ["域偏移下的 Post-hoc 校准"]
+    },
+    {
+      "id": "P05",
+      "title": "Consistency-Guided Temperature Scaling (CTS)",
+      "authors": ["Liang et al."],
+      "year": 2024,
+      "venue": "AAAI",
+      "method": "风格/内容一致性引导温度标度",
+      "key_result": "无需目标域数据，仅用源域即可改善 OOD 校准",
+      "relevance": "高度相关：无标注 OOD 校准方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.15019",
+      "themes": ["Temperature Scaling 方法族", "域偏移下的 Post-hoc 校准"]
+    },
+    {
+      "id": "P06",
+      "title": "Unsupervised Temperature Scaling (UTS)",
+      "authors": ["(OpenReview authors)"],
+      "year": 2019,
+      "venue": "workshop",
+      "method": "加权 NLL 无监督损失，利用测试样本校准",
+      "key_result": "无需标注即可在测试分布上校准温度",
+      "relevance": "核心相关：无标注测试时校准的先驱",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=Hyg5TRNtDH",
+      "themes": ["Temperature Scaling 方法族", "域偏移下的 Post-hoc 校准"]
+    },
+    {
+      "id": "P07",
+      "title": "Variational Bayesian Last Layers (VBLL)",
+      "authors": ["James Harrison", "John Willes", "Jasper Snoek"],
+      "year": 2024,
+      "venue": "ICLR",
+      "method": "确定性变分公式训练贝叶斯最后层",
+      "key_result": "无采样单次前向传播，改善校准与 OOD 检测",
+      "relevance": "核心相关：轻量最后一层不确定性估计",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2404.11599",
+      "themes": ["贝叶斯最后一层方法"]
+    },
+    {
+      "id": "P08",
+      "title": "Last Layer Empirical Bayes (LLEB)",
+      "authors": ["Villecroze et al."],
+      "year": 2025,
+      "venue": "ICLR workshop",
+      "method": "Normalizing flow 作为最后层先验，最大化 ELBO",
+      "key_result": "在 BNN 和集成之间插值，ECE 有竞争力",
+      "relevance": "高度相关：最后一层贝叶斯方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.15888",
+      "themes": ["贝叶斯最后一层方法"]
+    },
+    {
+      "id": "P09",
+      "title": "GETS: Ensemble Temperature Scaling for Calibration in Graph Neural Networks",
+      "authors": ["Dingyi Zhuang et al."],
+      "year": 2025,
+      "venue": "ICLR (Spotlight)",
+      "method": "Graph MoE 架构做节点级温度选择",
+      "key_result": "ECE 降低 ≥25%（10 个 GNN 基准）",
+      "relevance": "中等相关：MoE 思路可迁移但限于图场景",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.09570",
+      "themes": ["Temperature Scaling 方法族"]
+    },
+    {
+      "id": "P10",
+      "title": "Post-hoc Calibration of Neural Networks by g-Layers",
+      "authors": ["Amir Rahimi", "Thomas Mensink", "Kartik Gupta", "Thalaiyasingam Ajanthan", "Cristian Sminchisescu", "Richard Hartley"],
+      "year": 2020,
+      "venue": "preprint",
+      "method": "在基础网络 f 上添加 g 层，优化 g 参数最小化 NLL",
+      "key_result": "理论证明 post-hoc 添加层可恢复校准：g∘f 是校准的",
+      "relevance": "核心相关：最后层 post-hoc 校准的理论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2006.12807",
+      "themes": ["校准理论基础", "贝叶斯最后一层方法"]
+    },
+    {
+      "id": "P11",
+      "title": "DATS: Distance-Aware Temperature Scaling",
+      "authors": ["(arXiv authors)"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "基于样本到类中心距离的自适应温度",
+      "key_result": "Class-incremental learning 场景校准改善",
+      "relevance": "中等相关：距离感知温度自适应思路",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.21161",
+      "themes": ["Temperature Scaling 方法族"]
+    },
+    {
+      "id": "P12",
+      "title": "Improving Calibration by Relating Focal Loss, Temperature Scaling, and Properness",
+      "authors": ["(ECAI 2024 authors)"],
+      "year": 2024,
+      "venue": "ECAI",
+      "method": "Focal loss → 温度变换 → proper loss 分解",
+      "key_result": "揭示 focal calibration map ≈ TS，提出 focal TS",
+      "relevance": "高度相关：校准理论基础，统一理论",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.11598",
+      "themes": ["校准理论基础", "Temperature Scaling 方法族"]
+    },
+    {
+      "id": "P13",
+      "title": "Probability Bounding: Post-Hoc Calibration via Box-Constrained Softmax",
+      "authors": ["Kyohei Atarashi", "Satoshi Oyama", "Hiromi Arai", "Hisashi Kashima"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "BCSoftmax 限制概率上下界",
+      "key_result": "O(K log K) 算法，理论保证，一致降低 ECE",
+      "relevance": "中等相关：softmax 层新 post-hoc 方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.10572",
+      "themes": ["校准理论基础"]
+    },
+    {
+      "id": "P14",
+      "title": "A Comprehensive Survey on Test-Time Adaptation under Distribution Shifts",
+      "authors": ["Jian Liang", "Ran He", "Tieniu Tan"],
+      "year": 2023,
+      "venue": "IJCV",
+      "method": "综述 400+ TTA 方法，分五类",
+      "key_result": "TTA 分类法：模型/推理/归一化/样本/提示调整",
+      "relevance": "参考文献：TTA 全景图",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2303.15361",
+      "themes": ["测试时自适应"]
+    },
+    {
+      "id": "P15",
+      "title": "In-Place Test-Time Training",
+      "authors": ["(ICLR 2026 authors)"],
+      "year": 2026,
+      "venue": "ICLR",
+      "method": "MLP 最后投影矩阵作为快权重，推理时原地更新",
+      "key_result": "Drop-in 设计无需架构修改，恒定推理延迟",
+      "relevance": "高度相关：最后层测试时训练的最新工作",
+      "source": "web",
+      "url": "https://openreview.net/pdf?id=dTWfCLSoyl",
+      "themes": ["测试时自适应"]
+    },
+    {
+      "id": "P16",
+      "title": "Efficient Test-Time Scaling via Self-Calibration",
+      "authors": ["(arXiv 2025 authors)"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "Self-Consistency 蒸馏到模型自身",
+      "key_result": "单次前向即可估计置信度，无需多次采样",
+      "relevance": "中等相关：自校准效率方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.00031",
+      "themes": ["测试时自适应"]
+    },
+    {
+      "id": "P17",
+      "title": "Uncertainty-Calibrated Test-Time Model Adaptation (EATA-C)",
+      "authors": ["(arXiv 2024 authors)"],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "仅更新 BN 仿射参数 + min-max 熵正则器",
+      "key_result": "抗遗忘同时校准，样本级数据不确定性",
+      "relevance": "高度相关：TTA + 校准联合优化",
+      "source": "web",
+      "url": "https://arxiv.org/pdf/2403.11491",
+      "themes": ["测试时自适应", "域偏移下的 Post-hoc 校准"]
+    },
+    {
+      "id": "P18",
+      "title": "PETSA: Parameter-Efficient Test-Time Adaptation",
+      "authors": ["Heitor R. Medeiros", "Hossein Sharifi-Noghabi", "Gabriel L. Oliveira", "Saghar Irandoust"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "低秩适配器 + 动态门控适配输入/输出",
+      "key_result": "更少参数达到更好适配",
+      "relevance": "中等相关：参数高效 TTA 思路",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.23424",
+      "themes": ["测试时自适应"]
+    },
+    {
+      "id": "P19",
+      "title": "Coverage Guarantees for Pseudo-Calibrated Conformal Prediction under Distribution Shift",
+      "authors": ["(arXiv 2026 authors)"],
+      "year": 2026,
+      "venue": "preprint",
+      "method": "Wasserstein 度量偏移 + 膨胀 conformal 阈值",
+      "key_result": "保证偏移下目标覆盖率下界",
+      "relevance": "中等相关：conformal 校准理论与偏移保证",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.14913",
+      "themes": ["域偏移下的 Post-hoc 校准", "校准理论基础"]
+    },
+    {
+      "id": "P20",
+      "title": "Understanding Linear Probing then Fine-tuning",
+      "authors": ["(NeurIPS 2024 authors)"],
+      "year": 2024,
+      "venue": "NeurIPS",
+      "method": "LP→FT 范式理论分析",
+      "key_result": "LP 阶段线性头范数增大→校准退化，TS 可修正",
+      "relevance": "高度相关：最后层训练与校准的关系",
+      "source": "web",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/fcc22e5b7d5d2155d994da22d045f0a6-Paper-Conference.pdf",
+      "themes": ["贝叶斯最后一层方法", "校准理论基础"]
+    },
+    {
+      "id": "P21",
+      "title": "Calibration in Deep Learning: A Survey of the State-of-the-Art",
+      "authors": ["Cheng Wang"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "综述校准方法全景",
+      "key_result": "全面覆盖 post-hoc、train-time、evaluation 方法",
+      "relevance": "参考文献：校准方法全景图",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2308.01222",
+      "themes": ["校准理论基础"]
+    },
+    {
+      "id": "P22",
+      "title": "Meta-Cal: Well-controlled Post-hoc Calibration by Ranking",
+      "authors": ["Xingchen Ma", "Matthew B. Blaschko"],
+      "year": 2021,
+      "venue": "preprint",
+      "method": "基准校准器 + 排序模型组合",
+      "key_result": "高概率校准约束理论保证",
+      "relevance": "高度相关：有理论保证的 post-hoc 方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2105.04290",
+      "themes": ["校准理论基础"]
+    },
+    {
+      "id": "P23",
+      "title": "Scaling of Class-wise Training Losses for Post-hoc Calibration",
+      "authors": ["Seungjin Jung", "Seungmo Seo", "Yonghyun Jeong", "Jongwon Choi"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "类级 scaling factor 同步训练损失",
+      "key_result": "保持精度同时改善校准，对不平衡数据有效",
+      "relevance": "中等相关：类级 post-hoc 校准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2306.10989",
+      "themes": ["Temperature Scaling 方法族"]
+    },
+    {
+      "id": "P24",
+      "title": "Calibrating Language Models with Adaptive Temperature Scaling",
+      "authors": ["(EMNLP 2024 authors)"],
+      "year": 2024,
+      "venue": "EMNLP",
+      "method": "LLM 自适应温度标度",
+      "key_result": "显著优于其他 LLM 校准方法",
+      "relevance": "低相关但可迁移自适应温度思路",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2409.19817",
+      "themes": ["LLM/大模型校准"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "Temperature Scaling 方法族",
+      "papers": ["P01", "P02", "P03", "P05", "P06", "P09", "P11", "P12", "P23", "P24"],
+      "status": "active",
+      "dominant_approach": "从单一全局 T 到实例自适应 T(x)",
+      "summary": "TS 从单参数发展到多域、实例级、距离感知、集成等变体。全局 TS 在分布偏移下退化，推动自适应方法发展。"
+    },
+    {
+      "name": "域偏移下的 Post-hoc 校准",
+      "papers": ["P02", "P04", "P05", "P06", "P17", "P19"],
+      "status": "active",
+      "dominant_approach": "多域学习、数据扰动、无监督损失",
+      "summary": "域偏移下标准 post-hoc 方法严重退化。解法包括多域泛化、验证集扰动、无监督校准。缺乏统一理论框架。"
+    },
+    {
+      "name": "贝叶斯最后一层方法",
+      "papers": ["P07", "P08", "P10", "P20"],
+      "status": "emerging",
+      "dominant_approach": "变分推断 / 经验贝叶斯仅在最后层",
+      "summary": "VBLL 和 LLEB 提供轻量不确定性估计，与标准训练开销相当。尚未被应用于测试时分布偏移场景。"
+    },
+    {
+      "name": "测试时自适应",
+      "papers": ["P14", "P15", "P16", "P17", "P18"],
+      "status": "active",
+      "dominant_approach": "BN 层调整、自训练、参数高效适配",
+      "summary": "TTA 关注准确性而非校准性。EATA-C 是少数联合考虑校准的方法。In-Place TTT 最接近只动最后层的设定。"
+    },
+    {
+      "name": "校准理论基础",
+      "papers": ["P10", "P12", "P13", "P19", "P21", "P22"],
+      "status": "active",
+      "dominant_approach": "Proper scoring rules、概率约束、理论保证",
+      "summary": "g-Layers 理论、focal-TS 统一、box-constrained softmax、conformal 保证等构成理论基础。缺乏在线学习理论与校准的结合。"
+    },
+    {
+      "name": "LLM/大模型校准",
+      "papers": ["P16", "P20", "P24"],
+      "status": "emerging",
+      "dominant_approach": "自适应温度、自校准",
+      "summary": "新兴方向，思路可迁移但计算假设不同。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "不存在'只动最后一层'的测试时校准统一框架：TTA 方法关注全模型或 BN 层，post-hoc 方法假设有验证集或多域数据，二者从未在仅最后层+无标注测试数据设定下被整合",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P06", "P14", "P17"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "温度标度的在线/流式更新缺乏理论收敛保证：UTS 提供了无监督损失但无 regret bound 或收敛速率分析；Multi-domain TS 有 OOD bound 但假设离线设置",
+      "type": "untested assumption",
+      "evidence_papers": ["P02", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "贝叶斯最后一层方法（VBLL, LLEB）从未被连接到测试时分布偏移校准场景：仅在训练时 in-distribution 评估，忽略了在线后验更新的自然适配场景",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P07", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "校准问题从未被形式化为在线凸优化/regret minimization 问题：尽管校准目标可自然表述为在线损失，但目前无此方向的工作",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P02", "P12", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "缺乏专门针对最后一层校准的分布偏移基准：现有 TTA 基准评估全模型适应的准确性而非校准性",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P04", "P14"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "Conformal prediction 的覆盖保证与温度标度的概率校准从未被统一：两者都追求概率可靠但从不同角度",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P01", "P13", "P19"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "实例自适应温度 T(x) 与贝叶斯后验温度 p(T|x) 的关系从未被形式化：PTS 用神经网络参数化 T(x)，VBLL 对最后层做贝叶斯推断，二者数学上可统一",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P03", "P07"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "In-Place TTT 只更新最后层但目标是准确性而非校准：将其快权重更新机制重新设计为校准目标可产生测试时校准训练",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "Focal-TS 分解揭示的训练损失→温度变换联系未被扩展到测试时：可设计测试时 focal calibration map",
+      "type": "scaling frontier",
+      "evidence_papers": ["P12"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

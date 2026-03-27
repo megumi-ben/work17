@@ -1,0 +1,66 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{lewis2020retrieval,asai2024selfrag}
+\citation{yang2018hotpotqa,trivedi2022musique}
+\citation{liu2024lost}
+\citation{lewis2020retrieval,asai2024selfrag}
+\citation{liu2024lost}
+\citation{yang2018hotpotqa,trivedi2022musique}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Framework overview. The paper separates evidence availability from context perturbation by comparing three conditions: NoRAG, Gold-only, and Gold-plus-distractors. The scientific target is the perturbation effect induced by extra context; the deployment target is the resulting net gain over NoRAG.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:framework}{{1}{2}{Framework overview. The paper separates evidence availability from context perturbation by comparing three conditions: NoRAG, Gold-only, and Gold-plus-distractors. The scientific target is the perturbation effect induced by extra context; the deployment target is the resulting net gain over NoRAG}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Setting and Controlled Interference Design}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Questions, reasoning types, and control variables}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Three-arm potential outcomes}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{prop:decomposition}{{3.1}{3}{Additive decomposition}{proposition.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Controlled context construction}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Task-Conditioned Interference Modeling}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Probability-scale estimands and a latent representation}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{prop:probscale}{{4.1}{4}{Probability-scale boundary formulation}{proposition.4.1}{}}
+\newlabel{ass:shared_link}{{4.1}{5}{Monotone common-index representation}{assumption.4.1}{}}
+\newlabel{def:phi}{{4.1}{5}{Context perturbation function}{definition.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Why the coordinates are $(V,D,O)$}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Question-level estimation and cell-level summaries}{6}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Theory and Analysis}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Dual boundary representation}{6}{subsection.5.1}\protected@file@percent }
+\newlabel{thm:dual_boundary}{{5.1}{6}{Dual boundary representation}{theorem.5.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Two boundaries induced by the same perturbation function. The interference boundary is the zero level set of $\phi $; the deployment boundary is shifted by the evidence-availability gap between Gold-only and NoRAG. The geometric shift is what makes a clean three-arm formulation necessary.}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:theory_boundaries}{{2}{7}{Two boundaries induced by the same perturbation function. The interference boundary is the zero level set of $\phi $; the deployment boundary is shifted by the evidence-availability gap between Gold-only and NoRAG. The geometric shift is what makes a clean three-arm formulation necessary}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Local geometry of the interference law}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{ass:smooth}{{5.1}{7}{Smooth low-dimensional structure}{assumption.5.1}{}}
+\newlabel{prop:quadratic}{{5.1}{7}{Local quadratic boundary geometry}{proposition.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Misspecification and omitted-axis sensitivity}{8}{subsection.5.3}\protected@file@percent }
+\newlabel{prop:omitted}{{5.2}{8}{Boundary stability under omitted axes}{proposition.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Reasoning-type-conditioned boundary shifts}{8}{subsection.5.4}\protected@file@percent }
+\newlabel{ass:type_sensitive}{{5.2}{8}{Type-sensitive perturbation}{assumption.5.2}{}}
+\newlabel{prop:type_shift}{{5.3}{9}{Type-conditioned boundary separation}{proposition.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Prediction uncertainty near the deployment boundary}{9}{subsection.5.5}\protected@file@percent }
+\newlabel{prop:boundary_hardness}{{5.4}{9}{Boundary hardness}{proposition.5.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}From deployment gain to a risk-aware gate}{9}{subsection.5.6}\protected@file@percent }
+\citation{yang2018hotpotqa,trivedi2022musique}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Experimental protocol. Each question is evaluated under NoRAG, Gold-only, and Gold-plus-distractors conditions. Distractors are sampled to span the controlled $(V,D,O)$ domain, and cell-level outcomes are used to estimate the perturbation effect $h$ before reconstructing deployment gain $g$.}}{10}{figure.3}\protected@file@percent }
+\newlabel{fig:protocol}{{3}{10}{Experimental protocol. Each question is evaluated under NoRAG, Gold-only, and Gold-plus-distractors conditions. Distractors are sampled to span the controlled $(V,D,O)$ domain, and cell-level outcomes are used to estimate the perturbation effect $h$ before reconstructing deployment gain $g$}{figure.3}{}}
+\newlabel{cor:gate}{{5.1}{10}{Risk-aware gate}{corollary.5.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Experimental Protocol}{10}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Main predictive results for the perturbation model. All values are evaluated on held-out cells; uncertainty in the text is quantified from question-clustered bootstrap intervals.}}{11}{table.1}\protected@file@percent }
+\newlabel{tab:main_results}{{1}{11}{Main predictive results for the perturbation model. All values are evaluated on held-out cells; uncertainty in the text is quantified from question-clustered bootstrap intervals}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Deployment comparison for the lightweight risk-aware gate against strong practical alternatives. Relative gain is reported against the NoRAG baseline.}}{11}{table.2}\protected@file@percent }
+\newlabel{tab:gate_results}{{2}{11}{Deployment comparison for the lightweight risk-aware gate against strong practical alternatives. Relative gain is reported against the NoRAG baseline}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Results and Discussion}{11}{section.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Main empirical results. Panel A shows observed versus predicted perturbation effects on held-out HotpotQA cells. Panel B compares sign accuracy across ablations. Panel C visualizes reasoning-type-conditioned boundary slices. Panel D evaluates ecological validity by plotting observed perturbation against predicted-risk deciles on naturalistic retriever-native prompts.}}{12}{figure.4}\protected@file@percent }
+\newlabel{fig:results_main}{{4}{12}{Main empirical results. Panel A shows observed versus predicted perturbation effects on held-out HotpotQA cells. Panel B compares sign accuracy across ablations. Panel C visualizes reasoning-type-conditioned boundary slices. Panel D evaluates ecological validity by plotting observed perturbation against predicted-risk deciles on naturalistic retriever-native prompts}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Deployment-oriented evaluation. Left: final QA performance across practical retrieval policies. Right: calibration of predicted negative-gain risk, which is used by the risk-aware gate.}}{13}{figure.5}\protected@file@percent }
+\newlabel{fig:gate_results}{{5}{13}{Deployment-oriented evaluation. Left: final QA performance across practical retrieval policies. Right: calibration of predicted negative-gain risk, which is used by the risk-aware gate}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{13}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Proof Sketches}{13}{appendix.A}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{asai2024selfrag}{{1}{2024}{{Asai et~al.}}{{Asai, Wu, Wang, Sil, and Hajishirzi}}}
+\bibcite{lewis2020retrieval}{{2}{2020}{{Lewis et~al.}}{{Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela}}}
+\bibcite{liu2024lost}{{3}{2024}{{Liu et~al.}}{{Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and Liang}}}
+\bibcite{trivedi2022musique}{{4}{2022}{{Trivedi et~al.}}{{Trivedi, Balasubramanian, Khot, and Sabharwal}}}
+\bibcite{yang2018hotpotqa}{{5}{2018}{{Yang et~al.}}{{Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and Manning}}}
+\gdef \@abspage@last{14}

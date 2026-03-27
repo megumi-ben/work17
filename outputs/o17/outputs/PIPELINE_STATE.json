@@ -1,0 +1,14 @@
+{
+  "direction": "推理深度与事实准确度的拮抗关系：多步推理中的幻觉级联放大效应",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T08:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T08:25:00Z",
+    "2_completed": "2026-03-19T08:50:00Z",
+    "3_completed": "2026-03-19T09:20:00Z",
+    "4_completed": "2026-03-19T10:10:00Z",
+    "5_completed": "2026-03-19T10:25:00Z"
+  }
+}

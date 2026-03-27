@@ -1,0 +1,454 @@
+{
+  "topic": "面向分布漂移的可校准 Test-Time Adaptation：校准驱动的 Test-Time Adaptation（Calibration-aware TTA under Shift）",
+  "date": "2026-03-19",
+  "paper_count": 25,
+  "sources_used": ["arXiv API", "web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "TENT: Fully Test-Time Adaptation by Entropy Minimization",
+      "authors": ["Dequan Wang", "Evan Shelhamer", "Shaoteng Liu", "Bruno Olshausen", "Trevor Darrell"],
+      "year": 2021,
+      "venue": "ICLR 2021",
+      "method": "测试时熵最小化，更新 BN 仿射参数",
+      "key_result": "ImageNet-C SOTA",
+      "relevance": "TTA 核心基线方法，熵最小化范式的开创者",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2006.10726",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P02",
+      "title": "EATA: Efficient Test-Time Model Adaptation without Forgetting",
+      "authors": ["Shuaicheng Niu", "Jiaxiang Wu", "Yifan Zhang"],
+      "year": 2022,
+      "venue": "ICML 2022",
+      "method": "主动样本选择 + Fisher 正则化防遗忘",
+      "key_result": "降低计算成本，缓解灾难性遗忘",
+      "relevance": "EATA-C 的前身，高效 TTA 基线",
+      "source": "web",
+      "url": "https://proceedings.mlr.press/v162/niu22a.html",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P03",
+      "title": "EATA-C: Uncertainty-Calibrated Test-Time Model Adaptation without Forgetting",
+      "authors": ["Mingzhe Tan"],
+      "year": 2025,
+      "venue": "IEEE TPAMI 2025",
+      "method": "模型不确定性(子网络分歧) + 数据不确定性(min-max 熵) 解耦校准",
+      "key_result": "所有 15 种 corruption 上超越 EATA，校准性显著提升",
+      "relevance": "直接相关：最系统的校准感知 TTA 方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2403.11491",
+      "themes": ["校准感知 TTA", "熵最小化 TTA"]
+    },
+    {
+      "id": "P04",
+      "title": "SAR: Towards Stable Test-Time Adaptation in Dynamic Wild World",
+      "authors": ["Shuaicheng Niu", "Jiaxiang Wu", "Yifan Zhang"],
+      "year": 2023,
+      "venue": "ICLR 2023 (Oral)",
+      "method": "Sharpness-aware 可靠熵最小化，过滤梯度噪声样本",
+      "key_result": "在混合漂移、小 batch、标签不平衡下稳定适应",
+      "relevance": "高度相关：解决 TTA 稳定性，与校准密切相关",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2302.12400",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P05",
+      "title": "On Pitfalls of Test-Time Adaptation",
+      "authors": ["Hao Zhao", "Yuejiang Liu", "Alexandre Alahi", "Tao Lin"],
+      "year": 2023,
+      "venue": "ICML 2023",
+      "method": "系统性 benchmark (TTAB)，揭示 TTA 三大陷阱",
+      "key_result": "模型选择极难；无方法能处理所有分布漂移",
+      "relevance": "高度相关：揭示 TTA 的根本问题，为校准研究提供动机",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2306.03536",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P06",
+      "title": "CETA: Towards Test Time Adaptation via Calibrated Entropy Minimization",
+      "authors": ["Hao Yang", "Min Wang", "Jinshen Jiang", "Yun Zhou"],
+      "year": 2024,
+      "venue": "KDD 2024",
+      "method": "校准的熵损失：同时考虑最大 logit 和次大 logit 的差距",
+      "key_result": "在过度自信和欠自信之间取得平衡",
+      "relevance": "直接相关：首个以校准为核心目标的 TTA 熵损失",
+      "source": "web",
+      "url": "https://dl.acm.org/doi/10.1145/3637528.3671672",
+      "themes": ["校准感知 TTA", "熵最小化 TTA"]
+    },
+    {
+      "id": "P07",
+      "title": "C-TPT: Calibrated Test-Time Prompt Tuning for VLMs via Text Feature Dispersion",
+      "authors": ["Hee Suk Yoon", "Eunseop Yoon", "Joshua Tian Jin Tee", "Mark Hasegawa-Johnson", "Yingzhen Li", "Chang D. Yoo"],
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "method": "利用 CLIP 文本特征分散度 (ATFD) 优化提示词校准",
+      "key_result": "无需标签数据即可提升 VLM 校准",
+      "relevance": "直接相关：VLM 中的校准感知 TTA",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2403.14119",
+      "themes": ["校准感知 TTA"]
+    },
+    {
+      "id": "P08",
+      "title": "α-BN / Core: Test-time Batch Statistics Calibration for Covariate Shift",
+      "authors": ["Ke Zhou"],
+      "year": 2022,
+      "venue": "NeurIPS 2022",
+      "method": "混合源域和目标域 BN 统计量的 α-BN 公式 + Core 在线优化",
+      "key_result": "GTA5→Cityscapes 提升 28.4%→43.9%",
+      "relevance": "高度相关：BN 统计量校准的奠基工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2110.04065",
+      "themes": ["BN 统计量校准"]
+    },
+    {
+      "id": "P09",
+      "title": "TTN: A Domain-Shift Aware Batch Normalization in TTA",
+      "authors": ["Hyesu Lim"],
+      "year": 2023,
+      "venue": "ICLR 2023",
+      "method": "逐层自适应插值 CBN/TBN 统计量",
+      "key_result": "在不同漂移强度下自适应",
+      "relevance": "相关：逐层 BN 校准策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2302.05155",
+      "themes": ["BN 统计量校准"]
+    },
+    {
+      "id": "P10",
+      "title": "CoTTA: Continual Test-Time Domain Adaptation",
+      "authors": ["Qin Wang"],
+      "year": 2022,
+      "venue": "CVPR 2022",
+      "method": "权重平均 + 增强平均伪标签 + 随机恢复",
+      "key_result": "处理持续变化的目标域",
+      "relevance": "相关：持续 TTA 基线",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2203.13591",
+      "themes": ["持续/非平稳 TTA"]
+    },
+    {
+      "id": "P11",
+      "title": "RoTTA: Robust Test-Time Adaptation in Dynamic Scenarios",
+      "authors": ["Longhui Yuan", "Binhui Xie"],
+      "year": 2023,
+      "venue": "CVPR 2023",
+      "method": "类别平衡记忆库 + 时效性 + 鲁棒损失",
+      "key_result": "动态场景下的鲁棒适应",
+      "relevance": "相关：持续 TTA 中的鲁棒性",
+      "source": "web",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Yuan_Robust_Test-Time_Adaptation_in_Dynamic_Scenarios_CVPR_2023_paper.pdf",
+      "themes": ["持续/非平稳 TTA"]
+    },
+    {
+      "id": "P12",
+      "title": "Test-time Adaptation in Non-stationary Environments",
+      "authors": [],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "method": "非平稳环境下的 TTA 理论与方法",
+      "key_result": "分析自训练在非平稳流中的退化",
+      "relevance": "高度相关：非平稳 TTA 的理论基础",
+      "source": "web",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/abe31a12e83111fdf2cfd54deed5a2ce-Paper-Conference.pdf",
+      "themes": ["持续/非平稳 TTA"]
+    },
+    {
+      "id": "P13",
+      "title": "A Comprehensive Survey on TTA under Distribution Shifts",
+      "authors": ["Jian Liang", "Ran He", "Tieniu Tan"],
+      "year": 2024,
+      "venue": "IJCV 2024",
+      "method": "系统综述：按测试数据形式分类 TTA",
+      "key_result": "涵盖 batch/online/domain 三类 TTA",
+      "relevance": "综述参考",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2303.15361",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P14",
+      "title": "Beyond Model Adaptation at Test Time: A Survey",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "更广泛视角的 TTA 综述",
+      "key_result": "涵盖数据适应、模型适应、推理策略",
+      "relevance": "综述参考",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2411.03687",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P15",
+      "title": "MemBN: Robust TTA via Batch Norm with Statistics Memory",
+      "authors": [],
+      "year": 2024,
+      "venue": "ECCV 2024",
+      "method": "存储多组 BN 统计量，推理时检索最匹配的",
+      "key_result": "解决单 batch 统计不可靠问题",
+      "relevance": "相关：BN 统计量的鲁棒估计",
+      "source": "web",
+      "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04143.pdf",
+      "themes": ["BN 统计量校准"]
+    },
+    {
+      "id": "P16",
+      "title": "InTEnt: Integrated Entropy Weighting for Single Image TTA",
+      "authors": ["Haoyu Dong", "Nicholas Konz", "Hanxue Gu", "Maciej A. Mazurowski"],
+      "year": 2024,
+      "venue": "arXiv 2024",
+      "method": "在训练和测试 BN 统计量之间集成，按熵加权",
+      "key_result": "单图像医学分割 TTA 提升 2.9% Dice",
+      "relevance": "相关：熵引导的 BN 统计量选择",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2402.09604",
+      "themes": ["BN 统计量校准"]
+    },
+    {
+      "id": "P17",
+      "title": "AdapTable: TTA for Tabular Data via Shift-Aware Uncertainty Calibrator",
+      "authors": ["Changhun Kim", "Taewon Kim", "Seungyeon Woo", "June Yong Yang", "Eunho Yang"],
+      "year": 2024,
+      "venue": "arXiv 2024",
+      "method": "不确定性校准器 + 标签分布处理器的两阶段 TTA",
+      "key_result": "表格数据 HELOC 提升 16%",
+      "relevance": "直接相关：校准驱动的 TTA，虽在表格域",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2407.10784",
+      "themes": ["校准感知 TTA"]
+    },
+    {
+      "id": "P18",
+      "title": "Test-time Adaptation with Calibration for Medical Image Classification under Label Distribution Shift",
+      "authors": ["Wenao Ma", "Cheng Chen", "Shuang Zheng", "Jing Qin", "Huimao Zhang", "Qi Dou"],
+      "year": 2022,
+      "venue": "MICCAI 2022",
+      "method": "分布校准学习多代表性分类器 + 一致性驱动 TTA",
+      "key_result": "应对标签分布漂移的首个校准 TTA 方法",
+      "relevance": "直接相关：标签漂移下的校准 TTA",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2207.00769",
+      "themes": ["校准感知 TTA"]
+    },
+    {
+      "id": "P19",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": ["Chuan Guo", "Geoff Pleiss", "Yu Sun", "Kilian Q. Weinberger"],
+      "year": 2017,
+      "venue": "ICML 2017",
+      "method": "Temperature Scaling 后处理校准",
+      "key_result": "简单有效的校准基线",
+      "relevance": "基础参考：校准领域的奠基工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/1706.04599",
+      "themes": ["后处理校准"]
+    },
+    {
+      "id": "P20",
+      "title": "GETS: Ensemble Temperature Scaling for GNNs",
+      "authors": ["Dingyi Zhuang"],
+      "year": 2025,
+      "venue": "ICLR 2025 (Spotlight)",
+      "method": "节点级 MoE 温度缩放",
+      "key_result": "ECE 降低 ≥25%",
+      "relevance": "校准方法参考：实例级自适应校准",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.09570",
+      "themes": ["后处理校准"]
+    },
+    {
+      "id": "P21",
+      "title": "Calibration Attention: Instance-wise Temperature Scaling for ViT",
+      "authors": [],
+      "year": 2025,
+      "venue": "OpenReview 2025",
+      "method": "从 CLS token 动态预测实例级温度",
+      "key_result": "输入自适应校准",
+      "relevance": "校准方法参考：实例级自适应",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=16dklduerp",
+      "themes": ["后处理校准"]
+    },
+    {
+      "id": "P22",
+      "title": "Protected TTA via Online Entropy Matching: A Betting Approach",
+      "authors": [],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "method": "在线熵匹配提供 TTA 安全保障",
+      "key_result": "理论保证的安全 TTA",
+      "relevance": "高度相关：TTA 的理论安全保障",
+      "source": "web",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/9b35a0a20d617dc68ae98a7a57df2f51-Paper-Conference.pdf",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P23",
+      "title": "Calibrated Diverse Ensemble Entropy Minimization for Robust TTA in Prostate Cancer Detection",
+      "authors": [],
+      "year": 2024,
+      "venue": "MICCAI 2024",
+      "method": "集成多样性 + 校准的熵最小化",
+      "key_result": "医学检测中的鲁棒 TTA",
+      "relevance": "直接相关：集成+校准的 TTA",
+      "source": "web",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-73284-3_36",
+      "themes": ["校准感知 TTA"]
+    },
+    {
+      "id": "P24",
+      "title": "COME: Test-time Adaptation by Conservatively Minimizing Entropy",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv 2024",
+      "method": "保守熵最小化，避免过度适应",
+      "key_result": "更保守的适应策略",
+      "relevance": "相关：保守适应策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.10894",
+      "themes": ["熵最小化 TTA"]
+    },
+    {
+      "id": "P25",
+      "title": "SDA: Diffusion-driven TTA via Synthetic-Domain Alignment",
+      "authors": ["Jiayi Guo", "Junhao Zhao", "Chaoqun Du"],
+      "year": 2024,
+      "venue": "arXiv 2024",
+      "method": "扩散模型生成合成域 + 微调源模型对齐",
+      "key_result": "分类/分割/MLLM 全面超越",
+      "relevance": "新范式参考：输入适应而非模型适应",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2406.04295",
+      "themes": ["新范式 TTA"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "熵最小化 TTA 方法及其稳定性",
+      "papers": ["P01", "P02", "P04", "P05", "P06", "P22", "P24"],
+      "status": "active",
+      "dominant_approach": "基于信息熵最小化的自监督 TTA",
+      "summary": "TENT 开创的熵最小化范式面临过度自信、模型崩溃、灾难性遗忘等问题，后续工作通过梯度过滤、sharpness-aware 优化、保守策略等缓解"
+    },
+    {
+      "name": "BN 统计量校准与适应",
+      "papers": ["P08", "P09", "P15", "P16"],
+      "status": "active",
+      "dominant_approach": "源域/目标域 BN 统计量混合或记忆",
+      "summary": "α-BN 提出统计量线性插值，后续工作向逐层自适应、统计量记忆库方向发展，解决 non-i.i.d. 和小 batch 问题"
+    },
+    {
+      "name": "校准感知的 TTA",
+      "papers": ["P03", "P06", "P07", "P17", "P18", "P23"],
+      "status": "emerging",
+      "dominant_approach": "将校准目标显式纳入 TTA 流程",
+      "summary": "新兴方向，EATA-C 最系统，CETA 首次从校准角度修改熵目标，C-TPT 在 VLM 中引入校准，但缺乏统一理论框架"
+    },
+    {
+      "name": "持续/非平稳环境下的 TTA",
+      "papers": ["P10", "P11", "P12"],
+      "status": "active",
+      "dominant_approach": "记忆机制 + 抗遗忘策略",
+      "summary": "非平稳流中的误差累积是核心挑战，校准在时间域上的维持问题尚未被研究"
+    },
+    {
+      "name": "后处理校准方法",
+      "papers": ["P19", "P20", "P21"],
+      "status": "mature",
+      "dominant_approach": "Temperature Scaling 及其变体",
+      "summary": "从全局温度缩放向实例级自适应方向演进，但需要标注验证集，在纯 TTA 场景下面临根本限制"
+    },
+    {
+      "name": "新范式 TTA",
+      "papers": ["P25"],
+      "status": "emerging",
+      "dominant_approach": "适应输入而非模型权重",
+      "summary": "扩散模型驱动的输入适应范式，对校准的影响未知"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "TTA 中缺乏在线校准质量评估机制：现有方法无法在测试时实时监测校准质量，因为传统 ECE 需要标签",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P06", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "熵最小化与校准的理论矛盾未被形式化：二者存在根本张力但缺乏理论分析",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P03", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "非平稳环境下的校准维持问题未被研究：持续 TTA 方法只关注准确率，未考虑 calibration drift",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P10", "P11", "P12", "P03"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "后处理校准方法未与 TTA 统一：实例级温度缩放需要标注验证集，尚未适配为无监督版本",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P19", "P20", "P21", "P03"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "TTA 中缺乏选择性预测/拒绝预测机制：校准信号表明不可靠时应拒绝预测，但现有框架缺乏此设计",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P04", "P05"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "BN 统计量校准与预测校准的联合优化缺失：两者独立优化但相互影响",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P08", "P09", "P03"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "校准感知 TTA 在大规模视觉基础模型上的验证不足：仅在 ResNet-50/ViT-Base/CLIP 上验证",
+      "type": "scaling frontier",
+      "evidence_papers": ["P03", "P07", "P05"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "标签分布漂移下的 TTA 校准：多数工作关注协变量漂移，标签漂移下校准仅初步探索",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P17", "P18"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "扩散驱动 TTA 等新范式对校准的影响未知：输入适应是否天然保持更好校准",
+      "type": "untested assumption",
+      "evidence_papers": ["P25"],
+      "confidence": "LOW"
+    },
+    {
+      "id": "G10",
+      "description": "校准指标在 TTA 场景下的适用性分析缺失：ECE 在有限样本和分布漂移下统计性质存疑",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P05", "P19"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

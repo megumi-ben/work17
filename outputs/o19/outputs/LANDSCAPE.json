@@ -1,0 +1,368 @@
+{
+  "topic": "面向 Judge Model 偏置的可交换评测协议设计",
+  "date": "2026-03-19",
+  "paper_count": 20,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "CyclicJudge: Mitigating Judge Bias Efficiently in LLM-based Evaluation",
+      "authors": ["Ziyi Zhu", "Olivier Tieleman", "Alexey Bukhtiyarov", "Jinghong Chen"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "Round-robin judge 分配 + 方差分解，将 benchmark 分数方差分解为场景/生成/Judge/残差四个分量",
+      "key_result": "在固定预算下精确消除 Judge 偏置，MT-Bench/MindEval 验证有效",
+      "relevance": "核心竞品：最接近可交换思想的多 Judge 协议",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.01865",
+      "themes": ["去偏方法", "评测协议设计"]
+    },
+    {
+      "id": "P02",
+      "title": "Towards Provably Unbiased LLM Judges via Bias-Bounded Evaluation",
+      "authors": ["Benjamin Feuer", "Lucas Rosenblatt", "Oussama Elachqar"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "Average Bias-Boundedness (A-BB) 框架 + 校准高斯噪声注入",
+      "key_result": "(τ=0.5, δ=0.01) 偏置有界保证，保留 61-99% 排名相关性",
+      "relevance": "核心竞品：首个形式化偏置有界保证框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.05485",
+      "themes": ["去偏方法", "评测协议设计"]
+    },
+    {
+      "id": "P03",
+      "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge (CALM)",
+      "authors": ["Jiayi Ye et al."],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "12 种偏置系统分类 + 攻击-检测量化框架",
+      "key_result": "先进模型仍存在显著特定任务偏置",
+      "relevance": "偏置类型学的基础框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.02736",
+      "themes": ["偏置类型学与量化", "Judge 可靠性元评估"]
+    },
+    {
+      "id": "P04",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "authors": ["Lin Shi", "Chiyu Ma", "Wenhua Liang", "Xingjian Diao", "Weicheng Ma", "Soroush Vosoughi"],
+      "year": 2024,
+      "venue": "AACL-IJCNLP 2025",
+      "method": "3 指标（重复稳定性/位置一致性/偏好公平性）× 15 Judge × 150K 实例",
+      "key_result": "位置偏置非随机，受答案质量差距强烈影响",
+      "relevance": "位置偏置的最大规模系统研究",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.07791",
+      "themes": ["偏置类型学与量化"]
+    },
+    {
+      "id": "P05",
+      "title": "Evaluating Scoring Bias in LLM-as-a-Judge",
+      "authors": ["Qingquan Li", "Shaoyu Dou", "Kailai Shao", "Chao Chen", "Haixiang Hu"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "定义 scoring bias + 3 种新偏置类型（rubric 顺序/score ID/参考答案分数）",
+      "key_result": "最先进 LLM 也存在显著评分偏置",
+      "relevance": "新偏置类型的发现与系统化",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.22316",
+      "themes": ["偏置类型学与量化"]
+    },
+    {
+      "id": "P06",
+      "title": "Analyzing Uncertainty of LLM-as-a-Judge: Interval Evaluations with Conformal Prediction",
+      "authors": ["Huanxin Sheng", "Xinyi Liu", "Hangfeng He", "Jieyu Zhao", "Jian Kang"],
+      "year": 2025,
+      "venue": "EMNLP 2025",
+      "method": "Conformal prediction 构建预测区间 + ordinal boundary 调整",
+      "key_result": "提供有效覆盖保证，midpoint 得分为低偏替代",
+      "relevance": "统计方法可与可交换性检验结合",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.18658",
+      "themes": ["统计框架与不确定性量化"]
+    },
+    {
+      "id": "P07",
+      "title": "Self-Preference Bias in LLM-as-a-Judge",
+      "authors": ["Arjun Panickssery et al."],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "困惑度分析 + 自我偏好量化",
+      "key_result": "自我偏好本质是困惑度偏好，LLM 偏好更熟悉的文本",
+      "relevance": "揭示自我偏好偏置的深层机制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.21819",
+      "themes": ["偏置类型学与量化"]
+    },
+    {
+      "id": "P08",
+      "title": "Play Favorites: A Statistical Method to Measure Self-Bias in LLM-as-a-Judge",
+      "authors": ["Anonymous"],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "method": "回归模型 + 统计假设检验，5000+ prompt-completion 对",
+      "key_result": "GPT-4o/Claude 3.5 存在显著自我偏好和家族偏好",
+      "relevance": "统计检验设计的方法论参考",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.06709",
+      "themes": ["偏置类型学与量化", "统计框架与不确定性量化"]
+    },
+    {
+      "id": "P09",
+      "title": "Any Large Language Model Can Be a Reliable Judge: Debiasing with RBD",
+      "authors": ["Anonymous"],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "外部 Reasoning-based Bias Detector + 迭代自纠正",
+      "key_result": "准确率平均提升 18.5%，一致性提升 10.9%",
+      "relevance": "外部模块去偏方案，计算成本适中",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.17100",
+      "themes": ["去偏方法"]
+    },
+    {
+      "id": "P10",
+      "title": "Making Bias Non-Predictive: Training Robust LLM Judges via Reinforcement Learning",
+      "authors": ["Qian Wang et al."],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "Epistemic Independence Training (EIT) + RL + 平衡冲突数据",
+      "key_result": "Qwen3-4B 超越更大未训练模型的抗偏能力，跨偏置类型迁移",
+      "relevance": "RL-based 去偏，可迁移但需训练",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.01528",
+      "themes": ["去偏方法"]
+    },
+    {
+      "id": "P11",
+      "title": "BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation",
+      "authors": ["Anonymous"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "LLM 驱动的自动偏置发现 + JudgeBench-Pro",
+      "key_result": "强力 LLM 在 JudgeBench-Pro 上错误率超 50%",
+      "relevance": "自动化偏置发现方向",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.09383",
+      "themes": ["偏置类型学与量化", "Judge 可靠性元评估"]
+    },
+    {
+      "id": "P12",
+      "title": "A Survey on LLM-as-a-Judge",
+      "authors": ["Jiawei Gu et al."],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "综合综述：可靠性、偏置、适应性、benchmark 设计",
+      "key_result": "全面梳理 LLM-as-a-Judge 的挑战与方向",
+      "relevance": "参考综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2411.15594",
+      "themes": ["Judge 可靠性元评估"]
+    },
+    {
+      "id": "P13",
+      "title": "Systematic Evaluation of LLM-as-a-Judge in LLM Alignment Tasks",
+      "authors": ["Hui Wei", "Shenghua He", "Tian Xia", "Fei Liu", "Andy Wong", "Jingyang Lin", "Mei Han"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "可解释指标 + 多种 prompt template 影响分析",
+      "key_result": "Prompt template 显著影响 Judge 表现和可靠性",
+      "relevance": "prompt 工程对 Judge 可靠性的影响",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.13006",
+      "themes": ["评测协议设计"]
+    },
+    {
+      "id": "P14",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "authors": ["Lianmin Zheng et al."],
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "method": "MT-Bench 多轮评测 + Chatbot Arena Elo 排名",
+      "key_result": "GPT-4 作为 Judge 与人类一致率超 80%",
+      "relevance": "LLM-as-a-Judge 奠基论文",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "themes": ["评测协议设计"]
+    },
+    {
+      "id": "P15",
+      "title": "Efficient Evaluation of LLM Performance with Statistical Guarantees",
+      "authors": ["Anonymous"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "Factorized Active Querying (FAQ) + Bayesian 因子模型 + 主动学习",
+      "key_result": "5× 有效样本量提升，保持 frequentist 覆盖保证",
+      "relevance": "高效评测设计的统计方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.20251",
+      "themes": ["统计框架与不确定性量化"]
+    },
+    {
+      "id": "P16",
+      "title": "NIST AI 800-3: Expanding the AI Evaluation Toolbox with Statistical Models",
+      "authors": ["NIST"],
+      "year": 2026,
+      "venue": "NIST report",
+      "method": "GLMM vs 无回归方法比较，区分 benchmark/generalized accuracy",
+      "key_result": "GLMM 更高效估计不确定性，22 个前沿 LLM 验证",
+      "relevance": "政府级评测标准参考",
+      "source": "web",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf",
+      "themes": ["统计框架与不确定性量化"]
+    },
+    {
+      "id": "P17",
+      "title": "Fairness or Fluency? An Investigation into Language Bias of Pairwise LLM-as-a-Judge",
+      "authors": ["Xiaolin Zhou et al."],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "同语言/跨语言偏置分析，困惑度相关性检验",
+      "key_result": "欧洲语言显著优于非洲语言，模型偏好英语答案",
+      "relevance": "语言维度的 Judge 偏置",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.13649",
+      "themes": ["偏置类型学与量化"]
+    },
+    {
+      "id": "P18",
+      "title": "Toward Robust LLM-Based Judges: Taxonomic Bias Evaluation and Debiasing Optimization",
+      "authors": ["Anonymous"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "method": "分类学偏置评估 + 去偏优化框架",
+      "key_result": "系统化偏置分类与去偏方法",
+      "relevance": "偏置分类学的最新综合进展",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.08091",
+      "themes": ["去偏方法"]
+    },
+    {
+      "id": "P19",
+      "title": "Can LLM be a Personalized Judge?",
+      "authors": ["Yijiang River Dong", "Tiancheng Hu", "Nigel Collier"],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "method": "Verbal uncertainty estimation + persona-based 判断",
+      "key_result": "高确定性样本一致率超 80%",
+      "relevance": "不确定性估计作为可靠性过滤器",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.11657",
+      "themes": ["Judge 可靠性元评估"]
+    },
+    {
+      "id": "P20",
+      "title": "LLM as Judge Won't Beat Twice the Data",
+      "authors": ["Anonymous"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "LLM Judge 能力极限的理论分析",
+      "key_result": "LLM Judge 无法替代两倍数据量的信号",
+      "relevance": "Judge 能力上限的边界条件",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.13341",
+      "themes": ["Judge 可靠性元评估"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "偏置类型学与量化",
+      "papers": ["P03", "P04", "P05", "P07", "P08", "P11", "P17"],
+      "status": "active",
+      "dominant_approach": "定义偏置类型 → 构造对抗扰动 → 测量判断变化",
+      "summary": "已形成较成熟的偏置分类体系（12+种），但缺少统一的统计检验框架"
+    },
+    {
+      "name": "去偏方法",
+      "papers": ["P01", "P02", "P09", "P10", "P18"],
+      "status": "active",
+      "dominant_approach": "多种范式并行：多 Judge 协议、外部检测器、RL 训练、噪声注入",
+      "summary": "从 ad-hoc prompt 工程走向有理论保证的系统方案，但计算成本普遍偏高"
+    },
+    {
+      "name": "统计框架与不确定性量化",
+      "papers": ["P06", "P15", "P16"],
+      "status": "emerging",
+      "dominant_approach": "将 conformal prediction、Bayesian 推断、GLMM 等引入 LLM 评测",
+      "summary": "新兴方向，统计方法尚未与偏置检测直接结合"
+    },
+    {
+      "name": "评测协议设计",
+      "papers": ["P01", "P02", "P13", "P14", "P20"],
+      "status": "active",
+      "dominant_approach": "pairwise 比较 + Elo 排名 或 pointwise 评分 + rubric",
+      "summary": "缺乏从可交换性角度出发的形式化协议框架"
+    },
+    {
+      "name": "Judge 可靠性元评估",
+      "papers": ["P03", "P11", "P12", "P19", "P20"],
+      "status": "active",
+      "dominant_approach": "人类一致性指标 + benchmark 套件",
+      "summary": "评估方法不断完善，但 Judge 能力存在理论上限"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺少基于可交换性检验的统一偏置检测框架：尚无工作将经典统计学的可交换性/置换检验系统性地应用于 Judge 偏置检测",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P02", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "低成本偏置检测协议缺失：现有去偏方案计算成本高，缺少专为 CPU/低 API 预算设计的轻量级协议",
+      "type": "scaling frontier",
+      "evidence_papers": ["P01", "P09", "P10"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "跨偏置类型统一检测的理论基础薄弱：需逐一检测各类偏置，缺少原理统一的一次检验方法",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P11"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "偏置检测的统计效力分析被忽视：大多研究关注偏置是否存在，较少量化效应量和所需最小样本量",
+      "type": "untested assumption",
+      "evidence_papers": ["P04", "P08", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "Scoring bias 与 pairwise bias 的交互效应未被研究",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P04", "P05"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "可交换评测协议在垂直领域（代码、医疗等）的适用性未验证",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P01", "P02", "P14"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "开源小模型（7B-14B）作为 Judge 的偏置特征系统性研究不足",
+      "type": "scaling frontier",
+      "evidence_papers": ["P10", "P12"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "Judge 偏置随模型版本迭代的纵向追踪缺失",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P12"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

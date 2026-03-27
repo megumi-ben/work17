@@ -1,0 +1,14 @@
+{
+  "direction": "机器遗忘中的\"低成本遗忘质量评估\"：机器遗忘的代理评测与快速诊断（Cheap Diagnostics for Machine Unlearning）",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T15:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T15:15:00Z",
+    "2_completed": "2026-03-19T15:35:00Z",
+    "3_completed": "2026-03-19T16:00:00Z",
+    "4_completed": "2026-03-19T16:45:00Z",
+    "5_completed": "2026-03-19T17:00:00Z"
+  }
+}

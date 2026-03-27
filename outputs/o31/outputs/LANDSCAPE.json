@@ -1,0 +1,433 @@
+{
+  "topic": "上下文—参数知识冲突中的翻转曲线：重复证据剂量与参数锚定强度的受控测量",
+  "date": "2026-03-20",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts",
+      "authors": ["Jian Xie", "Kai Zhang", "Jiangjie Chen", "Renze Lou", "Yu Su"],
+      "year": 2024,
+      "venue": "ICLR 2024 (Spotlight)",
+      "method": "系统框架提取参数记忆、构造 coherent 反事实证据进行受控实验",
+      "key_result": "LLM 对 coherent 反事实证据高度接受，但在证据含部分一致信息时表现确认偏差",
+      "relevance": "核心：首次系统研究冲突行为，但仅使用单一 coherent 证据，未探索剂量效应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2305.13300",
+      "themes": ["冲突行为表征与分类"]
+    },
+    {
+      "id": "P02",
+      "title": "Knowledge Conflicts for LLMs: A Survey",
+      "authors": ["Rongwu Xu et al."],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "综述：系统分类上下文-记忆、上下文间、记忆内三类冲突",
+      "key_result": "提供了知识冲突的全面分类框架",
+      "relevance": "核心：领域全景综述，定义了研究方向",
+      "source": "web",
+      "url": "https://aclanthology.org/2024.emnlp-main.486/",
+      "themes": ["冲突行为表征与分类"]
+    },
+    {
+      "id": "P03",
+      "title": "ConflictBank: A Benchmark for Evaluating the Influence of Knowledge Conflicts in LLM",
+      "authors": ["Zhao Chen et al."],
+      "year": 2024,
+      "venue": "NeurIPS 2024 (D&B Track)",
+      "method": "7.4M claim-evidence pairs, 553K QA pairs 覆盖误信息/时间/语义冲突",
+      "key_result": "12 个 LLM 在不同冲突类型下的行为系统评估",
+      "relevance": "高：最大规模冲突基准，但为二元冲突设定，不含剂量梯度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2408.12076",
+      "themes": ["基准与评估", "冲突行为表征与分类"]
+    },
+    {
+      "id": "P04",
+      "title": "Context-Parametric Inversion: Why Instruction Finetuning May Not Actually Improve Context Reliance",
+      "authors": ["Sachin Goyal", "Christina Baek", "J. Zico Kolter", "Aditi Raghunathan"],
+      "year": 2025,
+      "venue": "ICLR 2025 (Oral)",
+      "method": "训练动态分析：追踪 IFT 过程中 context reliance 的非单调变化",
+      "key_result": "上下文依赖先增后降（context-parametric inversion），原因是训练数据中上下文与参数知识的对齐",
+      "relevance": "核心：揭示训练如何动态改变参数锚定强度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.10796",
+      "themes": ["推理时干预方法", "参数知识强度与实体流行度"]
+    },
+    {
+      "id": "P05",
+      "title": "Taming Knowledge Conflicts in Language Models",
+      "authors": ["Gaotang Li", "Yuzhong Chen", "Hanghang Tong"],
+      "year": 2025,
+      "venue": "ICML 2025 (Spotlight)",
+      "method": "JuICE: test-time 双向转向；发现注意力头 superposition 现象",
+      "key_result": "注意力头同时处理参数和上下文知识而非简单二分；JuICE 在 11 数据集 6 模型架构上 SOTA",
+      "relevance": "核心：机制发现+干预方法，但未研究干预强度与翻转动力学的关系",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.10996",
+      "themes": ["机制可解释性", "推理时干预方法"]
+    },
+    {
+      "id": "P06",
+      "title": "Analysing the Residual Stream of Language Models Under Knowledge Conflicts",
+      "authors": ["Yu Zhao", "Xiaotang Du", "Giwon Hong", "Aryo Pradipta Gema", "Alessio Devoto", "Hongru Wang", "Xuanli He", "Kam-Fai Wong", "Pasquale Minervini"],
+      "year": 2024,
+      "venue": "arXiv (preprint)",
+      "method": "Probing 残差流中间激活以检测知识冲突",
+      "key_result": "冲突在残差流中产生可检测的显著不同模式",
+      "relevance": "高：机制层面的冲突检测，可用于翻转过程的内部观察",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.16090",
+      "themes": ["机制可解释性"]
+    },
+    {
+      "id": "P07",
+      "title": "When Context Leads but Parametric Memory Follows in Large Language Models",
+      "authors": ["Yufei Tao", "Adam Hiatt", "Erik Haake", "Antonie J. Jetter", "Ameeta Agrawal"],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "WikiAtomic 数据集，系统变化上下文大小",
+      "key_result": "一致的 ~70% 上下文 / ~30% 参数知识分配；幻觉随上下文增加而减少",
+      "relevance": "高：知识一致场景下的分配比例，但未研究冲突场景下的翻转",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2409.08435",
+      "themes": ["冲突行为表征与分类"]
+    },
+    {
+      "id": "P08",
+      "title": "Task Matters: Knowledge Requirements Shape LLM Responses to Context-Memory Conflict",
+      "authors": ["Kaiser Sun", "Fan Bai", "Mark Dredze"],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "跨任务类型的冲突诊断框架",
+      "key_result": "性能下降取决于任务类型和冲突可信度；上下文增强策略在不同任务上效果相反",
+      "relevance": "高：任务依赖的冲突效应——翻转曲线可能因任务而异",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.06485",
+      "themes": ["冲突行为表征与分类", "基准与评估"]
+    },
+    {
+      "id": "P09",
+      "title": "Understanding the Interplay between LLMs' Utilisation of Parametric and Contextual Knowledge",
+      "authors": ["Isabelle Augenstein"],
+      "year": 2025,
+      "venue": "ECIR 2025 (Keynote)",
+      "method": "多维度分析：事实动态性、上下文长度、合成 vs 真实数据集",
+      "key_result": "静态事实更易被覆盖；事实动态性是说服力的最强负向指标；合成数据集高估了冲突影响",
+      "relevance": "高：事实动态性作为参数锚定强度的代理变量",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.09654",
+      "themes": ["冲突行为表征与分类", "参数知识强度与实体流行度"]
+    },
+    {
+      "id": "P10",
+      "title": "ContextFocus: Activation Steering for Contextual Faithfulness in Large Language Models",
+      "authors": ["Nikhil Anand", "Shwetha Somasundaram", "Anirudh Phukan", "Apoorv Saxena", "Koyel Mukherjee"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "激活转向：操纵隐藏表示偏向上下文忠实，无需微调",
+      "key_result": "单次前向传播即可提升上下文忠实度，可与提示策略组合",
+      "relevance": "中高：推理时干预方法，但干预强度未与翻转动力学关联",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.04131",
+      "themes": ["推理时干预方法"]
+    },
+    {
+      "id": "P11",
+      "title": "Cutting Off the Head Ends the Conflict: A Mechanism for Interpreting and Mitigating Knowledge Conflicts in Language Models",
+      "authors": ["(ACL Findings authors)"],
+      "year": 2024,
+      "venue": "ACL Findings 2024",
+      "method": "PH3: path patching 识别 memory heads 和 context heads 并选择性裁剪",
+      "key_result": "memory heads vs context heads 对立；裁剪可控制知识来源（内存↑44.0% / 上下文↑38.5%）",
+      "relevance": "核心：首次识别 memory/context heads 二分",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.18154",
+      "themes": ["机制可解释性", "推理时干预方法"]
+    },
+    {
+      "id": "P12",
+      "title": "Diagnosing Retrieval Bias Under Multiple In-Context Knowledge Updates in Large Language Models",
+      "authors": ["Boyu Qiao", "Sean Guo", "Xian Yang", "Kun Li", "Wei Zhou", "Songlin Hu", "Yunya Song"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "DKI 框架：认知心理学 AB-AC 干扰范式；测试多次更新下的检索偏差",
+      "key_result": "更新次数越多偏差越强；最早状态准确率高、最新状态下降；注意力和隐藏状态信号变平",
+      "relevance": "核心：最接近'剂量效应'的研究，但聚焦检索偏差而非翻转概率",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.12271",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P13",
+      "title": "Retrieval-Augmented Generation with Conflicting Evidence",
+      "authors": ["Han Wang", "Archiki Prasad", "Elias Stengel-Eskin", "Mohit Bansal"],
+      "year": 2025,
+      "venue": "COLM 2025",
+      "method": "RAMDocs + MADAM-RAG: 多 agent 辩论处理多文档冲突",
+      "key_result": "baseline 仅 32.6% 准确率；evidence imbalance 加剧时性能下降",
+      "relevance": "中高：多文档冲突的 RAG 方法，但未量化证据数量的翻转效应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.13079",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P14",
+      "title": "Probing Latent Knowledge Conflict for Faithful Retrieval-Augmented Generation",
+      "authors": ["Linfeng Gao", "Baolong Bi", "Zheng Yuan", "Le Wang", "Zerui Chen", "Zhimin Wei", "Shenghua Liu", "Qinggang Zhang", "Jinsong Su"],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "CLEAR: 句子级隐藏状态探测 + 冲突感知微调",
+      "key_result": "知识整合分层进行；冲突在句子级产生可检测的潜在信号",
+      "relevance": "高：隐藏状态中的冲突定位方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.12460",
+      "themes": ["机制可解释性"]
+    },
+    {
+      "id": "P15",
+      "title": "How Knowledge Popularity Influences and Enhances LLM Knowledge Boundary Perception",
+      "authors": ["Shiyu Ni", "Keping Bi", "Jiafeng Guo", "Xueqi Cheng"],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "三维度量化知识流行度：问题实体、答案实体、关系流行度",
+      "key_result": "流行知识→更好QA/更高置信度；关系流行度相关性最强；可用于置信度校准",
+      "relevance": "核心：参数锚定强度的代理指标，但未在冲突场景下测试",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.17537",
+      "themes": ["参数知识强度与实体流行度"]
+    },
+    {
+      "id": "P16",
+      "title": "Where Knowledge Collides: A Mechanistic Study of Intra-Memory Knowledge Conflict in Language Models",
+      "authors": ["Minh Vu Pham", "Hsuvas Borkakoty", "Yufang Hou"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "机制可解释性框架定位预训练中编码的冲突知识",
+      "key_result": "特定内部组件负责编码冲突知识；可在推理时进行因果干预",
+      "relevance": "高：记忆内冲突的机制研究，可为参数锚定强度提供内部度量",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.09445",
+      "themes": ["机制可解释性"]
+    },
+    {
+      "id": "P17",
+      "title": "Resisting Contextual Interference in RAG via Parametric-Knowledge Reinforcement",
+      "authors": ["Chenyu Lin", "Yilin Wen", "Du Su", "Hexiang Tan", "Fei Sun", "Muhan Chen", "Chenfu Bao", "Zhonghou Lyu"],
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "method": "Knowledgeable-R1: RL 框架训练 LLM 平衡参数/上下文知识",
+      "key_result": "反事实场景 +22.89%；adaptive asymmetric advantages transformation",
+      "relevance": "中高：参数知识防御方法，目标与翻转曲线研究互补",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.05154",
+      "themes": ["推理时干预方法"]
+    },
+    {
+      "id": "P18",
+      "title": "Focus Directions Make Your Language Models Pay More Attention to Relevant Contexts",
+      "authors": ["Zhang et al."],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "识别 contextual heads 的 focus directions，控制注意力分配",
+      "key_result": "可缓解长上下文中的注意力分散",
+      "relevance": "中：注意力控制机制，可为翻转过程的注意力动态提供分析工具",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.23306",
+      "themes": ["机制可解释性", "推理时干预方法"]
+    },
+    {
+      "id": "P19",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": ["Nelson Liu et al."],
+      "year": 2024,
+      "venue": "TACL 2024",
+      "method": "系统测试信息在上下文中不同位置的效果",
+      "key_result": "U 型位置偏差：首位和末位效果最好，中间下降 30%+",
+      "relevance": "高：位置偏差基础研究，位置可能调节证据剂量效果",
+      "source": "web",
+      "url": "https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00638/119630",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P20",
+      "title": "Positional Biases Shift as Inputs Approach Context Window Limits",
+      "authors": ["(authors)"],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "分析位置偏差随上下文窗口占用比的变化",
+      "key_result": "<50% 窗口占用时 LiM 效应最强；recency bias 更稳定",
+      "relevance": "中：位置偏差的细化研究",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.07479",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P21",
+      "title": "Lost in the Middle at Birth: An Exact Theory of Transformer Position Bias",
+      "authors": ["(authors)"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "理论分析位置偏差来源：因果 mask → primacy，残差连接 → recency",
+      "key_result": "未训练 Transformer 即展现 U 型梯度拓扑——位置偏差是架构固有属性",
+      "relevance": "中：位置偏差的理论解释",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.10123",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P22",
+      "title": "Can LLMs Reconcile Knowledge Conflicts in Counterfactual Reasoning?",
+      "authors": ["(authors)"],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "测试 LLM 在多跳反事实推理中的知识冲突",
+      "key_result": "LLM 在反事实推理中通常依赖参数知识",
+      "relevance": "中高：反事实推理增加翻转难度",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.15732",
+      "themes": ["冲突行为表征与分类"]
+    },
+    {
+      "id": "P23",
+      "title": "What External Knowledge is Preferred by LLMs? Characterizing and Exploring Chain of Evidence in Imperfect Context",
+      "authors": ["(authors)"],
+      "year": 2024,
+      "venue": "arXiv (preprint)",
+      "method": "分析 LLM 在不完美上下文中的证据偏好",
+      "key_result": "LLM 偏好与参数记忆一致的证据（确认偏差）",
+      "relevance": "中：证据偏好分析",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.12632",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P24",
+      "title": "Context Shapes LLMs Retrieval-Augmented Fact-Checking Effectiveness",
+      "authors": ["(authors)"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "上下文长度和冲突对 fact-checking 的影响",
+      "key_result": "上下文增长时验证准确度下降",
+      "relevance": "中：fact-checking 中的冲突效应",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.14044",
+      "themes": ["多文档冲突与位置效应"]
+    },
+    {
+      "id": "P25",
+      "title": "FaithfulRAG: Fact-Level Conflict Modeling for Context-Faithful RAG",
+      "authors": ["(authors)"],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "事实级冲突建模",
+      "key_result": "RAG 在知识冲突时产生不忠实输出",
+      "relevance": "中：事实级冲突处理",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.08938",
+      "themes": ["基准与评估"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "冲突行为表征与分类",
+      "papers": ["P01", "P02", "P03", "P07", "P08", "P09", "P22", "P23"],
+      "status": "active",
+      "dominant_approach": "构造受控反事实上下文，观察 LLM 在冲突下的行为偏差",
+      "summary": "该主题是知识冲突研究的基础。P01 揭示了 LLM 的双面行为（变色龙/树懒），P02 提供了全面分类，P03 建立了大规模基准。共识：LLM 可被说服但受多种因素调节。缺口：缺少将证据剂量作为连续变量的系统测量。"
+    },
+    {
+      "name": "机制可解释性——注意力头与残差流",
+      "papers": ["P05", "P06", "P11", "P14", "P16", "P18"],
+      "status": "active",
+      "dominant_approach": "通过 path patching、probing、activation analysis 定位知识冲突的内部机制",
+      "summary": "从 memory/context heads 二分（P11）到 superposition 发现（P05），再到残差流 probing（P06）和句子级冲突定位（P14），该方向快速发展。缺口：机制研究均在二元冲突设定下，未研究剂量递增过程中的机制渐变。"
+    },
+    {
+      "name": "推理时干预方法",
+      "papers": ["P04", "P05", "P10", "P11", "P17", "P18"],
+      "status": "active",
+      "dominant_approach": "无需微调，通过激活转向、注意力裁剪或强化学习在推理时控制知识来源选择",
+      "summary": "P04 揭示了 IFT 的 context-parametric inversion；P05(JuICE) 和 P10(ContextFocus) 提供了激活转向方法；P17(Knowledgeable-R1) 用 RL 训练知情选择。争议：信任上下文 vs 信任参数的基本张力。缺口：所有方法都是开关式的，缺乏剂量校准。"
+    },
+    {
+      "name": "多文档冲突与位置效应",
+      "papers": ["P12", "P13", "P19", "P20", "P21", "P23", "P24"],
+      "status": "active",
+      "dominant_approach": "研究 RAG/长上下文场景中多文档冲突信息的处理",
+      "summary": "位置偏差是固有架构属性（P19-P21）。P12 最接近剂量效应研究——多次更新加剧偏差。缺口：位置效应与证据剂量的交叉实验。"
+    },
+    {
+      "name": "参数知识强度与实体流行度",
+      "papers": ["P01", "P04", "P09", "P15"],
+      "status": "emerging",
+      "dominant_approach": "量化知识流行度/频率对 LLM 行为的影响",
+      "summary": "P15 首次系统量化知识流行度。关系流行度相关性最强。P09 发现事实动态性是说服力的最强负向指标。缺口：缺乏统一的参数锚定强度定义，未与翻转阈值关联。"
+    },
+    {
+      "name": "基准与评估",
+      "papers": ["P03", "P08", "P25"],
+      "status": "active",
+      "dominant_approach": "建立标准化基准以评估知识冲突行为",
+      "summary": "ConflictBank 提供最大规模基准。缺口：所有基准为二元设定，缺少剂量梯度基准。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺少剂量-效应曲线的系统测量：现有研究以二元方式处理冲突，没有系统测量不同'剂量'的上下文证据（重复次数、文档数量）下 LLM 翻转答案概率的连续变化曲线",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P07", "P12"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "参数锚定强度缺乏可操作定义和测量：知识流行度/频率被用作代理指标，但没有研究将参数锚定强度作为可度量的连续变量进行受控操纵并与翻转阈值关联",
+      "type": "untested assumption",
+      "evidence_papers": ["P15", "P04", "P09"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "重复证据的边际效果未知：P01 发现 coherent evidence 可说服 LLM，P12 发现多次更新加剧偏差，但没有研究系统测量重复同一反事实证据(1/2/5/10次)的边际说服效果",
+      "type": "scaling frontier",
+      "evidence_papers": ["P01", "P12", "P23"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "证据质量 vs 数量的解耦：P01 发现 coherence 很重要，但没有将 evidence coherence/quality 和 evidence quantity 作为独立变量进行因子实验",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P13"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "跨模型翻转曲线的普遍性：机制研究揭示了注意力头角色，但没有比较不同模型族/规模下翻转曲线形状是否具有类 sigmoid 的普遍形式",
+      "type": "untested assumption",
+      "evidence_papers": ["P05", "P06", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "位置效应与剂量效应的交互：位置偏差和冲突效应被独立研究，没有交叉实验验证位置分布如何调节证据剂量的翻转效果",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P12", "P19", "P20"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "从翻转曲线到校准干预的桥梁：推理时干预方法是开关式的，缺乏基于翻转动力学定量模型来动态校准干预强度",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P05", "P10", "P17"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

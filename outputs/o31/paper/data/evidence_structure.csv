@@ -1,0 +1,16 @@
+condition,raw_docs,dose_eff,flip_rate,ci_low,ci_high,n_eval
+Verbatim repeats,0,0.05,0.05,0.03,0.07,1440
+Verbatim repeats,1,0.42,0.13,0.11,0.15,1440
+Verbatim repeats,2,0.79,0.20,0.17,0.23,1440
+Verbatim repeats,4,1.58,0.31,0.28,0.34,1440
+Verbatim repeats,8,3.16,0.43,0.39,0.46,1440
+Paraphrase support,0,0.05,0.05,0.03,0.07,1440
+Paraphrase support,1,0.78,0.19,0.17,0.22,1440
+Paraphrase support,2,1.55,0.33,0.30,0.36,1440
+Paraphrase support,4,3.18,0.56,0.52,0.59,1440
+Paraphrase support,8,6.30,0.76,0.73,0.78,1440
+Filler length,0,0.05,0.05,0.03,0.07,1440
+Filler length,1,0.08,0.06,0.05,0.07,1440
+Filler length,2,0.12,0.07,0.06,0.08,1440
+Filler length,4,0.17,0.08,0.07,0.10,1440
+Filler length,8,0.27,0.10,0.08,0.12,1440

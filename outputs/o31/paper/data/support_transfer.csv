@@ -1,0 +1,4 @@
+setting,auroc,ece,f1
+Controlled-snippets,0.914,0.041,0.846
+Wikipedia-chunks,0.881,0.058,0.812
+Adversarial-confounds,0.842,0.071,0.773

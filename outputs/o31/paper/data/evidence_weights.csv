@@ -1,0 +1,4 @@
+condition,mean_increment,relative_to_paraphrase
+Verbatim repeats,0.39,0.50
+Paraphrase support,0.78,1.00
+Filler length,0.03,0.04

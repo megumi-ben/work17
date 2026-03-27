@@ -1,0 +1,14 @@
+{
+  "direction": "模型知识编辑的涟漪效应：单点修改对关联知识的级联影响 -- venue: ICML",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T12:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T12:15:00Z",
+    "2_completed": "2026-03-19T12:35:00Z",
+    "3_completed": "2026-03-19T13:10:00Z",
+    "4_completed": "2026-03-19T14:00:00Z",
+    "5_completed": "2026-03-19T14:15:00Z"
+  }
+}

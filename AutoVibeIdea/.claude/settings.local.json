@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la /home/ubuntu/AutoVibeIdea/_upstream_repo/skills/*/SKILL.md)",
+      "Bash(grep -l \"name:\" /home/ubuntu/AutoVibeIdea/_upstream_repo/skills/*/SKILL.md)",
+      "Bash(find /home/ubuntu/AutoVibeIdea/skills -name \"SKILL.md\" -exec wc -l {})",
+      "Bash(wc -l /home/ubuntu/AutoVibeIdea/venue-profiles/*.md)",
+      "Bash(claude --version)",
+      "Bash(ls:*)",
+      "Bash(python3:*)",
+      "WebSearch",
+      "Bash(chmod:*)",
+      "Bash(grep -c \"⚠️\\\\|fallback\\\\|failure handling\\\\|降级\\\\|回退\\\\|Auto-decision\\\\|auto-logged\" /home/ubuntu/AutoVibeIdea/skills/*.md /home/ubuntu/AutoVibeIdea/skills/*/SKILL.md)",
+      "Bash(claude mcp:*)",
+      "Bash(codex --version)",
+      "Bash(env)",
+      "Bash(npm list:*)",
+      "Bash(npx codex:*)",
+      "Bash(curl -fsSL https://fnm.vercel.app/install)",
+      "Bash(bash)",
+      "Bash(npm --version)",
+      "Bash(sed s/=.*/=***/)",
+      "Read(//home/ubuntu/**)",
+      "Bash(export FNM_DIR=$HOME/.local/share/fnm)",
+      "Bash(export PATH=$FNM_DIR:$PATH)",
+      "Bash(eval '$\\(fnm env\\)')",
+      "Bash(codex auth:*)",
+      "Bash(codex whoami:*)",
+      "Bash(STABLE_CODEX=\"$HOME/.local/share/fnm/node-versions/v24.14.0/installation/bin/codex\")",
+      "Read(//home/ubuntu/AutoVibeIdea/**)",
+      "Bash(\"$STABLE_CODEX\" --version)",
+      "Bash(FNM_NODE=\"$HOME/.local/share/fnm/node-versions/v24.14.0/installation/bin\")",
+      "Bash(/home/ubuntu/.local/bin/codex:*)",
+      "Bash(mkdir -p ~/.local/bin)",
+      "Bash(/home/ubuntu/.local/bin/codex --version)",
+      "Skill(idea-pipeline)",
+      "mcp__codex__codex",
+      "Bash(/home/ubuntu/AutoVibeIdea/outputs/PIPELINE_LOG.md:*)",
+      "Skill(idea-screen)",
+      "Skill(idea-refine)"
+    ]
+  }
+}

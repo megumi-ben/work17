@@ -1,0 +1,14 @@
+{
+  "direction": "把 LLM judge 看成"带系统偏差、且可能非传递"的 pairwise comparator，研究在固定评测预算下，什么赛制和聚合器能最稳地恢复模型真实排序。(固定评测预算下非传递大语言模型评测器的极小极大赛制设计：面向系统偏差与循环不一致的排序恢复理论与方法)",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-20T00:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-20T00:15:00Z",
+    "2_completed": "2026-03-20T00:35:00Z",
+    "3_completed": "2026-03-20T01:00:00Z",
+    "4_completed": "2026-03-20T01:30:00Z",
+    "5_completed": "2026-03-20T01:45:00Z"
+  }
+}

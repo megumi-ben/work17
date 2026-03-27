@@ -1,0 +1,11 @@
+{
+  "name": "openbs",
+  "version": "1.0.0",
+  "description": "Prof. Bingsheng He's research skills for academic paper writing, reviewing, rebuttals, presentations, conferences, collaboration, thesis writing, job search, and more.",
+  "author": {
+    "name": "Medusa Compute"
+  },
+  "repository": "https://github.com/medusa-compute/OpenBS",
+  "license": "MIT",
+  "keywords": ["academic", "research", "paper-writing", "phd", "conference", "rebuttal", "thesis"]
+}

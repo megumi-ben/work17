@@ -1,0 +1,14 @@
+{
+  "direction": "长上下文中的证据位置偏置与引用失真建模（Position-Bias-Aware Evidence Aggregation）",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-18T00:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-18T00:10:00Z",
+    "2_completed": "2026-03-18T00:25:00Z",
+    "3_completed": "2026-03-18T00:45:00Z",
+    "4_completed": "2026-03-18T01:15:00Z",
+    "5_completed": "2026-03-18T01:20:00Z"
+  }
+}

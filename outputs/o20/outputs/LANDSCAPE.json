@@ -1,0 +1,394 @@
+{
+  "topic": "面向意图遗漏型幻觉的约束覆盖建模",
+  "date": "2026-03-19",
+  "paper_count": 22,
+  "sources_used": ["arXiv API", "WebSearch"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Beyond Facts: Evaluating Intent Hallucination in Large Language Models",
+      "authors": ["Yijie Hao", "Haofei Yu", "Jiaxuan You"],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "FAITHQA benchmark (20068 problems) + Constraint Score metric; decomposes queries into concept/action constraints with importance weights",
+      "key_result": "首次定义意图幻觉(omission+misinterpretation); Constraint Score优于LLM-as-judge; 即使SOTA模型也存在意图幻觉",
+      "relevance": "核心论文——直接定义了意图遗漏型幻觉并提出约束级评估",
+      "source": "arXiv+web",
+      "url": "https://arxiv.org/abs/2506.06539",
+      "themes": ["意图幻觉与遗漏检测"]
+    },
+    {
+      "id": "P02",
+      "title": "Two Causes, Not One: Rethinking Omission and Fabrication Hallucinations in MLLMs",
+      "authors": ["Guangzong Si", "Hao Yin", "Xianfei Li", "Qing Ding", "Wenlong Liao", "Tao He", "Pai Peng"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "Visual-Semantic Attention Potential Field + VPFC plug-and-play mitigation",
+      "key_result": "证明遗漏源于视觉-语言映射信心不足, 捏造源于训练偏差; VPFC减少遗漏不增加捏造",
+      "relevance": "核心论文——首次分离遗漏与捏造的因果机制",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2509.00371",
+      "themes": ["意图幻觉与遗漏检测", "幻觉机制与分类学"]
+    },
+    {
+      "id": "P03",
+      "title": "AbsenceBench: Language Models Can't Tell What's Missing",
+      "authors": ["Harvey Yiyun Fu", "Aryan Shrivastava", "Jared Moore", "Peter West", "Chenhao Tan", "Ari Holtzman"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "3域benchmark (poetry/numerical/GitHub PR); 评估14个LLM检测删除内容的能力",
+      "key_result": "最佳模型Claude-3.7仅69.6% F1; Transformer attention无法attend to 'gaps'",
+      "relevance": "核心论文——揭示LLM检测遗漏的架构性限制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.11440",
+      "themes": ["意图幻觉与遗漏检测"]
+    },
+    {
+      "id": "P04",
+      "title": "LLM Self-Correction with DeCRIM: Decompose, Critique, and Refine",
+      "authors": ["Amazon Science"],
+      "year": 2024,
+      "venue": "EMNLP 2024 Findings",
+      "method": "Decompose-Critique-Refine pipeline + RealInstruct benchmark",
+      "key_result": "Mistral提升7.3%(RealInstruct), 8.0%(IFEval); 开源+DeCRIM超越GPT-4",
+      "relevance": "高——建立了约束分解-验证-修正的标准范式",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.06458",
+      "themes": ["多约束指令分解与满足"]
+    },
+    {
+      "id": "P05",
+      "title": "A Multi-Dimensional Constraint Framework for Evaluating and Improving IF in LLMs",
+      "authors": ["Junjie Ye", "Caishuang Huang", "Zhuohan Chen"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "3 constraint patterns × 4 categories × 4 difficulty levels; 1200 code-verifiable samples; RL-based improvement",
+      "key_result": "从Level I 77.67%降至Level IV 32.96%; RL可缓解",
+      "relevance": "高——系统化约束难度分级和RL缓解路径",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.07591",
+      "themes": ["多约束指令分解与满足", "指令遵循评估体系"]
+    },
+    {
+      "id": "P06",
+      "title": "RECAST: Expanding the Boundaries of LLMs' Complex IF with Multi-Constraint Data",
+      "authors": ["Zhengkang Guo", "Wenhao Liu", "Mingchen Xie"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "RECAST-30K dataset (19 constraint types); rule+LLM validators; RL training",
+      "key_result": "突破现有10约束/样本瓶颈; 可验证约束+RL有效",
+      "relevance": "高——将约束数量推向实际场景级别",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.19030",
+      "themes": ["多约束指令分解与满足"]
+    },
+    {
+      "id": "P07",
+      "title": "Revisiting the Reliability of Language Models in Instruction-Following",
+      "authors": ["Jianshuo Dong", "Yutong Zhang", "Yan Liu"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "IFEval++ + reliable@k metric; 46 LLMs tested",
+      "key_result": "措辞微调导致性能下降最高61.8%",
+      "relevance": "中——揭示指令遵循的脆弱性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.14754",
+      "themes": ["指令遵循评估体系"]
+    },
+    {
+      "id": "P08",
+      "title": "Unlocking Anticipatory Text Generation: A Constrained Approach for Faithful Decoding",
+      "authors": ["(EMNLP 2024)"],
+      "year": 2024,
+      "venue": "EMNLP 2024",
+      "method": "将文本生成形式化为未来约束满足问题; LLM估计未来约束满足度引导解码",
+      "key_result": "在关键词约束、毒性降低、事实正确性任务上有效",
+      "relevance": "高——约束满足引导解码的先驱工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2312.06149",
+      "themes": ["约束感知解码与生成控制"]
+    },
+    {
+      "id": "P09",
+      "title": "Generation Constraint Scaling Can Mitigate Hallucination",
+      "authors": ["Georgios Kollias", "Payel Das", "Subhajit Chaudhury"],
+      "year": 2024,
+      "venue": "ICML 2024 Workshop",
+      "method": "记忆增强LLM解码器中readout向量缩放; 几何启发免训练",
+      "key_result": "在传记生成中优于SOTA LLM编辑; 免训练",
+      "relevance": "中——约束缩放缓解幻觉的简单有效方法",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2407.16908",
+      "themes": ["约束感知解码与生成控制"]
+    },
+    {
+      "id": "P10",
+      "title": "ARGUS: Hallucination and Omission Evaluation in Video-LLMs",
+      "authors": ["Ruchit Rawal et al."],
+      "year": 2025,
+      "venue": "ICCV 2025",
+      "method": "ArgusCost-H (hallucination) + ArgusCost-O (omission) dual metrics; ArgusBench 500 videos",
+      "key_result": "23个Video-LLM仍有~40%幻觉率; 首个量化视频LLM遗漏的框架",
+      "relevance": "中——跨模态遗漏评估的标杆",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.07371",
+      "themes": ["意图幻觉与遗漏检测"]
+    },
+    {
+      "id": "P11",
+      "title": "Combining Constraint Programming Reasoning with LLM Predictions",
+      "authors": ["Florian Régin", "Elisabetta De Maria", "Alexandre Bonlarron"],
+      "year": 2024,
+      "venue": "preprint",
+      "method": "GenCP: CP处理结构约束, LLM处理语义; 基于OTFS改进",
+      "key_result": "比Beam Search更快更好; 保证所有约束满足",
+      "relevance": "中——混合推理保证约束满足的范式",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2407.13490",
+      "themes": ["约束感知解码与生成控制"]
+    },
+    {
+      "id": "P12",
+      "title": "HalOmi: Multilingual Hallucination and Omission Detection in MT",
+      "authors": ["David Dale", "Elena Voita", "Janice Lam"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "18翻译方向标注数据集; 句子+词级幻觉和遗漏标注",
+      "key_result": "单语言对结论不能推广到大规模评估; 建立新基线",
+      "relevance": "中——遗漏检测在MT领域的系统化标注",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2305.11746",
+      "themes": ["意图幻觉与遗漏检测"]
+    },
+    {
+      "id": "P13",
+      "title": "Decoupling Task-Solving and Output Formatting in LLM Generation",
+      "authors": ["Haikang Deng", "Po-Nien Kung", "Nanyun Peng"],
+      "year": 2025,
+      "venue": "ICLR 2026 under review",
+      "method": "Deco-G: TPM处理格式约束 + LLM处理任务; instruction-aware distillation",
+      "key_result": "1.0%-6.0%相对提升 + 格式合规保证",
+      "relevance": "中——约束类型解耦的解码方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.03595",
+      "themes": ["多约束指令分解与满足", "约束感知解码与生成控制"]
+    },
+    {
+      "id": "P14",
+      "title": "When Models Can't Follow: Testing Instruction Adherence Across 256 LLMs",
+      "authors": ["Richard J. Young", "Brandon Gillins", "Alice M. Matthews"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "20 prompts × 256 models large-scale evaluation",
+      "key_result": "揭示一致的失败模式和特定挑战指令类型",
+      "relevance": "低——大规模测试但分析粒度粗",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2510.18892",
+      "themes": ["指令遵循评估体系"]
+    },
+    {
+      "id": "P15",
+      "title": "A Step Closer to Comprehensive Answers: Constrained Multi-Stage Question Decomposition",
+      "authors": ["(2023)"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "D&Q: 约束分解 + 验证知识库 + 自适应分解",
+      "key_result": "在ChitChatQA上67%不弱于ChatGPT",
+      "relevance": "中——约束分解保证答案完整性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2311.07491",
+      "themes": ["多约束指令分解与满足"]
+    },
+    {
+      "id": "P16",
+      "title": "Instruction-Following Evaluation for LLMs (IFEval)",
+      "authors": ["Google"],
+      "year": 2023,
+      "venue": "preprint",
+      "method": "25类可验证指令 × 500提示",
+      "key_result": "建立指令遵循评估标准",
+      "relevance": "低——基础benchmark",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2311.07911",
+      "themes": ["指令遵循评估体系"]
+    },
+    {
+      "id": "P17",
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": ["Dingkang Yang et al."],
+      "year": 2024,
+      "venue": "preprint (updated 2025)",
+      "method": "正则化引导模块 + 动态意图原型匹配 + 旋转agent协作",
+      "key_result": "在4个医疗benchmark上超越现有LLM",
+      "relevance": "中——意图感知的信息融合在领域场景的应用",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2410.12532",
+      "themes": ["多约束指令分解与满足"]
+    },
+    {
+      "id": "P18",
+      "title": "A Survey on Hallucination in LLMs: Principles, Taxonomy, Challenges",
+      "authors": ["Huang et al."],
+      "year": 2023,
+      "venue": "preprint (updated 2024)",
+      "method": "全生命周期幻觉分类学综述",
+      "key_result": "系统化分析幻觉成因和缓解策略",
+      "relevance": "低——综述背景",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2311.05232",
+      "themes": ["幻觉机制与分类学"]
+    },
+    {
+      "id": "P19",
+      "title": "Hallucination Detection with Small Language Models",
+      "authors": ["Ming Cheung"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "多SLM集成 + Yes token概率投票",
+      "key_result": "F1提升10%检测正确vs幻觉",
+      "relevance": "低——多模型集成检测",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2506.22486",
+      "themes": ["幻觉机制与分类学"]
+    },
+    {
+      "id": "P20",
+      "title": "Constraint Decomposition for Multi-Objective Instruction-Following in LLMs",
+      "authors": ["(2025)"],
+      "year": 2025,
+      "venue": "Optimization Online",
+      "method": "将多目标指令分解为正交组件(语义/结构/格式/元要求), 独立优化后分层组合",
+      "key_result": "正交分解+分层组合优于端到端方法",
+      "relevance": "高——形式化的约束分解框架",
+      "source": "web",
+      "url": "https://optimization-online.org/2025/12/constraint-decomposition-for-multi-objective-instruction-following-in-large-language-models/",
+      "themes": ["多约束指令分解与满足"]
+    },
+    {
+      "id": "P21",
+      "title": "RLSR: Reinforcement Learning with Supervised Reward Outperforms SFT in Instruction Following",
+      "authors": ["(2025)"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "RL + 余弦相似度奖励替代SFT",
+      "key_result": "RL+SFT数据优于纯SFT",
+      "relevance": "中——RL用于指令遵循的新路径",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.14200",
+      "themes": ["多约束指令分解与满足"]
+    },
+    {
+      "id": "P22",
+      "title": "First Hallucination Tokens Are Different from Conditional Ones",
+      "authors": ["Jakob Snel", "Seong Joon Oh"],
+      "year": 2025,
+      "venue": "preprint",
+      "method": "利用RAGTruth token级标注分析幻觉token分布",
+      "key_result": "首个幻觉token比后续更易检测; 跨模型一致",
+      "relevance": "低——token级检测的发现",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2507.20836",
+      "themes": ["幻觉机制与分类学"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "意图幻觉与遗漏检测",
+      "papers": ["P01", "P02", "P03", "P10", "P12"],
+      "status": "active",
+      "dominant_approach": "Benchmark构建 + 后验评估指标",
+      "summary": "以FAITHQA (P01)为代表，正式定义意图遗漏型幻觉并区分于事实性幻觉。AbsenceBench (P03)揭示Transformer的架构性限制。P02在多模态场景分离遗漏与捏造的因果机制。所有方法均为后验检测，缺乏生成过程中的预测性检测。"
+    },
+    {
+      "name": "多约束指令分解与满足",
+      "papers": ["P04", "P05", "P06", "P13", "P15", "P17", "P20", "P21"],
+      "status": "active",
+      "dominant_approach": "约束分解 → 逐约束验证 → 迭代修正",
+      "summary": "DeCRIM (P04)建立Decompose-Critique-Refine范式。RECAST (P06)将约束数量推向实际场景。P05发现约束复杂度增加时性能骤降。P20提出正交分解。核心假设'约束间独立'未被充分质疑。"
+    },
+    {
+      "name": "约束感知解码与生成控制",
+      "papers": ["P08", "P09", "P11", "P13"],
+      "status": "emerging",
+      "dominant_approach": "在解码阶段引入约束信号",
+      "summary": "P08将生成形式化为未来约束满足问题，P09通过readout向量缩放免训练缓解幻觉，P11用CP保证结构约束满足。方向新颖但尚未整合为统一框架，且未直接以约束覆盖率为目标。"
+    },
+    {
+      "name": "指令遵循评估体系",
+      "papers": ["P07", "P14", "P16"],
+      "status": "mature",
+      "dominant_approach": "可验证指令 + 多维度评估",
+      "summary": "从IFEval (P16)到IFEval++ (P07)，揭示表面高分掩盖的脆弱性。评估体系相对成熟但偏重格式约束，对语义约束覆盖的评估不足。"
+    },
+    {
+      "name": "幻觉机制与分类学",
+      "papers": ["P18", "P19", "P22"],
+      "status": "mature",
+      "dominant_approach": "综述分析 + 机制探索",
+      "summary": "幻觉分类学已成熟，区分事实性、忠实性、遗漏型等类型。P22发现首个幻觉token有特殊信号。但遗漏型幻觉的机制分析在文本LLM中仍不充分。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "约束覆盖率缺乏形式化优化建模: Constraint Score仅为后验评估指标，未将约束覆盖建模为生成过程中的优化目标",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P05", "P08"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "意图遗漏的预测性检测缺失: 所有方法都是生成后检测遗漏，缺乏在生成过程中预测哪些约束有被遗漏风险的方法",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P04", "P03", "P10"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "约束间依赖关系未被建模: 现有方法假设约束可独立分解验证，忽视约束间的蕴含、冲突、条件依赖",
+      "type": "untested assumption",
+      "evidence_papers": ["P04", "P05", "P06", "P20"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "文本LLM中遗漏的注意力机制解释缺失: P02仅针对多模态，P03指出问题但未解决，文本LLM中遗漏的隐状态分析为空白",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P02", "P03", "P22"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "约束覆盖引导的解码策略未被探索: 现有解码方法关注单约束满足而非覆盖率",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P08", "P09", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "跨粒度约束覆盖的统一框架缺失: 现有工作分别在token/句子/文档级处理约束",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P04", "P05", "P22"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "遗漏型幻觉的强化学习缓解未被验证: 将约束覆盖率作为RL奖励信号来减少遗漏型幻觉的方案未被验证",
+      "type": "untested assumption",
+      "evidence_papers": ["P06", "P21"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "自适应约束优先级排序缺失: 如何根据查询复杂度自动调整约束优先级",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P05"],
+      "confidence": "LOW"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

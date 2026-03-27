@@ -1,0 +1,14 @@
+{
+  "direction": "面向 Judge Model 偏置的\"可交换评测协议\"设计(最好是cpu或者api能做，很少gpu资源) -- venue: ICML",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T18:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T18:15:00Z",
+    "2_completed": "2026-03-19T18:35:00Z",
+    "3_completed": "2026-03-19T19:00:00Z",
+    "4_completed": "2026-03-19T19:45:00Z",
+    "5_completed": "2026-03-19T20:00:00Z"
+  }
+}

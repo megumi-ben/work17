@@ -1,0 +1,14 @@
+{
+  "direction": "面向意图遗漏型幻觉的约束覆盖建模 -- venue: ICML",
+  "venue": "ICML",
+  "current_phase": 5,
+  "completed_phases": [1, 2, 3, 4, 5],
+  "started_at": "2026-03-19T23:00:00Z",
+  "phase_timestamps": {
+    "1_completed": "2026-03-19T23:25:00Z",
+    "2_completed": "2026-03-19T23:50:00Z",
+    "3_completed": "2026-03-20T00:20:00Z",
+    "4_completed": "2026-03-20T01:00:00Z",
+    "5_completed": "2026-03-20T01:15:00Z"
+  }
+}

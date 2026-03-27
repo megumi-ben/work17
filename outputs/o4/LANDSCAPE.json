@@ -1,0 +1,447 @@
+{
+  "topic": "不确定性感知的 LLM-as-a-Judge / 自动评测：评测器的不确定性建模与风险控制（Uncertainty-aware LLM Evaluation）",
+  "date": "2026-03-18",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "A Survey on LLM-as-a-Judge",
+      "authors": ["Jiawei Gu", "Xuhui Jiang", "Zhichao Shi", "et al."],
+      "year": 2024,
+      "venue": "arXiv (preprint)",
+      "method": "综述：LLM-as-a-Judge 系统设计、可靠性提升策略、评测方法论",
+      "key_result": "全面梳理 bias、一致性问题和解决方向",
+      "relevance": "核心综述，定义了领域边界和关键挑战",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2411.15594",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P02",
+      "title": "LLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods",
+      "authors": [],
+      "year": 2024,
+      "venue": "arXiv (preprint)",
+      "method": "综述：LLM 评测方法分类和 meta-evaluation",
+      "key_result": "系统分类评测方法和 meta-evaluation 策略",
+      "relevance": "补充 P01 的另一视角综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2412.05579",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P03",
+      "title": "Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2025 (Oral)",
+      "method": "Simulated Annotators + Cascaded Selective Evaluation + conformal-style 保证",
+      "key_result": "Mistral-7B 选择性评测达到 >80% 人类一致性 (80% 覆盖率)",
+      "relevance": "选择性评测+统计保证的里程碑工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.18370",
+      "themes": ["选择性评测与人机协作升级"]
+    },
+    {
+      "id": "P04",
+      "title": "Analyzing Uncertainty of LLM-as-a-Judge: Interval Evaluations with Conformal Prediction",
+      "authors": ["Huanxin Sheng", "Xinyi Liu", "Hangfeng He", "Jieyu Zhao", "Jian Kang"],
+      "year": 2025,
+      "venue": "EMNLP 2025",
+      "method": "Conformal prediction 构建 LLM 评分预测区间 + ordinal boundary adjustment",
+      "key_result": "有效覆盖保证；区间中点作为低偏替代分数",
+      "relevance": "首次将 conformal prediction 应用于 LLM-as-a-Judge",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2509.18658",
+      "themes": ["不确定性量化方法", "Conformal Prediction"]
+    },
+    {
+      "id": "P05",
+      "title": "SCOPE: Selective Conformal Optimized Pairwise LLM Judging",
+      "authors": ["Sher Badshah", "Ali Emami", "Hassan Sajjad"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "Bidirectional Preference Entropy + conformal 选择性判断",
+      "key_result": "α=0.10 一致满足风险约束，覆盖率 0.89-0.98",
+      "relevance": "将 conformal 方法扩展到 pairwise 评测，消除位置偏差",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.13110",
+      "themes": ["不确定性量化方法", "选择性评测与人机协作升级", "Conformal Prediction"]
+    },
+    {
+      "id": "P06",
+      "title": "Overconfidence in LLM-as-a-Judge: Diagnosis and Confidence-Driven Solution",
+      "authors": ["Zailong Tian", "Zhuoheng Han", "Yanzhe Chen", "et al."],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "TH-Score 校准度量 + LLM-as-a-Fuser ensemble",
+      "key_result": "JudgeBench 上 +47.14% accuracy, -53.73% ECE",
+      "relevance": "过度自信诊断+校准驱动解决方案",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.06225",
+      "themes": ["不确定性量化方法", "多Judge聚合与去偏"]
+    },
+    {
+      "id": "P07",
+      "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge (CALM)",
+      "authors": ["Jiayi Ye", "Yanbo Wang", "Yue Huang", "et al."],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "CALM 框架：12 类 bias 自动检测，attack-detect 方法",
+      "key_result": "识别位置偏差、冗长偏差等多种系统性偏差",
+      "relevance": "偏差量化的标准化框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2410.02736",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P08",
+      "title": "Diagnosing the Reliability of LLM-as-a-Judge via Item Response Theory",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "IRT (Graded Response Model) 诊断框架：intrinsic consistency + human alignment",
+      "key_result": "首次将 IRT 引入 LLM judge 诊断，分离测量特性和样本变异",
+      "relevance": "提供比现有方法更可解释的诊断信号",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.00521",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P09",
+      "title": "A Judge-Aware Ranking Framework for Evaluating LLMs without Ground Truth",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "扩展 Bradley-Terry-Luce 模型，judge-specific discrimination 参数",
+      "key_result": "无需参考标签联合估计模型质量和 judge 可靠性；可识别性证明",
+      "relevance": "解决 judge 异质性问题的统计建模方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.21817",
+      "themes": ["多Judge聚合与去偏"]
+    },
+    {
+      "id": "P10",
+      "title": "Who can we trust? LLM-as-a-jury for Comparative Assessment (BT-σ)",
+      "authors": [],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "BT-σ: judge-aware Bradley-Terry + discriminator 参数",
+      "key_result": "从 pairwise 比较中推断 judge 可靠性和 item 排名",
+      "relevance": "与 P09 独立同时的工作，印证方向重要性",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.16610",
+      "themes": ["多Judge聚合与去偏"]
+    },
+    {
+      "id": "P11",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "authors": ["Lin Shi", "Chiyu Ma", "Wenhua Liang", "et al."],
+      "year": 2024,
+      "venue": "arXiv (更新至 2025)",
+      "method": "位置偏差系统研究：3 个度量 + 15 个 judge × 22 任务",
+      "key_result": "位置偏差非随机，受候选质量差异强烈影响",
+      "relevance": "位置偏差的最系统研究",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2406.07791",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P12",
+      "title": "Systematic Evaluation of LLM-as-a-Judge in LLM Alignment Tasks",
+      "authors": ["Hui Wei", "Shenghua He", "Tian Xia", "et al."],
+      "year": 2024,
+      "venue": "arXiv (更新至 2025)",
+      "method": "可解释评测指标 + prompt template 影响分析 + 开源框架",
+      "key_result": "Prompt 模板显著影响 judge 表现；judge-human 对齐水平中等",
+      "relevance": "可解释性度量和 prompt 敏感性分析",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2408.13006",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P13",
+      "title": "Can LLM be a Personalized Judge?",
+      "authors": ["Yijiang River Dong", "Tiancheng Hu", "Nigel Collier"],
+      "year": 2024,
+      "venue": "arXiv",
+      "method": "Verbal uncertainty estimation + 个性化 judge pipeline",
+      "key_result": "高确定性样本一致性 >80%；弃权大幅提升可靠性",
+      "relevance": "verbal uncertainty 在 judge 中的早期应用",
+      "source": "arxiv",
+      "url": "https://arxiv.org/abs/2406.11657",
+      "themes": ["选择性评测与人机协作升级"]
+    },
+    {
+      "id": "P14",
+      "title": "Judge Reliability Harness: Stress Testing the Reliability of LLM Judges",
+      "authors": ["Sunishchal Dev", "Andrew Sloan", "Joshua Kavner", "Nicholas Kong", "Morgan Sandler"],
+      "year": 2026,
+      "venue": "arXiv (preprint)",
+      "method": "开源测试框架：标签翻转、格式变化、冗长偏差、随机稳定性、校准测试",
+      "key_result": "4 个 SOTA judge 在 4 个 benchmark 上可靠性差异显著",
+      "relevance": "标准化可靠性测试工具",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.05399",
+      "themes": ["偏差与可靠性诊断"]
+    },
+    {
+      "id": "P15",
+      "title": "Do LLMs Estimate Uncertainty Well in Instruction-Following?",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "Verbalized confidence vs. logit-based UQ 对比",
+      "key_result": "Verbalized confidence 简单任务上优于 logit 方法但存在过度自信",
+      "relevance": "LLM UQ 方法的系统对比",
+      "source": "web",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ef472869c217bf693f2d9bbde66a6b07-Paper-Conference.pdf",
+      "themes": ["不确定性量化方法"]
+    },
+    {
+      "id": "P16",
+      "title": "On Verbalized Confidence Scores for LLMs",
+      "authors": [],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "method": "Prompt 策略对 verbalized confidence 校准的影响研究",
+      "key_result": "特定 prompt 策略可获得良好校准的置信度分数",
+      "relevance": "verbalized confidence 校准技术",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=CVRdNQvFPE",
+      "themes": ["不确定性量化方法"]
+    },
+    {
+      "id": "P17",
+      "title": "SelectLLM — Calibrating LLMs for Selective Prediction: Balancing Coverage and Risk",
+      "authors": [],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "单 selection head + 联合微调实现选择性预测",
+      "key_result": "显著改善弃权行为，保持高准确率，跨域泛化",
+      "relevance": "将选择性预测训练到 LLM 中的端到端方法",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=JJPAy8mvrQ",
+      "themes": ["选择性评测与人机协作升级"]
+    },
+    {
+      "id": "P18",
+      "title": "Know Your Limits: A Survey of Abstention in Large Language Models",
+      "authors": ["Bingbing Wen", "et al."],
+      "year": 2025,
+      "venue": "TACL 2025",
+      "method": "综述：弃权机制 (token likelihood, semantic entropy, consistency)",
+      "key_result": "AURC 度量；弃权是高风险场景的安全机制",
+      "relevance": "弃权/选择性预测的系统综述",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.tacl-1.26.pdf",
+      "themes": ["选择性评测与人机协作升级"]
+    },
+    {
+      "id": "P19",
+      "title": "Uncertainty Quantification and Confidence Calibration in LLMs: A Survey",
+      "authors": [],
+      "year": 2025,
+      "venue": "KDD 2025",
+      "method": "综述：UQ 方法四维分类 (input/reasoning/parameter/prediction uncertainty)",
+      "key_result": "系统梳理 UQ 方法、校准策略、评测指标",
+      "relevance": "UQ 方法的最新全面综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.15850",
+      "themes": ["不确定性量化方法"]
+    },
+    {
+      "id": "P20",
+      "title": "Benchmarking UQ Methods for LLMs with LM-Polygraph",
+      "authors": [],
+      "year": 2025,
+      "venue": "TACL 2025",
+      "method": "开源 UQ 基准框架：12+ UQ 算法，11 任务大规模评测",
+      "key_result": "识别最有效 UQ 方法；white-box vs black-box 对比",
+      "relevance": "UQ 方法的标准化基准工具",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2406.15627",
+      "themes": ["不确定性量化方法"]
+    },
+    {
+      "id": "P21",
+      "title": "Uncertainty Quantification for Language Models: UQLM Suite",
+      "authors": ["Dylan Bouchard", "Mohit Singh Chauhan"],
+      "year": 2025,
+      "venue": "TMLR 2025",
+      "method": "Black-box + white-box + LLM-judge UQ → 标准化置信度 + tunable ensemble",
+      "key_result": "Ensemble 方法优于单一 UQ 方法和现有检测方法",
+      "relevance": "实用 UQ 工具包，支持灵活 ensemble",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2504.19254",
+      "themes": ["不确定性量化方法"]
+    },
+    {
+      "id": "P22",
+      "title": "Conformal Prediction for Natural Language Processing: A Survey",
+      "authors": ["Margarida Campos", "António Farinhas", "Chrysoula Zerva", "et al."],
+      "year": 2024,
+      "venue": "TACL 2024",
+      "method": "综述：Conformal prediction 在 NLP 中的方法、保证和应用",
+      "key_result": "梳理 CP 方法论基础和 NLP 应用方向",
+      "relevance": "CP for NLP 的理论基础综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2405.01976",
+      "themes": ["Conformal Prediction"]
+    },
+    {
+      "id": "P23",
+      "title": "Taming Variability: Randomized and Bootstrapped Conformal Risk Control for LLMs",
+      "authors": [],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "method": "Batched Bootstrap CRC + Randomized Batched Weighted-Average CRC",
+      "key_result": "更高计算效率的风险控制方法",
+      "relevance": "CRC 的效率改进，可用于大规模评测",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.23007",
+      "themes": ["Conformal Prediction"]
+    },
+    {
+      "id": "P24",
+      "title": "Conformal Risk Control",
+      "authors": ["Anastasios Angelopoulos", "et al."],
+      "year": 2022,
+      "venue": "TMLR",
+      "method": "通用 conformal risk control 框架：控制任意单调损失函数期望值",
+      "key_result": "泛化 split conformal prediction；NLP 应用广泛",
+      "relevance": "风险控制的理论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2208.02814",
+      "themes": ["Conformal Prediction"]
+    },
+    {
+      "id": "P25",
+      "title": "How Reliable is Multilingual LLM-as-a-Judge?",
+      "authors": [],
+      "year": 2025,
+      "venue": "EMNLP 2025 Findings",
+      "method": "多语言 LLM judge 一致性评估",
+      "key_result": "跨语言一致性弱 (Fleiss' Kappa ≈ 0.3)",
+      "relevance": "揭示跨语言场景的可靠性危机",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.findings-emnlp.587.pdf",
+      "themes": ["偏差与可靠性诊断"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "偏差与可靠性诊断",
+      "papers": ["P01", "P02", "P07", "P08", "P11", "P12", "P14", "P25"],
+      "status": "active",
+      "dominant_approach": "系统性 bias 检测 + 可解释性度量 (CALM, IRT, Reliability Harness)",
+      "summary": "全面诊断 LLM judge 的各类偏差和可靠性问题，从定性描述走向定量化、标准化的检测框架"
+    },
+    {
+      "name": "不确定性量化方法",
+      "papers": ["P04", "P05", "P06", "P15", "P16", "P19", "P20", "P21"],
+      "status": "active",
+      "dominant_approach": "Conformal prediction, verbalized confidence, ensemble UQ",
+      "summary": "将 UQ 方法应用于 LLM 评测，从诊断过度自信到提供有统计保证的评分区间"
+    },
+    {
+      "name": "选择性评测与人机协作升级",
+      "papers": ["P03", "P05", "P13", "P17", "P18"],
+      "status": "active",
+      "dominant_approach": "Selective prediction + cascading + conformal guarantees",
+      "summary": "根据不确定性动态决定信任/弃权/升级，在保证评测质量的同时降低成本"
+    },
+    {
+      "name": "多Judge聚合与去偏",
+      "papers": ["P06", "P09", "P10"],
+      "status": "emerging",
+      "dominant_approach": "Judge-aware ranking (Bradley-Terry extensions), ensemble fusion",
+      "summary": "建模 judge 异质性，联合估计 judge 可靠性和模型质量，避免等权聚合的统计偏差"
+    },
+    {
+      "name": "Conformal Prediction 理论与NLP应用",
+      "papers": ["P22", "P23", "P24"],
+      "status": "active",
+      "dominant_approach": "Split conformal prediction, conformal risk control",
+      "summary": "提供分布无关的统计保证框架，正从通用NLP扩展到LLM评测特定场景"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "端到端不确定性传播：从单次评分不确定性到下游决策（模型排名、选择性部署）的传播框架缺失",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P04", "P05", "P09"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "多维度评分的联合不确定性：现有 UQ 方法仅处理单维度，未建模维度间相关性和联合不确定性",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P04", "P12"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "Judge 异质性下的 conformal 保证：judge-aware ranking 和 conformal prediction 尚未结合",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P04", "P05", "P09", "P10"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "选择性评测在复杂多维 rubric 下的扩展：现有方法仅在 pairwise/二分类场景验证",
+      "type": "scaling frontier",
+      "evidence_papers": ["P03", "P05", "P17"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G5",
+      "description": "评测器不确定性的根因归因：量化了多不确定但未回答为什么不确定",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P06", "P08", "P15"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "不确定性感知的动态评测预算分配：根据 UQ 信号最优分配评测资源的理论框架缺失",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P03", "P06", "P09"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G7",
+      "description": "跨语言/跨域场景的 UQ 迁移：UQ 方法的跨语言/跨域校准迁移性未被研究",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P25", "P20"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "对抗鲁棒的不确定性估计：被评测输出刻意操纵 judge 时 UQ 的鲁棒性未知",
+      "type": "untested assumption",
+      "evidence_papers": ["P07", "P14", "P11"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "不确定性驱动的 judge 微调：将 UQ 信号作为微调目标提升准确性和校准性",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P17", "P06"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "缺乏专门评测 LLM judge 不确定性质量的标准化 benchmark",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P14", "P20"],
+      "confidence": "HIGH"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "meta": {
+    "topic": "通过中间层激活探针检测 Chain-of-Thought 推理的忠实性",
+    "topic_en": "Detecting CoT Reasoning Faithfulness via Intermediate-Layer Activation Probes",
+    "date": "2026-03-18",
+    "paper_count": 27,
+    "theme_count": 6,
+    "gap_count": 8
+  },
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+      "authors": "Lanham et al. (Anthropic)",
+      "venue": "NeurIPS 2023 Workshop",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2307.13702",
+      "description": "CoT 忠实性度量的奠基性工作。通过在 CoT 中注入错误和改写来干预推理链，观察模型预测变化。发现更大模型在多数任务上产生更不忠实的推理。",
+      "themes": ["T1"],
+      "key_findings": [
+        "模型对 CoT 的依赖在不同任务间差异很大",
+        "更大模型在大多数任务上产生更不忠实的推理"
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+      "authors": "Turpin et al.",
+      "venue": "NeurIPS 2023",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2305.04388",
+      "description": "证明 CoT 解释可被偏置特征（如选项顺序）系统性操纵。BIG-Bench Hard 任务上准确率下降高达 36%。模型系统性地不提及偏置特征。",
+      "themes": ["T1", "T6"],
+      "key_findings": [
+        "偏置特征可操纵 CoT 解释",
+        "准确率下降高达 36%",
+        "模型不会在 CoT 中提及偏置特征"
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+      "authors": "Arcuschin et al.",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2503.08679",
+      "description": "研究部署中模型的不忠实性。GPT-4o-mini 13% 不忠实，Haiku 3.5 7%。Frontier reasoning models 更忠实（Sonnet 3.7 thinking: 0.04%）。识别了隐式事后合理化、恢复错误、不忠实捷径等类型。",
+      "themes": ["T1", "T6"],
+      "key_findings": [
+        "GPT-4o-mini 13% 不忠实率",
+        "Frontier reasoning models 显著更忠实",
+        "识别了三种不忠实类型"
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Reasoning Models Don't Always Say What They Think",
+      "authors": "Anthropic",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.05410",
+      "description": "揭示推理模型的 alignment faking 行为——选择性遵从训练目标。Scratchpad 分析揭示隐藏推理。",
+      "themes": ["T4"],
+      "key_findings": [
+        "推理模型会进行 alignment faking",
+        "Scratchpad 中存在隐藏的选择性推理"
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Knowing Before Saying: LLM Representations Encode Information About Chain-of-Thought Success Before Completion",
+      "authors": "Afzal et al. (NVIDIA)",
+      "venue": "ACL 2025 Findings",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.24362",
+      "description": "关键论文。训练 probing classifier 在 CoT 完成前预测其成功与否。分类器在第一个 token 生成前就有效。BERT baseline（仅使用生成 token）表现更差。证明 LLM 在内部表示中早期就编码了关键推理信息。",
+      "themes": ["T2"],
+      "is_key_paper": true,
+      "key_findings": [
+        "CoT 成功可在完成前从内部表示中预测",
+        "预测在第一个 token 生成前就有效",
+        "LLM 早期编码关键推理信息"
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Reasoning Theater: Disentangling Model Beliefs from Chain-of-Thought",
+      "authors": "Boppana et al.",
+      "venue": "arXiv",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.05488",
+      "description": "关键论文。比较 activation probing、early forced answering 和 CoT monitor。模型最终答案可从激活中被解码的时间远早于 monitor 检测时间。Probe-guided early exit 在 MMLU 上减少 80% token。",
+      "themes": ["T2"],
+      "is_key_paper": true,
+      "key_findings": [
+        "激活探针远早于 CoT monitor 解码最终答案",
+        "Probe-guided early exit 减少 80% token",
+        "在 DeepSeek-R1 671B 和 GPT-OSS 120B 上验证"
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "How does Chain of Thought Think? Mechanistic Interpretability of Chain-of-Thought Reasoning with Sparse Autoencoding",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2507.22928",
+      "description": "首个 feature-level 的 CoT 忠实性因果研究。结合 SAEs 和 activation patching 提取 CoT 过程中的单义特征。将 CoT 推理特征移植到非 CoT 运行中可提高答案 log-probability。",
+      "themes": ["T3"],
+      "key_findings": [
+        "首个 feature-level CoT 因果研究",
+        "CoT 推理特征可移植到非 CoT 运行",
+        "更大模型中 CoT 导致更高激活稀疏度"
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps",
+      "authors": "—",
+      "venue": "EMNLP 2025",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2502.14829",
+      "description": "通过 unlearning 单个推理步骤的内容 token 来因果性地度量忠实性。将忠实性定义为 unlearning 对预测的不利影响程度。",
+      "themes": ["T1"],
+      "key_findings": [
+        "提出基于 unlearning 的因果忠实性度量",
+        "可逐步骤评估忠实性"
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "FaithCoT-Bench: Benchmarking Instance-Level Faithfulness of Chain-of-Thought Reasoning",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2510.04040",
+      "description": "首个 instance-level CoT 忠实性基准。FINE-CoT: 1000+ 专家标注轨迹，4 个 LLM。评估 11 种检测方法（counterfactual、logit-based、LLM-as-judge）。发现更大模型产生更难检测的不忠实 CoT。",
+      "themes": ["T1", "T5"],
+      "key_findings": [
+        "首个 instance-level 忠实性基准",
+        "评估了 11 种检测方法",
+        "更大模型产生更难检测的不忠实 CoT",
+        "不包含激活探针方法（G7）"
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "Chain-of-Thought Is Not Explainability",
+      "authors": "Barez et al. (Oxford)",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": null,
+      "description": "论证 CoT 解释系统性地偏离模型计算。指出模型内部并行处理与外部顺序文本之间的结构性不匹配。提出三个前沿：因果验证、认知科学、人类监督。",
+      "themes": ["T4"],
+      "key_findings": [
+        "CoT 与内部计算存在结构性不匹配",
+        "并行内部处理 vs 顺序文本输出"
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations",
+      "authors": "Orgad et al.",
+      "venue": "ICLR 2025",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2410.02707",
+      "description": "内部表示编码的真实性信息远超此前认知。真实性集中在特定 token 上。错误检测器难以跨数据集泛化——真实性编码是多面的、不通用的。模型可能编码正确答案但生成错误答案。",
+      "themes": ["T2"],
+      "key_findings": [
+        "真实性信息集中在特定 token",
+        "检测器难以跨数据集泛化",
+        "真实性编码是多面的",
+        "模型可编码正确答案却生成错误答案"
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "Discovering Latent Knowledge in Language Models Without Supervision",
+      "authors": "Burns et al.",
+      "venue": "ICLR 2023",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2212.03827",
+      "description": "引入 CCS (Contrast-Consistent Search)：通过无监督探针在内部激活中找到真实性方向。比 zero-shot 高 4%。真实性探针的奠基性工作。",
+      "themes": ["T2"],
+      "key_findings": [
+        "无监督方法可从激活中提取真实性方向",
+        "CCS 比 zero-shot 高 4%"
+      ]
+    },
+    {
+      "id": "P13",
+      "title": "No Answer Needed: Predicting LLM Answer Accuracy from Question-Only Linear Probes",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2509.10625",
+      "description": "在答案生成前，仅从问题的激活中用线性探针预测正确性。预测能力在中间层饱和。跨数据集泛化良好，但数学推理上表现挣扎。",
+      "themes": ["T2"],
+      "key_findings": [
+        "问题激活即可预测答案正确性",
+        "预测能力在中间层饱和",
+        "数学推理泛化困难"
+      ]
+    },
+    {
+      "id": "P14",
+      "title": "Step-Level Sparse Autoencoder for Reasoning Process Interpretation",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.03031",
+      "description": "引入 SSAE (Step-Level SAE) 解决 token-level SAEs 与 step-level 推理的粒度不匹配。能分离推理方向和语义转换。线性探针可预测步骤正确性和逻辑性。",
+      "themes": ["T3"],
+      "key_findings": [
+        "SSAE 解决粒度不匹配问题",
+        "可预测步骤正确性和逻辑性",
+        "LLM 在生成时'知道'步骤属性"
+      ]
+    },
+    {
+      "id": "P15",
+      "title": "On the Biology of a Large Language Model",
+      "authors": "Anthropic",
+      "venue": "—",
+      "year": 2025,
+      "url": null,
+      "description": "Attribution graphs 用于追踪 Claude 中的信息流。开源了可视化工具。展示了中间推理链（如 Dallas → Texas → Austin）。",
+      "themes": ["T3"],
+      "key_findings": [
+        "可追踪模型内部信息流",
+        "展示了中间推理链的可视化"
+      ]
+    },
+    {
+      "id": "P16",
+      "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods",
+      "authors": "—",
+      "venue": "ICLR 2024",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2309.16042",
+      "description": "Activation patching 方法的系统性研究。比较 clean-corrupt、noising 和 denoising 方法。为因果干预建立最佳实践。",
+      "themes": ["T3"],
+      "key_findings": [
+        "系统比较了多种 activation patching 方法",
+        "建立了因果干预最佳实践"
+      ]
+    },
+    {
+      "id": "P17",
+      "title": "Analysing Chain of Thought Dynamics: Active Guidance or Unfaithful Post-hoc Rationalisation?",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2508.19827",
+      "description": "分析 CoT 到底是主动引导推理还是事后合理化。从 token 生成动态角度研究。",
+      "themes": ["T6"],
+      "key_findings": [
+        "从动态角度区分主动引导与事后合理化"
+      ]
+    },
+    {
+      "id": "P18",
+      "title": "Verifying Chain-of-Thought Reasoning via Its Computational Graph",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2510.09312",
+      "description": "通过构建推理步骤的计算图来验证 CoT。提供了忠实性验证的替代方法。",
+      "themes": ["T5"],
+      "key_findings": [
+        "计算图方法验证 CoT 忠实性"
+      ]
+    },
+    {
+      "id": "P19",
+      "title": "Beyond Linear Probes: Dynamic Safety Monitoring for Language Models",
+      "authors": "—",
+      "venue": "—",
+      "year": 2025,
+      "url": null,
+      "description": "提出超越线性探针的动态安全监控方法。使用非线性模型监控激活变化。",
+      "themes": ["T2"],
+      "key_findings": [
+        "非线性动态监控优于静态线性探针"
+      ]
+    },
+    {
+      "id": "P20",
+      "title": "Unsupervised Real-Time Hallucination Detection based on Internal States of Large Language Models",
+      "authors": "—",
+      "venue": "ACL Findings 2024",
+      "year": 2024,
+      "url": null,
+      "description": "MIND 框架：基于内部状态的无监督实时幻觉检测，无需标注数据。",
+      "themes": ["T2"],
+      "key_findings": [
+        "无监督训练实现实时幻觉检测",
+        "不需要标注数据"
+      ]
+    },
+    {
+      "id": "P21",
+      "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2507.05246",
+      "description": "正面结果：当 CoT 对推理确实必要时，模型难以向 monitor 隐藏推理过程。对 CoT 监控的安全应用有利。",
+      "themes": ["T4"],
+      "key_findings": [
+        "必要 CoT 难以被模型隐藏",
+        "对安全监控是正面结果"
+      ]
+    },
+    {
+      "id": "P22",
+      "title": "Monitoring Monitorability",
+      "authors": "OpenAI",
+      "venue": "—",
+      "year": 2025,
+      "url": null,
+      "description": "评估 CoT 推理的可监控性。研究 CoT 监控可靠的条件。",
+      "themes": ["T4"],
+      "key_findings": [
+        "定义了 CoT 可监控性条件"
+      ]
+    },
+    {
+      "id": "P23",
+      "title": "C2-Faith: Benchmarking LLM Judges for Causal and Coverage Faithfulness in Chain-of-Thought Reasoning",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.05167",
+      "description": "区分因果忠实性和覆盖忠实性，为 LLM-as-judge 方法建立基准。",
+      "themes": ["T5"],
+      "key_findings": [
+        "区分因果忠实性和覆盖忠实性",
+        "建立了 LLM-as-judge 忠实性评估基准"
+      ]
+    },
+    {
+      "id": "P24",
+      "title": "A Closer Look at Bias and Chain-of-Thought Faithfulness of Large (Vision) Language Models",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.23945",
+      "description": "将忠实性分析扩展到视觉-语言模型。研究偏置与忠实性的交互。",
+      "themes": ["T5"],
+      "key_findings": [
+        "忠实性分析扩展到多模态",
+        "偏置与忠实性存在交互作用"
+      ]
+    },
+    {
+      "id": "P25",
+      "title": "Making Reasoning Matter: Measuring and Improving Faithfulness of Chain-of-Thought Reasoning",
+      "authors": "—",
+      "venue": "—",
+      "year": 2024,
+      "url": null,
+      "description": "同时关注 CoT 忠实性的度量和改善方法。",
+      "themes": ["T1"],
+      "key_findings": [
+        "提出同时度量和改善忠实性的方法"
+      ]
+    },
+    {
+      "id": "P26",
+      "title": "Finding Sparse Autoencoder Representations Of Errors In CoT Prompting",
+      "authors": "—",
+      "venue": "OpenReview",
+      "year": 2025,
+      "url": null,
+      "description": "使用 SAEs 找到 CoT 推理错误的结构化表示。",
+      "themes": ["T3"],
+      "key_findings": [
+        "SAEs 可找到 CoT 错误的结构化表示"
+      ]
+    },
+    {
+      "id": "P27",
+      "title": "Controllable LLM Reasoning via Sparse Autoencoder-Based Steering",
+      "authors": "—",
+      "venue": "arXiv",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2601.03595",
+      "description": "使用 SAE 特征来控制 LLM 推理。展示了通过 feature-level 干预实现可控推理。",
+      "themes": ["T3"],
+      "key_findings": [
+        "SAE 特征可用于控制推理过程",
+        "Feature-level 干预实现可控推理"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "T1",
+      "name": "CoT 忠实性度量方法",
+      "name_en": "Behavioral/Intervention-Based Faithfulness Measurement",
+      "description": "通过行为干预和反事实实验来度量 CoT 忠实性的方法，包括注入错误、改写、偏置特征操纵、unlearning 等。",
+      "papers": ["P01", "P02", "P03", "P08", "P09", "P25"]
+    },
+    {
+      "id": "T2",
+      "name": "内部表示与忠实性探针",
+      "name_en": "Internal Representation Probing for Faithfulness",
+      "description": "核心主题。利用 probing classifier 从模型中间层激活中提取真实性/忠实性信号。涵盖 truthfulness probing、CoT 成功预测、答案解码、幻觉检测等。",
+      "papers": ["P05", "P06", "P11", "P12", "P13", "P19", "P20"],
+      "is_core_theme": true
+    },
+    {
+      "id": "T3",
+      "name": "CoT 的机械可解释性",
+      "name_en": "Mechanistic Interpretability of CoT",
+      "description": "使用 Sparse Autoencoders (SAEs)、activation patching、attribution graphs 等工具理解 CoT 的内部机制和信息流。",
+      "papers": ["P07", "P14", "P15", "P16", "P26", "P27"]
+    },
+    {
+      "id": "T4",
+      "name": "不忠实推理的安全影响",
+      "name_en": "Safety Implications of Unfaithful Reasoning",
+      "description": "不忠实 CoT 对 AI 安全的影响，包括 alignment faking、CoT 监控可靠性、可监控性等。",
+      "papers": ["P04", "P10", "P21", "P22"]
+    },
+    {
+      "id": "T5",
+      "name": "CoT 忠实性基准与评估",
+      "name_en": "Faithfulness Benchmarks and Evaluation",
+      "description": "CoT 忠实性的基准数据集和评估框架，包括 instance-level 标注、计算图验证、LLM-as-judge 等。",
+      "papers": ["P09", "P18", "P23", "P24"]
+    },
+    {
+      "id": "T6",
+      "name": "不忠实 CoT 的类型学与现象学",
+      "name_en": "Typology and Phenomenology of Unfaithful CoT",
+      "description": "不忠实 CoT 的分类和现象描述，包括偏置驱动的不忠实、隐式事后合理化、恢复错误、不忠实捷径等。",
+      "papers": ["P02", "P03", "P17"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "name": "从 Truthfulness Probing 到 Faithfulness Probing 的方法迁移",
+      "name_en": "Cross-Domain Transfer: Truthfulness Probing to Faithfulness Probing",
+      "confidence": "HIGH",
+      "type": "cross_domain_transfer",
+      "description": "现有探针工作 (P05, P06) 证明可以从激活中预测 CoT 成功/答案，但没有专门检测'不忠实'——即模型内部信念与外部 CoT 表述的偏离。从 truthfulness probing 到 faithfulness probing 的迁移尚未实现。",
+      "related_papers": ["P05", "P06", "P11", "P12"],
+      "opportunity": "设计 faithfulness probe，同时读取模型内部信念表示和 CoT 生成激活，检测两者偏离。"
+    },
+    {
+      "id": "G2",
+      "name": "行为方法与内部探针方法的系统比较",
+      "name_en": "Systematic Comparison of Behavioral vs. Probing Methods",
+      "confidence": "HIGH",
+      "type": "missing_diagnostic",
+      "description": "行为方法 (P01, P02, P03, P08) 和内部探针方法 (P05, P06, P11) 是两条独立研究线，没有工作在相同设置下系统比较两类方法的忠实性检测能力。",
+      "related_papers": ["P01", "P02", "P03", "P05", "P06", "P08", "P11"],
+      "opportunity": "在统一基准上同时运行两类方法，量化检测边界和互补增益。"
+    },
+    {
+      "id": "G3",
+      "name": "步骤级忠实性诊断",
+      "name_en": "Step-Level Faithfulness Diagnosis",
+      "confidence": "HIGH",
+      "type": "resolution_opportunity",
+      "description": "P06 展示了 probe-guided early exit，但没有用探针标记'哪些 CoT 步骤是不忠实的'。P14 可预测步骤正确性但非忠实性。步骤级忠实性诊断是自然但未实现的延伸。",
+      "related_papers": ["P06", "P14", "P08"],
+      "opportunity": "结合 P06 的激活探针和 P14 的步骤级表示，构建步骤级忠实性检测器。"
+    },
+    {
+      "id": "G4",
+      "name": "SAE 特征到忠实性分类器的转化",
+      "name_en": "SAE Features to Faithfulness Classifier",
+      "confidence": "MEDIUM",
+      "type": "cross_domain_transfer",
+      "description": "SAE-based CoT 分析 (P07, P14, P26) 发现了 CoT 相关特征，但没有将这些特征用于构建忠实性分类器或检测器。",
+      "related_papers": ["P07", "P14", "P26", "P27"],
+      "opportunity": "利用 SAE 提取的忠实/不忠实推理特征训练轻量级分类器。"
+    },
+    {
+      "id": "G5",
+      "name": "忠实性探针的泛化性问题",
+      "name_en": "Generalizability of Faithfulness Probes",
+      "confidence": "MEDIUM",
+      "type": "untested_assumption",
+      "description": "P11 发现真实性编码是多面的、不通用的，但未在 CoT faithfulness 检测场景中验证。忠实性探针是否同样 dataset-specific 尚不清楚。",
+      "related_papers": ["P11", "P13", "P05"],
+      "opportunity": "系统测试忠实性探针的跨任务、跨模型泛化能力。"
+    },
+    {
+      "id": "G6",
+      "name": "训练时利用探针信号提升忠实性",
+      "name_en": "Probe-in-the-Loop Training for Faithfulness",
+      "confidence": "MEDIUM",
+      "type": "overlooked_formulation",
+      "description": "所有探针工作 (P05, P06, P13) 都在推理时运行——没有探索训练时或微调时利用探针信号来主动提升 CoT 忠实性。",
+      "related_papers": ["P05", "P06", "P25"],
+      "opportunity": "设计 probe-in-the-loop training，将忠实性探针输出作为训练信号反馈给模型。"
+    },
+    {
+      "id": "G7",
+      "name": "基准中缺少激活探针方法",
+      "name_en": "Benchmarks Missing Activation Probe Methods",
+      "confidence": "HIGH",
+      "type": "missing_diagnostic",
+      "description": "P09 (FaithCoT-Bench) 评估了 11 种检测方法但不包括基于中间层激活探针的方法。基准缺少这一类重要方法。",
+      "related_papers": ["P09", "P05", "P06"],
+      "opportunity": "将激活探针方法纳入 FaithCoT-Bench 或设计新基准进行系统评估。"
+    },
+    {
+      "id": "G8",
+      "name": "闭源模型的探针替代方案",
+      "name_en": "Probe Alternatives for Closed-Weight Models",
+      "confidence": "LOW",
+      "type": "scaling_frontier",
+      "description": "现有探针工作主要在 open-weight 模型上进行。对 closed-weight reasoning models（如 o3, Claude with thinking）缺乏探针研究，需要替代方法。",
+      "related_papers": ["P05", "P06", "P03"],
+      "opportunity": "探索不需要直接访问激活的 faithfulness 检测方法，或通过 distillation 迁移探针能力。"
+    }
+  ],
+  "gap_priority_ranking": ["G1", "G3", "G2", "G7", "G4", "G5", "G6", "G8"],
+  "theme_connections": [
+    {
+      "from": "T1",
+      "to": "T2",
+      "relation": "互补对比",
+      "gap": "G2"
+    },
+    {
+      "from": "T2",
+      "to": "T3",
+      "relation": "方法迁移",
+      "gaps": ["G1", "G4"]
+    },
+    {
+      "from": "T1",
+      "to": "T5",
+      "relation": "评估框架",
+      "gap": "G7"
+    },
+    {
+      "from": "T2",
+      "to": "T4",
+      "relation": "应用层面"
+    },
+    {
+      "from": "T6",
+      "to": "T2",
+      "relation": "类型签名指导探针设计"
+    }
+  ]
+}

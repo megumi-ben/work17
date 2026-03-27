@@ -1,0 +1,454 @@
+{
+  "topic": "多维 IRT 驱动的基础模型自适应评测与排序恢复",
+  "date": "2026-03-20",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Lost in Benchmarks? Rethinking LLM Benchmarking with IRT",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "PSN-IRT (Pseudo-Siamese Network + IRT)，增强 IRT 框架用于 benchmark 质量审计",
+      "key_result": "分析 11 个 benchmark 共 41,871 题，揭示测量质量的显著且多样的缺陷",
+      "relevance": "直接相关：IRT 用于 benchmark 质量审计，但仅用一维 IRT",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.15055",
+      "themes": ["IRT 驱动的 LLM 评测质量分析"]
+    },
+    {
+      "id": "P02",
+      "title": "Learning Compact Representations of LLM Abilities via IRT",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "IrtNet: MoE 架构联合学习模型嵌入和题目参数",
+      "key_result": "学习 LLM 能力的紧凑表示，结合 IRT 与深度学习",
+      "relevance": "直接相关：深度学习增强 IRT 的能力建模",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.00844",
+      "themes": ["IRT 驱动的 LLM 评测质量分析"]
+    },
+    {
+      "id": "P03",
+      "title": "Lifting the Benchmark Iceberg with IRT",
+      "authors": [],
+      "year": 2025,
+      "venue": "OpenReview",
+      "method": "IRT 分析模型排名变异来源",
+      "key_result": "发现 benchmark iceberg 现象：排名差异更多源于隐藏实现选择",
+      "relevance": "高度相关：IRT 揭示 benchmark 不稳定性",
+      "source": "web",
+      "url": "https://openreview.net/forum?id=ZyVQqK7mcP",
+      "themes": ["IRT 驱动的 LLM 评测质量分析", "Benchmark 元评估与质量保证"]
+    },
+    {
+      "id": "P04",
+      "title": "Efficiently Measuring the Cognitive Ability of LLMs: An Adaptive Testing Perspective",
+      "authors": ["Zhuang", "Liu"],
+      "year": 2023,
+      "venue": "ICML 2024",
+      "method": "Rasch-based CAT + Fisher 信息选题",
+      "key_result": "首次将 CAT 用于 LLM 评测，显著减少所需题量",
+      "relevance": "核心前驱：一维 CAT for LLM 的开创性工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2306.10512",
+      "themes": ["自适应测试 (CAT) 用于 LLM 高效评测"]
+    },
+    {
+      "id": "P05",
+      "title": "Adaptive Testing for LLM Evaluation: A Psychometric Alternative to Static Benchmarks (ATLAS)",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "IRT-based CAT (ATLAS) + Fisher 信息",
+      "key_result": "减少高达 90% 评测题量（30-78 题 vs 数千题），在 5 个 benchmark 验证",
+      "relevance": "核心前驱：验证了自适应测试的效率增益",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2511.04689",
+      "themes": ["自适应测试 (CAT) 用于 LLM 高效评测"]
+    },
+    {
+      "id": "P06",
+      "title": "Confident Rankings with Fewer Items: Adaptive LLM Evaluation with Continuous Scores",
+      "authors": [],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "IRT-CAT + 连续分数支持 + 自适应停止准则",
+      "key_result": "50 题达 90% Kendall τ (vs 随机选题 75%)",
+      "relevance": "直接相关：扩展 CAT 到连续评分，但仍限于一维",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.13885",
+      "themes": ["自适应测试 (CAT) 用于 LLM 高效评测"]
+    },
+    {
+      "id": "P07",
+      "title": "CAT4AI: Adaptive Testing Framework for AI Models",
+      "authors": ["bigdata-ustc"],
+      "year": 2024,
+      "venue": "GitHub",
+      "method": "开源框架：IRT + MIRT + NCD + 多种选题算法",
+      "key_result": "唯一包含 MIRT 的 LLM CAT 工具，但 MIRT 功能未被大规模验证",
+      "relevance": "直接相关：可用于本研究的 MIRT + CAT 实验",
+      "source": "web",
+      "url": "https://github.com/bigdata-ustc/CAT4AI",
+      "themes": ["自适应测试 (CAT) 用于 LLM 高效评测", "心理测量基础与多维 IRT"]
+    },
+    {
+      "id": "P08",
+      "title": "Diagnosing Reliability of LLM-as-a-Judge via IRT",
+      "authors": [],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "IRT-GRM (Graded Response Model)",
+      "key_result": "诊断 LLM 评委的测量行为和多种不可靠性来源",
+      "relevance": "间接相关：IRT 在评测可靠性中的创新应用",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.00521",
+      "themes": ["IRT 驱动的 LLM 评测质量分析"]
+    },
+    {
+      "id": "P09",
+      "title": "Latency-Response Theory Model (LaRT)",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "IRT + Chain-of-Thought 推理延迟联合建模",
+      "key_result": "LaRT 排名优于纯 IRT，在多个评价指标上表现更好",
+      "relevance": "间接相关：IRT 的创新扩展，引入非正确率信号",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2512.07019",
+      "themes": ["IRT 驱动的 LLM 评测质量分析"]
+    },
+    {
+      "id": "P10",
+      "title": "Evaluating General-Purpose AI with Psychometrics",
+      "authors": ["Xie"],
+      "year": 2023,
+      "venue": "MSR-TR-2023-41",
+      "method": "概念框架：从任务导向到构念导向评测",
+      "key_result": "提出用心理测量学构念替代固定任务 benchmark 的评测范式",
+      "relevance": "高度相关：理论动机和框架基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2310.16379",
+      "themes": ["心理测量基础与多维 IRT"]
+    },
+    {
+      "id": "P11",
+      "title": "tinyBenchmarks: Evaluating LLMs with Fewer Examples",
+      "authors": ["Polo", "Weber"],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "method": "IRT + 聚类子集选择",
+      "key_result": "100 题估计 MMLU (14K 题)，误差 < 2%",
+      "relevance": "高度相关：非自适应高效评测的代表性工作",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.14992",
+      "themes": ["非自适应 Benchmark 子集选择与压缩"]
+    },
+    {
+      "id": "P12",
+      "title": "metabench: A Sparse Benchmark of Reasoning and Knowledge",
+      "authors": [],
+      "year": 2024,
+      "venue": "ICLR 2025",
+      "method": "因子分析 + 稀疏子集提取",
+      "key_result": "不到原始 3% 的题量，RMSE 0.58%，Spearman r=0.94",
+      "relevance": "高度相关：benchmark 压缩的极限表现",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2407.12844",
+      "themes": ["非自适应 Benchmark 子集选择与压缩"]
+    },
+    {
+      "id": "P13",
+      "title": "SubLIME: Subset Selection via Rank Correlation Prediction",
+      "authors": [],
+      "year": 2025,
+      "venue": "ACL 2025",
+      "method": "排名相关预测 (RCP) + anchor LLM",
+      "key_result": "5-20 个 anchor LLM + 1-20% 数据保持排名，80-99% 成本削减",
+      "relevance": "高度相关：非自适应子集选择的最新方法",
+      "source": "web",
+      "url": "https://aclanthology.org/2025.acl-long.1477/",
+      "themes": ["非自适应 Benchmark 子集选择与压缩"]
+    },
+    {
+      "id": "P14",
+      "title": "Scales++: Compute Efficient Evaluation Subset Selection",
+      "authors": [],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "16 个认知维度嵌入 + 聚类选子集",
+      "key_result": "无需历史数据，基于认知维度结构选子集",
+      "relevance": "间接相关：认知维度驱动的子集选择",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.26384",
+      "themes": ["非自适应 Benchmark 子集选择与压缩"]
+    },
+    {
+      "id": "P15",
+      "title": "Reliable and Efficient Amortized Model-Based Evaluation (REEval)",
+      "authors": ["Truong"],
+      "year": 2025,
+      "venue": "Preprint (Stanford CRFM)",
+      "method": "IRT-CAT + 摊销校准 + LLM 生成题目",
+      "key_result": "集成到 HELM 框架；支持 22 个数据集的预校准难度",
+      "relevance": "核心前驱：工业级 IRT-CAT 系统",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2503.13335",
+      "themes": ["自适应测试 (CAT) 用于 LLM 高效评测"]
+    },
+    {
+      "id": "P16",
+      "title": "What Does Your Benchmark Really Measure?",
+      "authors": ["Jo", "Wilson"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "评测即推断框架 + 自适应样本复杂度算法",
+      "key_result": "提出从能力理论出发设计评测的原则框架，包含自适应算法",
+      "relevance": "高度相关：评测的理论基础——推断视角",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.19590",
+      "themes": ["Benchmark 元评估与质量保证"]
+    },
+    {
+      "id": "P17",
+      "title": "RankLLM: Weighted Ranking of LLMs by Quantifying Question Difficulty",
+      "authors": [],
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "method": "非参数二部图分数传播",
+      "key_result": "0.006 秒收敛，90% 与人类判断一致，优于 IRT baseline",
+      "relevance": "直接相关：IRT 的非参数竞争者",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.12424",
+      "themes": ["排序理论与非参数方法"]
+    },
+    {
+      "id": "P18",
+      "title": "Beyond Overall Accuracy: A Psychometric Deep Dive (MedIRT)",
+      "authors": ["Luo"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "逐主题 1D 2PL-IRT 分析 80 个 LLM",
+      "key_result": "发现尖刺型能力画像：总排名第 23 的模型在特定领域排名第 1",
+      "relevance": "直接相关：IRT 揭示多维能力结构，但未用 MIRT 做联合建模",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.24186",
+      "themes": ["IRT 驱动的 LLM 评测质量分析"]
+    },
+    {
+      "id": "P19",
+      "title": "Benchmark²: Systematic Evaluation of LLM Benchmarks",
+      "authors": ["Qian", "Huang"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "跨基准一致性 + 区分力 + 能力对齐偏差",
+      "key_result": "15 个 benchmark × 11 个 LLM 的系统元评估",
+      "relevance": "间接相关：benchmark 质量评估框架",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.03986",
+      "themes": ["Benchmark 元评估与质量保证"]
+    },
+    {
+      "id": "P20",
+      "title": "How Benchmark Prediction from Fewer Data Misses the Mark",
+      "authors": ["Zhang", "Dorner", "Hardt"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "11 种方法 × 19 个 benchmark 系统评估",
+      "key_result": "所有方法依赖模型相似性，外推时失败；随机抽样 baseline 出奇有竞争力",
+      "relevance": "高度相关：揭示高效评测方法的根本局限",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.07673",
+      "themes": ["Benchmark 元评估与质量保证"]
+    },
+    {
+      "id": "P21",
+      "title": "Lifelong Benchmarks: Efficient Model Evaluation",
+      "authors": [],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "Sort & Search 动态规划",
+      "key_result": "1000× 计算成本降低（180 GPU 天 → 5 GPU 小时）",
+      "relevance": "间接相关：动态扩展 benchmark 的效率方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2402.19472",
+      "themes": ["非自适应 Benchmark 子集选择与压缩"]
+    },
+    {
+      "id": "P22",
+      "title": "LEGO-IRT: Unified Framework for Data-Efficient LLM Evaluation",
+      "authors": ["Liao", "Zhang", "Wu", "Fang"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "统一 IRT 框架（二值 + 连续指标）",
+      "key_result": "跨 benchmark 共享结构信息，支持连续评分",
+      "relevance": "直接相关：统一 IRT 框架，但未做 MIRT 或 CAT",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.04051",
+      "themes": ["IRT 驱动的 LLM 评测质量分析"]
+    },
+    {
+      "id": "P23",
+      "title": "Multidimensional IRT in the Style of Collaborative Filtering",
+      "authors": [],
+      "year": 2023,
+      "venue": "Preprint",
+      "method": "MIRT ↔ 协同过滤的形式等价性",
+      "key_result": "建立 MIRT 与推荐系统的理论桥梁",
+      "relevance": "高度相关：MIRT 的 ML 理论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2301.00909",
+      "themes": ["心理测量基础与多维 IRT"]
+    },
+    {
+      "id": "P24",
+      "title": "Survey of Computerized Adaptive Testing: A Machine Learning Perspective",
+      "authors": [],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "综述：IRT/MIRT/NCD + CAT 选题策略全景",
+      "key_result": "系统整理 CAT 方法论，含 MIRT 选题策略",
+      "relevance": "高度相关：CAT 方法论综述",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2404.00712",
+      "themes": ["心理测量基础与多维 IRT", "自适应测试 (CAT) 用于 LLM 高效评测"]
+    },
+    {
+      "id": "P25",
+      "title": "Partial Recovery for Top-k Ranking: Optimality of MLE",
+      "authors": ["Chen"],
+      "year": 2022,
+      "venue": "Annals of Statistics",
+      "method": "BTL 模型下的 MLE 和谱方法理论分析",
+      "key_result": "给出 top-k 识别的极小极大最优样本复杂度",
+      "relevance": "间接相关：排序恢复的理论基础，尚未与 IRT/CAT 连接",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2006.16485",
+      "themes": ["排序理论与非参数方法"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "IRT 驱动的 LLM 评测质量分析",
+      "papers": ["P01", "P02", "P03", "P08", "P09", "P10", "P18", "P22"],
+      "status": "active",
+      "dominant_approach": "一维 2PL/3PL IRT 拟合 model × item 响应矩阵",
+      "summary": "IRT 已成为审计 LLM benchmark 质量的标准工具，可发现低质量题目、benchmark 冰山现象和被平均分掩盖的多维能力差异。但所有工作仍限于一维 IRT。"
+    },
+    {
+      "name": "自适应测试 (CAT) 用于 LLM 高效评测",
+      "papers": ["P04", "P05", "P06", "P07", "P15", "P24"],
+      "status": "active",
+      "dominant_approach": "一维 IRT + Fisher 信息最大化选题",
+      "summary": "CAT 已验证可减少 90% 评测题量，但所有实现均基于一维模型。MIRT-based 多维选题策略在 LLM 评测中未被测试。"
+    },
+    {
+      "name": "非自适应 Benchmark 子集选择与压缩",
+      "papers": ["P11", "P12", "P13", "P14", "P21"],
+      "status": "active",
+      "dominant_approach": "IRT/因子分析 + 聚类/优化选固定子集",
+      "summary": "固定子集选择可实现 80-99% 成本削减（tinyBenchmarks 100 题误差 <2%），但依赖已有模型集合的相似性，外推时失败。"
+    },
+    {
+      "name": "Benchmark 元评估与质量保证",
+      "papers": ["P03", "P16", "P19", "P20"],
+      "status": "emerging",
+      "dominant_approach": "跨基准一致性分析 + 理论框架",
+      "summary": "新兴方向，关注评测方法本身的可靠性。揭示所有 benchmark prediction 方法在外推时失败，随机抽样 baseline 出奇有竞争力。"
+    },
+    {
+      "name": "排序理论与非参数方法",
+      "papers": ["P17", "P25"],
+      "status": "emerging",
+      "dominant_approach": "图传播 / BTL 模型下的理论分析",
+      "summary": "RankLLM 提出快速非参数排序替代 IRT；top-k 排序理论给出样本复杂度界但未与 IRT/CAT 连接。"
+    },
+    {
+      "name": "心理测量基础与多维 IRT (MIRT)",
+      "papers": ["P10", "P23", "P24"],
+      "status": "emerging",
+      "dominant_approach": "MIRT 理论 + 变分推断/协同过滤视角",
+      "summary": "MIRT 理论成熟、工具可用，但在 LLM 评测中几乎无实证应用。MIRT 与协同过滤的等价性为 ML 社区提供了理解桥梁。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "MIRT 在 LLM 评测中几乎未被实证应用：现有工作全部使用一维 IRT 或逐主题独立 IRT，未进行联合多维建模",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P01", "P04", "P05", "P06", "P18", "P07"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "MIRT-based 多维自适应选题策略未在 LLM 评测中测试：CAT 工作仅用一维 Fisher 信息选题",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P04", "P05", "P06", "P24"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "自适应 IRT/CAT 方法的排序恢复缺乏理论保证：无论文给出 IRT/MIRT 模型下自适应选题的样本复杂度界",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P25", "P20", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "自适应与非自适应方法缺乏系统公平对比：两类方法各自报告效率增益，但未在相同条件下 head-to-head 比较",
+      "type": "untested assumption",
+      "evidence_papers": ["P05", "P06", "P11", "P12", "P13"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "top-k 模型识别场景下的评测效率研究缺失：现有方法优化全排序恢复或分数估计，未针对 top-k 识别",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P06", "P25"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G6",
+      "description": "缺少基于公开 leaderboard response matrix 的 MIRT 实证分析和可复现工具链",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P01", "P11", "P12"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G7",
+      "description": "MIRT 发现的潜在维度是否对应有意义的能力区分（如推理 vs 知识 vs 语言理解）未被验证",
+      "type": "untested assumption",
+      "evidence_papers": ["P10", "P18", "P14"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G8",
+      "description": "连续评分 + MIRT + CAT 的组合尚无研究",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P06", "P22"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G9",
+      "description": "高效评测方法在新模型（冷启动）场景的泛化能力不足，外推时失败",
+      "type": "scaling frontier",
+      "evidence_papers": ["P20", "P15"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "IRT 局部独立性假设在 LLM benchmark（同 passage 多题、多轮对话）中的适用性未被检验",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P04"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}

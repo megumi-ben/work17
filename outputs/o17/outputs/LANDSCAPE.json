@@ -1,0 +1,454 @@
+{
+  "topic": "推理深度与事实准确度的拮抗关系：多步推理中的幻觉级联放大效应",
+  "date": "2026-03-19",
+  "paper_count": 25,
+  "sources_used": ["web"],
+  "papers": [
+    {
+      "id": "P01",
+      "title": "How Language Model Hallucinations Can Snowball",
+      "authors": ["Muru Zhang", "Ofir Press", "William Merrill", "Alisa Liu", "Noah A. Smith"],
+      "year": 2023,
+      "venue": "ICML 2024",
+      "method": "实验分析 hallucination snowballing 现象，构建三个 QA 数据集评估 ChatGPT 和 GPT-4",
+      "key_result": "ChatGPT/GPT-4 能事后识别 67%/87% 的自身错误，但生成时仍会 over-commit 到早期错误",
+      "relevance": "奠基性工作，首次定义和实验验证 hallucination snowballing",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2305.13534",
+      "themes": ["Snowball Effect 与推理链错误级联"]
+    },
+    {
+      "id": "P02",
+      "title": "Rethinking External Slow-Thinking: From Snowball Errors to Probability of Correct Reasoning",
+      "authors": ["Zeyu Gan", "Yun Liao", "Yong Liu"],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "method": "信息论框架分析 snowball errors，比较多种 slow-thinking 方法",
+      "key_result": "信息损失在推理过程中可超线性积累；扩大搜索范围比复杂框架设计更有效",
+      "relevance": "直接量化了推理链中的错误积累速率，是级联放大效应的理论基础",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2501.15602",
+      "themes": ["Snowball Effect 与推理链错误级联"]
+    },
+    {
+      "id": "P03",
+      "title": "Streaming Hallucination Detection in Long Chain-of-Thought Reasoning",
+      "authors": ["Haolang Lu", "Minghui Pan", "Ripeng Li", "Guoshun Nan", "Jialin Zhuang", "Zijie Zhao", "Zhongxiang Sun", "Kun Wang", "Yang Liu"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "将幻觉建模为 evolving latent state，引入 cumulative prefix-level hallucination signal",
+      "key_result": "构建 10K+ CoT 轨迹、200K+ 推理步骤、40K+ 幻觉步骤数据集",
+      "relevance": "首次将长 CoT 幻觉作为动态过程建模，支持流式检测",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.02170",
+      "themes": ["推理过程中的幻觉检测", "Snowball Effect 与推理链错误级联"]
+    },
+    {
+      "id": "P04",
+      "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+      "authors": ["James Xu Zhao", "Bryan Hooi", "See-Kiong Ng"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "评估 14 个推理模型在两个知识密集 benchmark 上的 test-time scaling",
+      "key_result": "增加推理计算不提升知识任务准确率；extended reasoning 引发确认偏差和过度自信幻觉",
+      "relevance": "核心证据：推理深度增加不等于事实准确度提升",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.06861",
+      "themes": ["推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P05",
+      "title": "The Reasoning Trap: How Enhancing LLM Reasoning Amplifies Tool Hallucination",
+      "authors": ["Chenlong Yin", "Zeyang Sha", "Shiwen Cui", "Changhua Meng"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "因果分析 reasoning RL 对 tool hallucination 的影响；SimpleToolHalluBench",
+      "key_result": "RL 增强推理与 tool 幻觉成正比增长；reliability-capability tradeoff；机制层面 RL 崩塌 tool-reliability 表示",
+      "relevance": "建立推理增强与幻觉放大的因果关系",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2510.22977",
+      "themes": ["推理增强与幻觉放大的因果关系"]
+    },
+    {
+      "id": "P06",
+      "title": "Reasoning Models Hallucinate More: Factuality-Aware Reinforcement Learning for Large Reasoning Models",
+      "authors": ["Junyi Li", "Hwee Tou Ng"],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "method": "FSPO：步骤级事实性验证 + token-level advantage 调整",
+      "key_result": "理论分析高方差梯度、熵随机性、伪局部最优导致推理 RL 幻觉；FSPO 有效缓解",
+      "relevance": "从理论和方法双角度解释为何推理 RL 导致更多幻觉",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.24630",
+      "themes": ["推理增强与幻觉放大的因果关系", "步骤级忠实性与奖励设计"]
+    },
+    {
+      "id": "P07",
+      "title": "Are Reasoning Models More Prone to Hallucination?",
+      "authors": ["Zijun Yao", "Yantao Liu", "Yanxu Chen", "Jianhui Chen", "Junfeng Fang", "Lei Hou", "Juanzi Li", "Tat-Seng Chua"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "系统评估不同训练路径的 LRM 幻觉率；行为分析（Flaw Repetition, Think-Answer Mismatch）",
+      "key_result": "full post-training (cold-start SFT + RL) 缓解幻觉，distillation 增加幻觉",
+      "relevance": "区分不同训练路径对推理幻觉的差异化影响",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.23646",
+      "themes": ["推理增强与幻觉放大的因果关系"]
+    },
+    {
+      "id": "P08",
+      "title": "Stop Rewarding Hallucinated Steps: Faithfulness-Aware Step-Level Reinforcement Learning for Small Reasoning Models",
+      "authors": ["Shuo Nie", "Hexuan Deng", "Chao Wang", "Ruiyu Fang", "Xuebo Liu", "Shuangyong Song", "Yu Li", "Min Zhang", "Xuelong Li"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "FaithRL：步骤级忠实性奖励 (process reward model) + truncated resampling",
+      "key_result": "幻觉减少 3.86% (F1), 3.48% (LLM-judge)；证明幻觉步骤 trigger 后续错误",
+      "relevance": "实验证据：步骤级幻觉会级联传播到后续推理",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.05897",
+      "themes": ["推理增强与幻觉放大的因果关系", "步骤级忠实性与奖励设计"]
+    },
+    {
+      "id": "P09",
+      "title": "Chain-of-Thought Prompting Obscures Hallucination Cues in Large Language Models: An Empirical Evaluation",
+      "authors": ["Jiahao Cheng", "Tiancheng Su", "Jia Yuan", "Guoxiu He", "Jiawei Liu", "Xinqi Tao", "Jingwen Xie", "Huaxia Li"],
+      "year": 2025,
+      "venue": "EMNLP 2025 Findings",
+      "method": "评估多种 CoT 方法对多种幻觉检测方法的影响（三维度：分布、准确率、置信度）",
+      "key_result": "CoT 降低幻觉频率但掩盖检测信号，形成检测-推理悖论",
+      "relevance": "揭示推理与检测之间的根本矛盾",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2506.17088",
+      "themes": ["推理过程中的幻觉检测"]
+    },
+    {
+      "id": "P10",
+      "title": "Between Underthinking and Overthinking: An Empirical Study of Reasoning Length and Correctness in LLMs",
+      "authors": ["Jinyan Su", "Jennifer Healey", "Preslav Nakov", "Claire Cardie"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "推理长度与正确性的系统经验研究",
+      "key_result": "LLM 对简单问题过度推理、对难题推理不足；准确率在超过阈值后下降",
+      "relevance": "直接证据：推理深度与准确度的非单调关系",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.00127",
+      "themes": ["推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P11",
+      "title": "Why Language Models Hallucinate",
+      "authors": ["Adam Tauman Kalai", "Ofir Nachum", "Santosh S. Vempala", "Edwin Zhang"],
+      "year": 2025,
+      "venue": "Preprint (OpenAI)",
+      "method": "理论分析：幻觉作为二元分类错误，训练/评估激励错位",
+      "key_result": "幻觉源于模型被优化为善于猜测而非承认不确定性；修改评估基准即可改善",
+      "relevance": "幻觉根源的理论框架，解释为何推理模型不知道自己不知道",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.04664",
+      "themes": ["幻觉的理论基础"]
+    },
+    {
+      "id": "P12",
+      "title": "Hallucination is Inevitable: An Innate Limitation of Large Language Models",
+      "authors": ["Ziwei Xu", "Sanjay Jain", "Mohan Kankanhalli"],
+      "year": 2024,
+      "venue": "Preprint",
+      "method": "学习理论证明 LLM 无法学习所有可计算函数",
+      "key_result": "幻觉在数学上不可完全消除（computability argument）",
+      "relevance": "理论下界：幻觉的不可避免性为级联放大研究设定了理论边界",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2401.11817",
+      "themes": ["幻觉的理论基础"]
+    },
+    {
+      "id": "P13",
+      "title": "Reasoning Large Language Model Errors Arise from Hallucinating Critical Problem Features",
+      "authors": ["Alex Heyman", "Joel Zylberberg"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "图着色任务测试 6 个 RLLM（o1-mini, o3-mini, DeepSeek-R1 等）",
+      "key_result": "RLLM 幻觉出问题中不存在的约束（虚假边），此现象跨模型和复杂度级别一致",
+      "relevance": "推理错误源于问题特征幻觉（input hallucination）而非推理逻辑错误",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.12151",
+      "themes": ["推理增强与幻觉放大的因果关系"]
+    },
+    {
+      "id": "P14",
+      "title": "Tracking the Limits of Knowledge Propagation: How LLMs Fail at Multi-Step Reasoning with Conflicting Knowledge",
+      "authors": ["Yiyang Feng", "Zeming Chen", "Haotian Wu", "Jiawei Zhou", "Antoine Bosselut"],
+      "year": 2026,
+      "venue": "EACL 2026",
+      "method": "TRACK benchmark：三域（Wiki/Code/Math）知识冲突多步推理",
+      "key_result": "提供更新事实反而恶化性能；冲突 hop 数增加导致更严重退化",
+      "relevance": "知识冲突下多步推理的失败模式——每增加一步，退化加剧",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2601.15495",
+      "themes": ["Snowball Effect 与推理链错误级联"]
+    },
+    {
+      "id": "P15",
+      "title": "HARP: Hallucination Detection via Reasoning Subspace Projection",
+      "authors": ["Junjie Hu", "Gang Tu", "ShengYu Cheng", "Jinxin Li", "Jinting Wang", "Rui Chen", "Zhilong Zhou", "Dongbo Shan"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "SVD 分解 unembedding layer → 语义/推理子空间；投影到推理子空间检测幻觉",
+      "key_result": "TriviaQA AUROC 92.8%，超越前最优 7.5%；特征维度降至 5%",
+      "relevance": "内部表示视角的幻觉检测，可能扩展到推理链中的逐步检测",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2509.11536",
+      "themes": ["推理过程中的幻觉检测"]
+    },
+    {
+      "id": "P16",
+      "title": "Detection and Mitigation of Hallucination in Large Reasoning Models: A Mechanistic Perspective",
+      "authors": ["Zhongxiang Sun", "Qipeng Wang", "Haoyu Wang", "Xiao Zhang", "Jun Xu"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "Reasoning Score 量化推理深度（late-layer logit divergence）；RHD 检测；GRPO-R 缓解",
+      "key_result": "识别三种幻觉模式：早期深度波动、错误回溯、虚假验证导致 overthinking",
+      "relevance": "机制视角理解推理幻觉，连接了推理深度与幻觉模式",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2505.12886",
+      "themes": ["推理过程中的幻觉检测", "推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P17",
+      "title": "Learning to Reason for Factuality",
+      "authors": ["Xilun Chen", "Ilia Kulikov", "Vincent-Pierre Berges", "Barlas Oğuz", "Rulin Shao", "Gargi Ghosh", "Jason Weston", "Wen-tau Yih"],
+      "year": 2025,
+      "venue": "Preprint (Meta)",
+      "method": "多维奖励函数（事实精度+细节+相关性）的 online RL",
+      "key_result": "幻觉率降低 23.1pp，细节增加 23%，性能无退化",
+      "relevance": "成功打破 reliability-capability tradeoff 的案例",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.05618",
+      "themes": ["步骤级忠实性与奖励设计"]
+    },
+    {
+      "id": "P18",
+      "title": "Trustworthy Reasoning: Evaluating and Enhancing Factual Accuracy in LLM Intermediate Thought Processes",
+      "authors": ["Rui Jiao", "Yue Zhang", "Jinku Li"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "RELIANCE: 事实检查分类器 + enhanced GRPO + 机制可解释性",
+      "key_result": "Claude-3.7/GPT-o1 中间推理准确率仅 81.93%/82.57%；改善幅度达 49.90%",
+      "relevance": "量化了中间推理步骤的事实准确率——直接支持级联放大假设",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.22940",
+      "themes": ["推理过程中的幻觉检测", "步骤级忠实性与奖励设计"]
+    },
+    {
+      "id": "P19",
+      "title": "Stop Spinning Wheels: Mitigating LLM Overthinking via Mining Patterns for Early Reasoning Exit",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "挖掘推理动态模式，实现早期退出",
+      "key_result": "过度推理不仅浪费计算还损害性能",
+      "relevance": "过度推理缓解策略",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.17627",
+      "themes": ["推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P20",
+      "title": "Reconsidering Overthinking: Penalizing Internal and External Redundancy in CoT Reasoning",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "惩罚 CoT 中的内部和外部冗余",
+      "key_result": "冗余推理步骤分散注意力，导致偏离正确推理路径",
+      "relevance": "冗余推理与准确度退化的机制",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2508.02178",
+      "themes": ["推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P21",
+      "title": "Do LLMs Overthink Basic Math Reasoning? Benchmarking the Accuracy-Efficiency Tradeoff",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "评估 GPT-5 等模型在数学推理中的计算效率",
+      "key_result": "增加推理预算产生极小准确率提升；GPT-5 中/高预算准确率相同",
+      "relevance": "推理计算的边际效用递减的直接证据",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2507.04023",
+      "themes": ["推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P22",
+      "title": "Mitigating Overthinking in Large Reasoning LMs via Reasoning Path Deviation Monitoring",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "推理路径偏差监测实现实时质量控制",
+      "key_result": "可在推理过程中检测偏离正确路径的时刻",
+      "relevance": "动态监控推理质量的方法",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2603.14251",
+      "themes": ["推理深度与准确度的非单调关系"]
+    },
+    {
+      "id": "P23",
+      "title": "FaithRL: Learning to Reason Faithfully through Step-Level Faithfulness Maximization",
+      "authors": ["Multiple authors"],
+      "year": 2026,
+      "venue": "Preprint",
+      "method": "步骤级忠实性最大化的 RL",
+      "key_result": "outcome-based RL 的标量奖励遮蔽步骤级保真度，导致奖励黑客",
+      "relevance": "忠实推理的 RL 训练",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2602.03507",
+      "themes": ["步骤级忠实性与奖励设计"]
+    },
+    {
+      "id": "P24",
+      "title": "Improving Intermediate Reasoning in Zero-Shot CoT with Filter Supervisor-Self Correction",
+      "authors": ["Multiple authors"],
+      "year": 2024,
+      "venue": "Neurocomputing",
+      "method": "过滤器 + 自我纠正改善零样本 CoT 中间推理",
+      "key_result": "改善中间推理步骤质量",
+      "relevance": "中间步骤修正的早期工作",
+      "source": "web",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0925231224019908",
+      "themes": ["步骤级忠实性与奖励设计"]
+    },
+    {
+      "id": "P25",
+      "title": "Hallucinations Can Be Made Statistically Negligible",
+      "authors": ["Multiple authors"],
+      "year": 2025,
+      "venue": "Preprint",
+      "method": "理论分析回应 P12：幻觉概率可通过改进训练数据和算法任意降低",
+      "key_result": "虽不可完全消除，但可统计上忽略不计",
+      "relevance": "P12 理论的精化，设定实用上限",
+      "source": "web",
+      "url": "https://arxiv.org/abs/2502.12187",
+      "themes": ["幻觉的理论基础"]
+    }
+  ],
+  "themes": [
+    {
+      "name": "推理增强与幻觉放大的因果关系",
+      "papers": ["P05", "P06", "P07", "P08", "P13", "P23"],
+      "status": "active",
+      "dominant_approach": "通过 RL 强化推理能力，观察幻觉率变化，建立因果关系",
+      "summary": "推理能力增强与幻觉放大之间存在系统性因果关系。RL 训练推理能力时，幻觉与任务性能同比例增长。理论根因包括高方差梯度、熵随机性、伪局部最优。训练路径（full post-training vs distillation）对幻觉有差异化影响。"
+    },
+    {
+      "name": "Snowball Effect 与推理链错误级联",
+      "papers": ["P01", "P02", "P03", "P14"],
+      "status": "active",
+      "dominant_approach": "实验分析 + 信息论建模",
+      "summary": "推理链中的错误不是线性积累而是超线性级联。模型会 over-commit 到早期错误，信息损失可超线性积累。知识冲突会加剧多步推理退化。长 CoT 幻觉可建模为 evolving latent state。"
+    },
+    {
+      "name": "推理深度与准确度的非单调关系",
+      "papers": ["P04", "P10", "P16", "P19", "P20", "P21", "P22"],
+      "status": "active",
+      "dominant_approach": "经验研究 + 推理效率优化",
+      "summary": "更多推理不总是更好。test-time compute scaling 在知识密集任务上失效甚至有害。LLM 对简单问题过度推理、对难题推理不足。准确率在超过推理长度阈值后下降。冗余步骤和过度验证是主要驱动因素。"
+    },
+    {
+      "name": "推理过程中的幻觉检测",
+      "papers": ["P03", "P09", "P15", "P16", "P18"],
+      "status": "active",
+      "dominant_approach": "内部表示分析 + 步骤级监督",
+      "summary": "检测推理过程幻觉面临独特挑战：CoT 掩盖检测信号（检测-推理悖论）。内部表示方法（HARP 子空间投影、Reasoning Score）提供新途径。中间步骤事实准确率仅约 82%，5 步链中至少一步出错概率约 63%。"
+    },
+    {
+      "name": "幻觉的理论基础",
+      "papers": ["P11", "P12", "P25"],
+      "status": "mature",
+      "dominant_approach": "计算理论 + 统计学分析",
+      "summary": "幻觉不可完全消除（computability argument）但可统计上忽略不计。幻觉根源是训练/评估激励错位——模型被优化为猜测而非承认不确定性。"
+    },
+    {
+      "name": "步骤级忠实性与奖励设计",
+      "papers": ["P06", "P08", "P17", "P23", "P24"],
+      "status": "emerging",
+      "dominant_approach": "步骤级 RL + 过程奖励模型",
+      "summary": "从 outcome-level 到 step-level 的奖励粒度细化。outcome-based RL 忽视中间步骤忠实性导致奖励黑客。多维奖励函数（事实精度+细节+相关性）可突破 tradeoff。步骤级验证的可扩展性仍是瓶颈。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "description": "缺乏多步推理中幻觉级联放大速率的定量模型：无工作建立'推理步骤数→幻觉率'的精确数学模型（如衰减函数、相变点）",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P02", "P18", "P01"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G2",
+      "description": "推理增强-幻觉放大 tradeoff 的可突破条件未明确：P05 发现 tradeoff，P17 成功突破——系统研究何时/为何可突破尚缺",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P05", "P17", "P06"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G3",
+      "description": "知识边界感知缺失：推理模型不知道自己'不知道什么'，在推理中超越知识边界时无法检测和停止",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P04", "P11", "P13"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G4",
+      "description": "CoT 检测悖论的解决方案空白：CoT 掩盖检测信号与内部表示检测方法两条线未交汇",
+      "type": "resolution opportunity",
+      "evidence_papers": ["P09", "P15", "P16"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G5",
+      "description": "跨推理步骤的幻觉传播机制未被可解释性工具研究：单步内部表示分析已有，但幻觉如何从第 k 步传播到第 k+1 步的机制未知",
+      "type": "cross-domain transfer",
+      "evidence_papers": ["P15", "P16", "P03"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G6",
+      "description": "Overthinking 的最优停止准则缺乏理论基础：缺乏基于信息论或决策论的最优停止准则",
+      "type": "overlooked formulation",
+      "evidence_papers": ["P10", "P19", "P22", "P02"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G7",
+      "description": "多步推理幻觉的标准化 benchmark 缺失：缺乏专门评估'推理步数 vs 幻觉率'关系的 benchmark",
+      "type": "missing diagnostic",
+      "evidence_papers": ["P03", "P14", "P18"],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "G8",
+      "description": "推理幻觉的领域差异未被系统研究：数学推理 vs 常识推理 vs 知识推理中幻觉级联的表现可能截然不同",
+      "type": "untested assumption",
+      "evidence_papers": ["P14", "P13", "P21"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G9",
+      "description": "步骤级事实性验证的可扩展性瓶颈：步骤级奖励依赖外部验证器，对开放域推理的可扩展性存疑",
+      "type": "scaling frontier",
+      "evidence_papers": ["P06", "P08", "P17"],
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "G10",
+      "description": "推理过程中幻觉的自我纠正能力极其有限：模型能事后识别错误但事前无法避免，自我纠正在推理中间步骤的有效性未被验证",
+      "type": "untested assumption",
+      "evidence_papers": ["P01", "P13", "P24"],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "trajectory": {
+    "performed": false,
+    "top_authors": [],
+    "coauthor_clusters": []
+  }
+}
