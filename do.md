@@ -234,3 +234,7 @@ nohup python -u dispatch.py 2>&1 | tee logs/dispatch.log &
 
 ac6tqdqae4
 20260228Great!
+
+
+ssh -p 10332 root@ssh.zzai2.scnet.cn
+J3PGKDASXMPE9JX
